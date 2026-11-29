@@ -118,7 +118,19 @@ function ArticleArrow() {
   )
 }
 
-function ContentBlock({ block, isRedacted }: { block: BlogContentBlock; isRedacted: boolean }) {
+/** Tag level per heading block so the outline never skips a level under the page's h1. */
+function headingTagLevels(blocks: BlogContentBlock[]): number[] {
+  const open: number[] = []
+  return blocks.map((block) => {
+    if (block.type !== "heading") return 0
+    const level = Math.max(block.level || 2, 2)
+    while (open.length && open[open.length - 1] >= level) open.pop()
+    open.push(level)
+    return Math.min(open.length + 1, 6)
+  })
+}
+
+function ContentBlock({ block, isRedacted, tagLevel }: { block: BlogContentBlock; isRedacted: boolean; tagLevel?: number }) {
   if (isRedacted) {
     return (
       <div
@@ -144,13 +156,9 @@ function ContentBlock({ block, isRedacted }: { block: BlogContentBlock; isRedact
         6: "text-sm font-medium",
       }
       const className = `${sizeClasses[level] || sizeClasses[2]} text-[#11110f] mt-8 mb-3`
-      // The article header already renders the page's sole <h1>; demote in-body h1 blocks to <h2>.
-      if (level === 1) return <h2 className={className}>{block.text}</h2>
-      if (level === 3) return <h3 className={className}>{block.text}</h3>
-      if (level === 4) return <h4 className={className}>{block.text}</h4>
-      if (level === 5) return <h5 className={className}>{block.text}</h5>
-      if (level === 6) return <h6 className={className}>{block.text}</h6>
-      return <h2 className={className}>{block.text}</h2>
+      // The article header already renders the page's sole <h1>, so tags start at <h2>.
+      const Tag = `h${tagLevel || 2}` as "h2" | "h3" | "h4" | "h5" | "h6"
+      return <Tag className={className}>{block.text}</Tag>
     }
 
     case "paragraph":
@@ -310,6 +318,8 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
     error = err instanceof Error ? err.message : "Failed to load blog post"
   }
 
+  const tagLevels = headingTagLevels(post?.body?.blocks ?? [])
+
   return (
     <div className="flex min-h-screen flex-col bg-[#050505] font-manrope">
       <Navbar />
@@ -411,6 +421,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                   key={index}
                   block={block}
                   isRedacted={post.redacted_sections?.includes(index) ?? false}
+                  tagLevel={tagLevels[index]}
                 />
               ))}
             </div>

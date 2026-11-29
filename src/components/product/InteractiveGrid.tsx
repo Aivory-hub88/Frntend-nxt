@@ -434,9 +434,9 @@ export function InteractiveGrid() {
           >
             THE PLATFORM
           </SpotlightButton>
-          <h3 className="text-[26px] sm:text-[28px] md:text-[28px] lg:text-[32px] font-light tracking-tight mb-4" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif", fontWeight: 300 }}>
+          <h2 className="text-[26px] sm:text-[28px] md:text-[28px] lg:text-[32px] font-light tracking-tight mb-4" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif", fontWeight: 300 }}>
             Add Agentic Hands to Your <span style={{ color: '#e4effd' }}>Team.</span>
-          </h3>
+          </h2>
           <p className="text-white max-w-xl mx-auto font-light leading-relaxed">
             Agents that act, easy to deploy, no code needed — built to work alongside your team, not instead of it.
           </p>
@@ -461,7 +461,7 @@ export function InteractiveGrid() {
           }} className="flex flex-col h-full">
             <SpotlightCard className="flex flex-col p-6 auto-spotlight h-full">
               <div className="relative z-10 mb-5">
-                <h4 className="text-lg font-light text-white mb-2">Generalist AI Agent</h4>
+                <h3 className="text-lg font-light text-white mb-2">Generalist AI Agent</h3>
                 <p className="text-white/50 text-[13px] font-light leading-relaxed">
                   One agent carrying every toolkit, deployed inside your communication hubs. It triages, responds, and updates your CRM 24/7.
                 </p>
@@ -480,7 +480,7 @@ export function InteractiveGrid() {
           }} className="flex flex-col h-full">
             <SpotlightCard className="flex flex-col p-6 auto-spotlight h-full">
               <div className="relative z-10 mb-5">
-                <h4 className="text-lg font-light text-white mb-2">App Integrations</h4>
+                <h3 className="text-lg font-light text-white mb-2">App Integrations</h3>
                 <p className="text-white/50 text-[13px] font-light leading-relaxed">
                   Connect your external applications and seamlessly search across conversations, documents and emails.
                 </p>
@@ -499,7 +499,7 @@ export function InteractiveGrid() {
           }} className="flex flex-col h-full">
             <SpotlightCard className="flex flex-col p-6 auto-spotlight h-full">
               <div className="relative z-10 mb-5">
-                <h4 className="text-lg font-light text-white mb-2">Template Library</h4>
+                <h3 className="text-lg font-light text-white mb-2">Template Library</h3>
                 <p className="text-white/50 text-[13px] font-light leading-relaxed">
                   Speed up deployment with pre-built template flows. Connect tools and route notifications instantly.
                 </p>
@@ -597,9 +597,9 @@ function IntegrationsMarquee() {
           labels each carry their own text-shadow, which is what actually
           keeps them legible. */}
       <div className="text-center mb-10 md:mb-12 px-6 relative">
-        <h3 className="relative text-[22px] md:text-[32px] font-light text-white mb-3 tracking-normal" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif", textShadow: '0 2px 12px rgba(0,0,0,0.6)' }}>
+        <h2 className="relative text-[22px] md:text-[32px] font-light text-white mb-3 tracking-normal" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif", textShadow: '0 2px 12px rgba(0,0,0,0.6)' }}>
           Every Aivory agent speaks multiple languages. Literally.
-        </h3>
+        </h2>
         <p className={`relative text-[20px] md:text-[22px] text-white font-light transition-opacity duration-500 ${isFading ? 'opacity-0' : 'opacity-100'}`} style={{ fontFamily: MULTILINGUAL_TEXTS[langIndex].font, textShadow: '0 2px 12px rgba(0,0,0,0.6)' }}>
           {MULTILINGUAL_TEXTS[langIndex].text}
         </p>
@@ -970,9 +970,9 @@ function AgentCard({ agent }: { agent: typeof NEW_AGENTS[0] }) {
   return (
     <SpotlightCard className="group flex flex-col p-6 relative overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-white/10 hover:shadow-[0_0_30px_rgba(174,201,157,0.05)] cursor-default auto-spotlight h-full">
       <div className="relative z-10 mb-5 flex-shrink-0">
-        <h4 className="text-lg font-light text-white mb-2" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}>
+        <h3 className="text-lg font-light text-white mb-2" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}>
           {agent.title}
-        </h4>
+        </h3>
         <p className="text-white/50 text-[13px] font-light leading-relaxed" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}>
           {agent.description}
         </p>

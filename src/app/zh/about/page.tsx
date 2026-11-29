@@ -6,7 +6,7 @@ import { buildLanguageAlternates } from "@/lib/localeAlternates";
 export const metadata: Metadata = {
   title: "关于 Aivory 与创始人 Irfan Reichmann",
   description:
-    "了解 Aivory、创始人 Irfan Reichmann，以及支撑受治理 AI 业务转型背后、以运营为根基的方法。",
+    "了解 Aivory、创始人 Irfan Reichmann，以及支撑受治理 AI 业务转型背后、以运营为根基的方法：先厘清业务流程，再部署可控、可审计的 AI 智能体。",
   alternates: {
     canonical: "/zh/about",
     languages: buildLanguageAlternates("about"),

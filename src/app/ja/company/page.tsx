@@ -10,7 +10,7 @@ import { buildLanguageAlternates } from "@/lib/localeAlternates";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "Aivoryは、野心的なチームが複雑な業務を理解し、より明確な意思決定を行い、長く機能するシステムを構築できるよう支援します。",
+    "Aivoryは、野心的なチームが複雑な業務を理解し、より明確な意思決定を行い、長く機能するシステムを構築できるよう支援します。業務診断からガバナンスを備えたAI導入までを一貫してサポートします。",
   alternates: {
     canonical: "/ja/company",
     languages: buildLanguageAlternates("company"),
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "会社概要 — Aivory",
     description:
-      "Aivoryは、野心的なチームが複雑な業務を理解し、より明確な意思決定を行い、長く機能するシステムを構築できるよう支援します。",
+      "Aivoryは、野心的なチームが複雑な業務を理解し、より明確な意思決定を行い、長く機能するシステムを構築できるよう支援します。業務診断からガバナンスを備えたAI導入までを一貫してサポートします。",
     url: "/ja/company",
     images: ["/hero-video-poster.jpg"],
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "会社概要 — Aivory",
     description:
-      "Aivoryは、野心的なチームが複雑な業務を理解し、より明確な意思決定を行い、長く機能するシステムを構築できるよう支援します。",
+      "Aivoryは、野心的なチームが複雑な業務を理解し、より明確な意思決定を行い、長く機能するシステムを構築できるよう支援します。業務診断からガバナンスを備えたAI導入までを一貫してサポートします。",
     images: ["/hero-video-poster.jpg"],
   },
 };
