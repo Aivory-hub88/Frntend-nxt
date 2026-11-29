@@ -39,6 +39,7 @@ export async function generateMetadata(props: {
   return {
     ...metadata,
     title: `News & Insights — Page ${page}`,
+    description: `Page ${page} of the Aivory newsroom: reporting and analysis on business operations, governed AI and operational transformation.`,
     alternates: { canonical: `/blog?page=${page}` },
   }
 }

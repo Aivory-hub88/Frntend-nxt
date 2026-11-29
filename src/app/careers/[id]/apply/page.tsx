@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: vacancy ? `Apply: ${vacancy.title}` : "Position not found",
     // A form page has nothing to rank; the vacancy page is the one to index.
     robots: { index: false, follow: true },
+    alternates: { canonical: `/careers/${id}/apply` },
   }
 }
 
