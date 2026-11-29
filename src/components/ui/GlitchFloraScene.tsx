@@ -10,6 +10,7 @@ import {
   type FloraPalette,
   generateGlitchFloraCanvas,
 } from '@/lib/glitchFloraGenerator';
+import { createWebGLRenderer } from '@/lib/webgl';
 
 interface GlitchFloraSceneProps {
   paletteKey?: string;
@@ -118,11 +119,18 @@ export function GlitchFloraScene({
     let currentW = Math.max(280, Math.round(container.clientWidth));
     let currentH = Math.max(200, Math.round(container.clientHeight));
 
-    const renderer = new THREE.WebGLRenderer({
+    const renderer = createWebGLRenderer({
       antialias: false,
       alpha: false,
       powerPreference: 'high-performance',
     });
+    if (!renderer) {
+      // Still show the artwork, just without the glitch and ASCII layers.
+      if (imageSrc) {
+        container.style.background = `url("${imageSrc}") center / cover no-repeat`;
+      }
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(currentW, currentH, false);
     renderer.domElement.className = 'block h-full w-full';

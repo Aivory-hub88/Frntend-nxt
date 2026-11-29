@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
+import { createWebGLRenderer } from '@/lib/webgl';
 
 export function HalftoneWave({ active = true, purpleColor }: { active?: boolean; purpleColor?: string } = {}) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -29,7 +30,8 @@ export function HalftoneWave({ active = true, purpleColor }: { active?: boolean;
     // antialias off: the fragment shader renders a deliberately blocky ASCII/
     // dot pattern via discard, so MSAA smoothing is wasted GPU fill-rate --
     // there are no soft edges here for it to actually improve.
-    const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance', stencil: false });
+    const renderer = createWebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance', stencil: false });
+    if (!renderer) return;
     renderer.setSize(width, height);
     
     const isMobile = window.innerWidth < 1024;
