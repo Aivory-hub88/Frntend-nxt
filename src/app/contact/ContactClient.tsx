@@ -1,12 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
-import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
+
+const eyebrow = 'font-mono text-[10px] uppercase tracking-[0.18em] text-black/60';
+const heading = 'text-[32px] font-light leading-[1.05] tracking-[-0.035em] md:text-[46px]';
+const body = 'text-[15px] font-light leading-[1.7] text-black/70 md:text-[16px]';
+const label = 'mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-black/60';
+const field =
+  'w-full rounded-none border-b border-black/25 bg-transparent py-3 text-[16px] font-light text-[#11110f] placeholder-black/35 transition-colors focus:border-black focus:outline-none disabled:opacity-50';
+const button =
+  'inline-flex min-h-[44px] items-center gap-3 border border-black px-8 py-3 text-[13px] font-light uppercase tracking-[0.1em] text-black transition-colors hover:bg-[#11110f] hover:text-[#efeee8] disabled:cursor-not-allowed disabled:opacity-50';
+
+const FIELDS = [
+  { name: 'name', label: 'Name', type: 'text', placeholder: 'e.g. John Doe', autoComplete: 'name' },
+  { name: 'company', label: 'Company', type: 'text', placeholder: 'e.g. Acme Corporation', autoComplete: 'organization' },
+  { name: 'email', label: 'Email', type: 'email', placeholder: 'e.g. john@company.com', autoComplete: 'email' },
+] as const;
 
 export default function ContactClient() {
   const [formData, setFormData] = useState({
@@ -40,192 +53,114 @@ export default function ContactClient() {
   };
 
   return (
-    <main className="relative bg-black min-h-screen font-manrope text-white overflow-hidden">
-      {/* Sticky navigation bar */}
+    <div className="flex min-h-screen flex-col bg-[#050505] font-manrope">
       <Navbar />
 
-      {/* Hero Header */}
-      <section className="relative pt-32 md:pt-48 pb-12 bg-black overflow-hidden">
-        <div className="relative z-10 px-6 max-w-3xl mx-auto flex flex-col items-start w-full">
-          {/* Eyebrow Logo */}
-          <div className="mb-10">
-            <Image
-              src="/aivory-wordmark.svg"
-              alt="Aivory Logo"
-              width={90}
-              height={24}
-              className="h-4 w-auto opacity-70"
-            />
-          </div>
-          
-          <h1
-            className="text-4xl sm:text-5xl md:text-[56px] font-light text-white mb-12 leading-[1.1] tracking-tight w-full"
-            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
-          >
-            Contact
+      <main
+        className="flex-1 text-[#11110f]"
+        style={{
+          fontFamily: "var(--font-manrope), 'Manrope', sans-serif",
+          fontWeight: 300,
+          background: 'linear-gradient(to bottom, #050505 0, #050505 64px, #E4E6E8 64px, #E4E6E8 100%)',
+        }}
+      >
+        <section className="mx-auto max-w-[1480px] px-6 pb-16 pt-40 md:px-12 md:pb-24 md:pt-52 lg:px-24">
+          <p className={eyebrow}>Contact</p>
+          <h1 className="mt-5 max-w-[1180px] text-[44px] font-light leading-[1.15] tracking-[-0.02em] md:text-[64px] lg:text-[80px]">
+            Get in Touch
           </h1>
-          
-          {/* Divider Line */}
-          <div className="w-full border-b border-white/20"></div>
-        </div>
-      </section>
+        </section>
 
-      {/* Content */}
-      <div className="bg-black pt-12 pb-32 px-6 md:px-16 lg:px-24 font-manrope">
-        <div className="max-w-3xl mx-auto">
-
-          {/* Book a demo directly, no waiting on a reply */}
-          <div className="w-full bg-[#111111] rounded-xl border border-white/10 p-8 md:p-12 shadow-2xl mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-3 text-white">
-                Book a Demo
-              </h2>
-              <p className="text-white/75 text-base font-light">
-                Prefer to talk it through? Grab a slot on our calendar and skip the back-and-forth.
+        <section className="mx-auto max-w-[1480px] px-6 pb-24 md:px-12 md:pb-36 lg:px-24">
+          <div className="grid gap-16 border-t border-black/25 pt-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className={eyebrow}>Book a demo</p>
+              <h2 className={`${heading} mt-6 max-w-xl`}>Prefer to talk it through?</h2>
+              <p className={`${body} mt-6 max-w-md`}>
+                Grab a slot on our calendar and skip the back-and-forth.
               </p>
-            </div>
-            <TechnicalFrameButton
-              href="https://book.aivory.uk/book/aivory-call"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0"
-            >
-              Book a Call
-            </TechnicalFrameButton>
-          </div>
-
-          {status !== 'success' ? (
-            <div className="w-full bg-[#111111] rounded-xl border border-white/10 p-8 md:p-12 shadow-2xl">
-              <h2 className="text-2xl font-bold tracking-tight mb-3 text-white">
-                Get in Touch
-              </h2>
-              <p className="text-white/75 text-base mb-8 font-light">
-                Have questions about Aivory? Want to discuss a custom plan or partnership? We&apos;d love to hear from you.
-              </p>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium mb-2 text-white/80">
-                    Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="e.g. John Doe"
-                    required
-                    className="w-full px-4 py-3 bg-black border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors text-sm font-light"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-company" className="block text-sm font-medium mb-2 text-white/80">
-                    Company *
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    placeholder="e.g. Acme Corporation"
-                    required
-                    className="w-full px-4 py-3 bg-black border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors text-sm font-light"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium mb-2 text-white/80">
-                    Email *
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="e.g. john@company.com"
-                    required
-                    className="w-full px-4 py-3 bg-black border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors text-sm font-light"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium mb-2 text-white/80">
-                    Message *
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={5}
-                    placeholder="How can we help you?"
-                    required
-                    className="w-full px-4 py-3 bg-black border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors resize-none text-sm font-light"
-                  />
-                </div>
-
-                {status === 'error' && (
-                  <p className="text-sm text-red-400">Something went wrong — please try again.</p>
-                )}
-
-                <TechnicalFrameButton
-                  type="submit"
-                  disabled={status === 'submitting'}
-                  className="mt-4"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="shrink-0 text-[#a3aa96]"
-                  >
-                    <path d="M7 7l10 10M17 7v10H7" />
-                  </svg>
-                  {status === 'submitting' ? 'Sending...' : 'Send Message'}
-                </TechnicalFrameButton>
-              </form>
-            </div>
-          ) : (
-            <div className="bg-[#111111] rounded-xl border border-white/10 p-12 text-center shadow-2xl">
-              <h3 className="text-2xl font-normal mb-4 text-white">✓ Thank you for your interest!</h3>
-              <p className="text-white/75 text-lg mb-8 font-light">
-                We&apos;ll be in touch soon to discuss your needs.
-              </p>
-              <button
-                onClick={() => setStatus('idle')}
-                className="flex items-center justify-center gap-2 mx-auto px-8 py-3.5 border border-white/20 text-white font-semibold hover:border-[#a3aa96] hover:bg-white/5 transition-all text-sm"
+              <a
+                href="https://book.aivory.uk/book/aivory-call"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${button} mt-8`}
               >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="rotate-180"
-                >
-                  <path d="M7 7l10 10M17 7v10H7" />
-                </svg>
-                Return
-              </button>
+                Book a Call
+                <span aria-hidden="true">&#8599;</span>
+              </a>
             </div>
-          )}
 
-        </div>
-      </div>
+            <div className="border-t border-black/25 pt-8 lg:col-span-7 lg:border-t-0 lg:pt-0">
+              <p className={eyebrow}>Write to us</p>
+              {status !== 'success' ? (
+                <>
+                  <p className={`${body} mt-6 max-w-xl`}>
+                    Have questions about Aivory? Want to discuss a custom plan or partnership? We&apos;d love to
+                    hear from you.
+                  </p>
+
+                  <form onSubmit={handleSubmit} className="mt-10 space-y-9">
+                    {FIELDS.map((f) => (
+                      <div key={f.name}>
+                        <label htmlFor={`contact-${f.name}`} className={label}>
+                          {f.label} *
+                        </label>
+                        <input
+                          type={f.type}
+                          id={`contact-${f.name}`}
+                          name={f.name}
+                          value={formData[f.name]}
+                          onChange={handleChange}
+                          placeholder={f.placeholder}
+                          autoComplete={f.autoComplete}
+                          required
+                          className={field}
+                        />
+                      </div>
+                    ))}
+
+                    <div>
+                      <label htmlFor="contact-message" className={label}>
+                        Message *
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={5}
+                        placeholder="How can we help you?"
+                        required
+                        className={`${field} resize-none leading-[1.7]`}
+                      />
+                    </div>
+
+                    {status === 'error' && (
+                      <p role="alert" className="text-[14px] font-light text-[#8c2f20]">
+                        Something went wrong — please try again.
+                      </p>
+                    )}
+
+                    <button type="submit" disabled={status === 'submitting'} className={button}>
+                      {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <div role="status">
+                  <h2 className={`${heading} mt-6 max-w-xl`}>Thank you for your interest.</h2>
+                  <p className={`${body} mt-6`}>We&apos;ll be in touch soon to discuss your needs.</p>
+                  <button type="button" onClick={() => setStatus('idle')} className={`${button} mt-8`}>
+                    Return
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }
