@@ -12,7 +12,7 @@ import {
   createBreadcrumbList,
 } from "@/lib/seo"
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "News & Insights",
   description:
     "Reporting and practical analysis on business operations, governed AI, and operational transformation from Aivory.",
@@ -28,6 +28,20 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
+}
+
+export async function generateMetadata(props: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}): Promise<Metadata> {
+  const { page: pageValue, q } = await props.searchParams
+  const page = typeof pageValue === "string" ? Number.parseInt(pageValue, 10) : 1
+  if (q || !(page > 1)) return metadata
+  return {
+    ...metadata,
+    title: `News & Insights — Page ${page}`,
+    description: `Page ${page} of the Aivory newsroom: reporting and analysis on business operations, governed AI and operational transformation.`,
+    alternates: { canonical: `/blog?page=${page}` },
+  }
 }
 
 function formatDate(dateString: string): string {

@@ -228,6 +228,7 @@ function renderRichContentBlock(block: unknown, index: number): React.ReactNode 
  */
 function extractBlockText(block: Record<string, unknown>): string {
   if (typeof block.text === "string") return block.text
+  if (typeof block.content === "string") return block.content
 
   if (Array.isArray(block.content)) {
     return block.content
@@ -296,13 +297,14 @@ function RichContentRenderer({ content }: { content: unknown }) {
     )
   }
 
-  // Handle object with 'content' array (TipTap-style)
-  if (typeof content === "object" && content !== null && "content" in content) {
-    const doc = content as { content: unknown[] }
-    if (Array.isArray(doc.content)) {
+  // Handle object with a 'content' (TipTap-style) or 'blocks' array
+  if (typeof content === "object" && content !== null) {
+    const doc = content as { content?: unknown; blocks?: unknown }
+    const blocks = Array.isArray(doc.content) ? doc.content : doc.blocks
+    if (Array.isArray(blocks)) {
       return (
         <div className="prose prose-invert max-w-none">
-          {doc.content.map((block, index) => renderRichContentBlock(block, index))}
+          {blocks.map((block, index) => renderRichContentBlock(block, index))}
         </div>
       )
     }
@@ -479,7 +481,7 @@ export default async function VacancyDetailPage(props: { params: Promise<{ id: s
           <div className="mt-12 pt-8 border-t border-white/10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-white mb-1">Interested in this role?</h3>
+                <h2 className="text-lg font-semibold text-white mb-1">Interested in this role?</h2>
                 <p className="text-gray-200 text-sm">
                   Submit your application and we&apos;ll review it shortly.
                 </p>

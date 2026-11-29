@@ -44,9 +44,9 @@ function GlossaryRow({ entry, index }: { entry: (typeof GLOSSARY_ENTRIES)[number
           {String(index + 1).padStart(2, "0")}
         </span>
         <div className="max-w-3xl">
-          <h3 className="text-[22px] font-light leading-[1.15] tracking-[-0.02em] text-[#11110f] md:text-[26px]">
+          <h2 className="text-[22px] font-light leading-[1.15] tracking-[-0.02em] text-[#11110f] md:text-[26px]">
             {entry.term}
-          </h3>
+          </h2>
           <p className="mt-4 max-w-2xl text-[15px] font-light leading-[1.7] text-black/65">
             {entry.definition}
           </p>

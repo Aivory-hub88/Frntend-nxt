@@ -4,7 +4,7 @@ import { companyContentEs } from "@/content/company/es";
 import { buildLanguageAlternates } from "@/lib/localeAlternates";
 
 export const metadata: Metadata = {
-  title: "Empresa",
+  title: "Empresa: quiénes somos",
   description: "Aivory ayuda a equipos ambiciosos a entender operaciones complejas, tomar decisiones más claras y construir sistemas duraderos.",
   alternates: {
     canonical: "/es/company",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Empresa — Aivory",
+    title: "Empresa: quiénes somos — Aivory",
     description: "Aivory ayuda a equipos ambiciosos a entender operaciones complejas, tomar decisiones más claras y construir sistemas duraderos.",
     url: "/es/company",
     images: ["/hero-video-poster.jpg"],

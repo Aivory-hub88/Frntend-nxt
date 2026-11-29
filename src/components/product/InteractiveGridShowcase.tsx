@@ -111,9 +111,9 @@ export function InteractiveGridShowcase() {
           >
             Operational Framework
           </SpotlightButton>
-          <h3 className="text-[37px] md:text-[46px] font-light tracking-tight mb-6 leading-tight" style={{ zoom: 0.7 }}>
+          <h2 className="text-[37px] md:text-[46px] font-light tracking-tight mb-6 leading-tight" style={{ zoom: 0.7 }}>
             From Operational Clarity <br className="hidden md:block" />to <span style={{ color: '#e4effd' }}>Intelligent Operations</span>
-          </h3>
+          </h2>
           <p className="text-white/75 font-light leading-relaxed">
             A self-guided path through every stage of transformation. From understanding how the business operates today to redesigning workflows and deploying governed AI that delivers measurable business outcomes.
           </p>
@@ -126,7 +126,7 @@ export function InteractiveGridShowcase() {
           <SpotlightCard className="col-span-1 md:col-span-1 lg:col-span-2">
             <div className="relative z-10 mb-4 flex-shrink-0">
               <span className="text-showcase-accent text-[13px] font-light tracking-[0.2em] mb-2 block uppercase" style={{ fontFamily: "'Doto', 'Courier New', monospace" }}>{showcaseProducts[0].step}</span>
-              <h4 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[0].title)}</h4>
+              <h3 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[0].title)}</h3>
               <p className="text-white/70 text-[13px] font-light leading-relaxed">{showcaseProducts[0].description}</p>
             </div>
             <div className="relative z-10 flex-1 min-h-[260px] bg-gradient-to-br from-white/[0.04] to-transparent border border-white/10 rounded-xl mt-auto overflow-hidden backdrop-blur-sm min-w-0 w-full" style={{ zoom: 0.72 }}>
@@ -138,7 +138,7 @@ export function InteractiveGridShowcase() {
           <SpotlightCard className="col-span-1 md:col-span-1 lg:col-span-2">
             <div className="relative z-10 mb-4 flex-shrink-0">
               <span className="text-showcase-accent text-[13px] font-light tracking-[0.2em] mb-2 block uppercase" style={{ fontFamily: "'Doto', 'Courier New', monospace" }}>{showcaseProducts[1].step}</span>
-              <h4 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[1].title)}</h4>
+              <h3 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[1].title)}</h3>
               <p className="text-white/70 text-[13px] font-light leading-relaxed">{showcaseProducts[1].description}</p>
             </div>
             <div className="relative z-10 flex-1 min-h-[260px] bg-gradient-to-br from-white/[0.04] to-transparent border border-white/10 rounded-xl mt-auto overflow-hidden backdrop-blur-sm min-w-0 w-full" style={{ zoom: 0.72 }}>
@@ -150,7 +150,7 @@ export function InteractiveGridShowcase() {
           <SpotlightCard className="col-span-1 md:col-span-2 lg:col-span-2">
             <div className="relative z-10 mb-4 flex-shrink-0">
               <span className="text-showcase-accent text-[13px] font-light tracking-[0.2em] mb-2 block uppercase" style={{ fontFamily: "'Doto', 'Courier New', monospace" }}>{showcaseProducts[2].step}</span>
-              <h4 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[2].title)}</h4>
+              <h3 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[2].title)}</h3>
               <p className="text-white/70 text-[13px] font-light leading-relaxed">{showcaseProducts[2].description}</p>
             </div>
             <div className="relative z-10 flex-1 min-h-[260px] bg-gradient-to-br from-white/[0.04] to-transparent border border-white/10 rounded-xl mt-auto overflow-hidden backdrop-blur-sm min-w-0 w-full" style={{ zoom: 0.72 }}>
@@ -162,7 +162,7 @@ export function InteractiveGridShowcase() {
           <SpotlightCard className="col-span-1 md:col-span-1 lg:col-span-3">
             <div className="relative z-10 mb-4 flex-shrink-0">
               <span className="text-showcase-accent text-[13px] font-light tracking-[0.2em] mb-2 block uppercase" style={{ fontFamily: "'Doto', 'Courier New', monospace" }}>{showcaseProducts[3].step}</span>
-              <h4 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[3].title)}</h4>
+              <h3 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[3].title)}</h3>
               <p className="text-white/70 text-[13px] font-light leading-relaxed max-w-md">{showcaseProducts[3].description}</p>
             </div>
             <div className="relative z-10 flex-1 min-h-[280px] bg-gradient-to-br from-white/[0.04] to-transparent border border-white/10 rounded-xl mt-auto overflow-hidden backdrop-blur-sm min-w-0 w-full" style={{ zoom: 0.82 }}>
@@ -174,7 +174,7 @@ export function InteractiveGridShowcase() {
           <SpotlightCard className="col-span-1 md:col-span-1 lg:col-span-3">
             <div className="relative z-10 mb-4 flex-shrink-0">
               <span className="text-showcase-accent text-[13px] font-light tracking-[0.2em] mb-2 block uppercase" style={{ fontFamily: "'Doto', 'Courier New', monospace" }}>{showcaseProducts[4].step}</span>
-              <h4 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[4].title)}</h4>
+              <h3 className="text-xl font-light mb-2">{renderTitle(showcaseProducts[4].title)}</h3>
               <p className="text-white/70 text-[13px] font-light leading-relaxed max-w-md">{showcaseProducts[4].description}</p>
             </div>
             <div className="relative z-10 flex-1 min-h-[280px] bg-gradient-to-br from-white/[0.04] to-transparent border border-white/10 rounded-xl mt-auto overflow-hidden backdrop-blur-sm min-w-0 w-full" style={{ zoom: 0.82 }}>
