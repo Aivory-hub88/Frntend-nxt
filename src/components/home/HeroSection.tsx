@@ -51,7 +51,7 @@ export default function HeroSection() {
           <div className={styles.copy}>
             <h1 className={styles.h}>Your business, minus the busywork</h1>
             <p className={styles.sub}>
-              Aivory takes you from first analysis to AI that works with you at any scale
+              Aivory analyses your business, builds the plan, then runs it through agentic AI that works inside the tools you already use. Approvals stay with you
             </p>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
