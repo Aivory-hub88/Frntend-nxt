@@ -1151,7 +1151,8 @@
     white-space: nowrap;
   }
   .sub {
-    white-space: nowrap;
+    max-width: 640px;
+    margin-inline: auto;
   }
   .rails {
     padding-top: clamp(40px, 6svh, 80px);
