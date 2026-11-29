@@ -7,11 +7,11 @@ export type GrainPalette = { image: string; fallback: string };
 
 export const PALETTES = {
   ember: {
-    image: '/landing/flora/banner-cervo-clean.webp?v=20261128',
+    image: '/landing/flora/banner-cervo-bloom.webp?v=3',
     fallback: 'linear-gradient(100deg, #6f9996 0%, #b8947d 45%, #df7848 78%, #d23b18 100%)',
   },
   iris: {
-    image: '/landing/flora/banner-workspace-clean.webp?v=20261128',
+    image: '/landing/flora/banner-workspace-bloom.webp?v=3',
     fallback: 'linear-gradient(104deg, #6f86e0 0%, #9aa8ec 35%, #b468d4 70%, #8636bf 100%)',
   },
 } satisfies Record<string, GrainPalette>;
