@@ -5,6 +5,7 @@ import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { useInViewMount } from '@/hooks/useInViewMount';
 import { useCanvasQuality } from '@/hooks/useCanvasQuality';
+import { hasWebGL } from '@/lib/webgl';
 export function Flask3D() {
   const groupRef = useRef<THREE.Group>(null);
   useFrame((state) => {
@@ -99,7 +100,7 @@ export function LabFlaskCanvas() {
   const { dpr } = useCanvasQuality();
   return (
     <div ref={ref} className="w-full h-full pointer-events-none">
-      {inView && (
+      {inView && hasWebGL() && (
         <Canvas
           camera={{ position: [0, 0, 4.5], fov: 40 }}
           dpr={dpr}
