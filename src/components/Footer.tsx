@@ -150,6 +150,21 @@ export default function Footer({ landingAmbient = false }: FooterProps) {
                 />
               </a>
               <a
+                href="https://www.saashub.com/aivory?utm_source=badge&utm_campaign=badge&utm_content=aivory&badge_variant=color&badge_kind=approved"
+                target="_blank"
+                rel="noopener"
+                className="flex shrink-0 items-center transition-opacity hover:opacity-70"
+                aria-label="Aivory on SaaSHub"
+                title="Approved on SaaSHub"
+              >
+                <img
+                  src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1"
+                  alt="Aivory badge"
+                  loading="lazy"
+                  className="h-[34px] md:h-[38px] w-auto shrink-0"
+                />
+              </a>
+              <a
                 href="https://www.instagram.com/its.aivory"
                 target="_blank"
                 rel="noopener noreferrer"
