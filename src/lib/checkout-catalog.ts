@@ -58,7 +58,6 @@ const CHECKOUT_SERVICE_INFO: Record<string, CheckoutServiceInfo> = {
     features: [
       'Operational Workspace',
       'Business Workflows',
-      '1 AI Workforce',
       'Operational Dashboard',
       'Standard Governance',
       'Telegram or Slack',
@@ -71,7 +70,6 @@ const CHECKOUT_SERVICE_INFO: Record<string, CheckoutServiceInfo> = {
     features: [
       'Multi-team Workspace',
       'Advanced Business Workflows',
-      '3 AI Workforce Units',
       'Executive Dashboard',
       'Department Governance',
       'Multi-channel Deployment',
@@ -84,7 +82,6 @@ const CHECKOUT_SERVICE_INFO: Record<string, CheckoutServiceInfo> = {
       'For organisation-wide transformation with enterprise governance.',
     features: [
       'Unlimited Operational Workspaces',
-      'Unlimited AI Workforce',
       'Unlimited Business Workflows',
       'Enterprise Integrations',
       'Advanced Governance',
