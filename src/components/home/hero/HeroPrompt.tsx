@@ -9,7 +9,7 @@ import { useLanguage } from '@/components/context/LanguageContext';
  *  They type themselves into the empty field one after another. No full stops (on-screen copy rule). */
 const EXAMPLES = {
   en: [
-    "Tell Aivory what's messy, it plans the fix and puts it to work",
+    'Aivory is the operating layer for business transformation: tell it what\'s messy, it plans the fix and puts it to work',
     'Invoices take us forever',
     'Approvals keep getting stuck',
     'We type the same data three times',
@@ -18,7 +18,7 @@ const EXAMPLES = {
     'Month end is chaos every time',
   ],
   id: [
-    'Ceritain yang ribet, Aivory susun solusinya dan jalankan',
+    'Aivory itu lapisan operasi untuk transformasi bisnis: ceritain yang ribet, solusinya disusun dan dijalankan',
     'Invoice lama banget kelarnya',
     'Approval sering nyangkut',
     'Data yang sama diketik tiga kali',
