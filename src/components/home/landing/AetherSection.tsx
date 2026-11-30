@@ -84,7 +84,8 @@ function Runs() {
     <div className={s.hwDeploy} aria-hidden="true">
       <div className={`${s.hwMock} ${s.hwApprove}`}>
         <div className={s.hwApproveTop}>
-          <span className={s.hwAv}>FA</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.hwAv} src="/landing/agents/finance_invoice_ops.webp" alt="" width={40} height={40} />
           <div>
             <b>Refund over $500</b>
             <small>Requested by Finance agent</small>
