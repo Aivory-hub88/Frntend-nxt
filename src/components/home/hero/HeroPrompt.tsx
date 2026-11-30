@@ -3,19 +3,30 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './HeroOrbit.module.css';
+import { useLanguage } from '@/components/context/LanguageContext';
 
-/** Operational questions a business would bring to Aivory. They type themselves
- *  into the empty field one after another. No full stops (on-screen copy rule). */
-const EXAMPLES = [
-  // What Aivory does opens the sequence, then the questions follow.
-  'Assess how work really runs, design the change, then carry it out with governed workflows and agents across the tools you already use',
-  'Find what is slowing our month-end close',
-  'Map how an order moves from quote to invoice',
-  'Plan a fix for approvals that stall',
-  'Show where the team re-enters the same data',
-  'Decide what to automate first and why',
-  'Turn our lead handoff into one clear process',
-];
+/** The opening line says what happens; then everyday complaints, the "messy work" of the headline.
+ *  They type themselves into the empty field one after another. No full stops (on-screen copy rule). */
+const EXAMPLES = {
+  en: [
+    "Tell Aivory what's messy, it plans the fix and puts it to work",
+    'Invoices take us forever',
+    'Approvals keep getting stuck',
+    'We type the same data three times',
+    'Leads go cold before anyone calls',
+    'Nobody knows where the order is',
+    'Month end is chaos every time',
+  ],
+  id: [
+    'Ceritain yang ribet, Aivory susun solusinya dan jalankan',
+    'Invoice lama banget kelarnya',
+    'Approval sering nyangkut',
+    'Data yang sama diketik tiga kali',
+    'Prospek keburu dingin sebelum ditelepon',
+    'Nggak ada yang tahu pesanannya sampai mana',
+    'Tutup buku selalu kacau',
+  ],
+};
 
 const ICONS = '/integrations/icons';
 const APPS: [string, string][] = [
@@ -41,24 +52,24 @@ const TARGET = '/free-diagnostic';
 /** Types each example in, holds it, fades it out whole and types the next one
  *  (no letter-by-letter erasing). Stops while the visitor has focus or text in
  *  the field, and under reduced motion. */
-function useTypedExample(paused: boolean) {
+function useTypedExample(paused: boolean, examples: string[]) {
   // The first line starts out written, so the field is never empty on arrival.
-  const [text, setText] = useState(EXAMPLES[0]);
+  const [text, setText] = useState(examples[0]);
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let i = 0;
-    let n = EXAMPLES[0].length;
+    let n = examples[0].length;
     let t: ReturnType<typeof setTimeout>;
     const hold = () => {
       // The long opening line stays up longer so it can be read.
-      t = setTimeout(fade, EXAMPLES[i].length > 60 ? 4500 : 2200);
+      t = setTimeout(fade, examples[i].length > 50 ? 4500 : 2200);
     };
     const fade = () => {
       setLeaving(true);
       t = setTimeout(() => {
-        i = (i + 1) % EXAMPLES.length;
+        i = (i + 1) % examples.length;
         n = 0;
         setText('');
         setLeaving(false);
@@ -67,8 +78,8 @@ function useTypedExample(paused: boolean) {
     };
     const type = () => {
       n += 1;
-      setText(EXAMPLES[i].slice(0, n));
-      if (n < EXAMPLES[i].length) t = setTimeout(type, 34 + Math.random() * 30);
+      setText(examples[i].slice(0, n));
+      if (n < examples[i].length) t = setTimeout(type, 34 + Math.random() * 30);
       else hold();
     };
     hold();
@@ -76,7 +87,7 @@ function useTypedExample(paused: boolean) {
       clearTimeout(t);
       setLeaving(false);
     };
-  }, [paused]);
+  }, [paused, examples]);
   return { text, leaving };
 }
 
@@ -87,9 +98,10 @@ function useTypedExample(paused: boolean) {
  */
 export default function HeroPrompt() {
   const router = useRouter();
+  const { language } = useLanguage();
   const [value, setValue] = useState('');
   const [focused, setFocused] = useState(false);
-  const example = useTypedExample(focused || value.length > 0);
+  const example = useTypedExample(focused || value.length > 0, EXAMPLES[language]);
 
   const send = (e?: FormEvent) => {
     e?.preventDefault();

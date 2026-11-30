@@ -76,17 +76,6 @@
   color: var(--ink);
 }
 
-/* The brand name stays real text in the h1 for search engines and screen
-   readers, but is not shown: the navbar already carries the wordmark. */
-.brand {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  opacity: 0;
-}
-
 .cta {
   display: flex;
   flex-wrap: wrap;

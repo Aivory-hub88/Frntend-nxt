@@ -6,8 +6,26 @@ import { HERO_CARDS, HeroCard } from './hero/HeroCards';
 import HeroPrompt from './hero/HeroPrompt';
 import HeroBlob from './hero/HeroBlob';
 import { CtaCursor } from '@/components/ui/CtaCursor';
+import { useLanguage } from '@/components/context/LanguageContext';
 
 export const WALKTHROUGH_URL = 'https://book.aivory.uk/book/aivory-call';
+
+const COPY = {
+  en: {
+    eyebrow: 'The operating layer for business transformation',
+    title: 'Messy work? Just Aivory it',
+    primary: 'Assess your operations',
+    demo: 'Book Demo',
+    note: 'Free account, no card, 3-minute analysis',
+  },
+  id: {
+    eyebrow: 'Lapisan operasi untuk transformasi bisnis',
+    title: 'Kerjaan ribet? Di-Aivory-in aja',
+    primary: 'Cek operasional bisnis',
+    demo: 'Jadwalkan demo',
+    note: 'Akun gratis, tanpa kartu, analisis 3 menit',
+  },
+};
 
 /** Fill slide-up + rolling label for the hero pills; the motion lives in HeroOrbit.module.css. */
 function RollLabel({ children }: { children: string }) {
@@ -44,24 +62,25 @@ const byId = (ids: string[]) => ids.map((id) => HERO_CARDS.find((c) => c.id === 
  * GSAP pass.
  */
 export default function HeroSection() {
+  const { language } = useLanguage();
+  const copy = COPY[language];
   return (
     <div className="hero relative w-full pb-16 md:pb-24">
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>The operating layer for business transformation</p>
+            <p className={styles.eyebrow}>{copy.eyebrow}</p>
             <h1 className={styles.h}>
-              <span className={styles.brand}>Aivory</span>{' '}
-              Make your business work as one
+              {copy.title}
             </h1>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
               <HeroBlob />
-              <HeroPrompt />
+              <HeroPrompt key={language} />
               <CtaCursor />
               <div className={styles.cta}>
                 <Link href="/free-diagnostic" data-cta-cursor className={`${styles.btn} ${styles.btnPrimary}`}>
-                  <RollLabel>Assess your operations</RollLabel>
+                  <RollLabel>{copy.primary}</RollLabel>
                 </Link>
                 <a
                   href={WALKTHROUGH_URL}
@@ -70,10 +89,10 @@ export default function HeroSection() {
                   data-cta-cursor
                   className={`${styles.btn} ${styles.btnGhost}`}
                 >
-                  <RollLabel>Book Demo</RollLabel>
+                  <RollLabel>{copy.demo}</RollLabel>
                 </a>
               </div>
-              <p className={styles.note}>Free account, no card, 3-minute analysis</p>
+              <p className={styles.note}>{copy.note}</p>
             </div>
           </div>
 
