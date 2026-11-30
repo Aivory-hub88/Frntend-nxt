@@ -444,17 +444,16 @@
 .hwApproveTop b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .hwApproveTop small { font-size: 12px; color: var(--ios-secondary); }
 .hwAv {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #fff;
   flex: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%), #5856d6;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  background: linear-gradient(160deg, #4a90ff, #2563f0);
 }
 .hwChip {
   font-size: 11.5px;
@@ -536,15 +535,25 @@
 .hwCard[data-ae='peach']::before { background-position: 86% 36%; }
 .hwCard[data-ae='indigo']::before { background-position: 50% 54%; }
 .aeIcon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%), var(--ios-label);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px rgba(0, 0, 0, 0.18);
+  width: 44px;
+  height: 44px;
 }
+/* App-icon glyph tiles (AeGlyph): flat colour, a whisper of light from the top, soft lift. */
+.glyph {
+  display: block;
+  flex: none;
+  border-radius: 32%;
+  overflow: hidden;
+  background: var(--tile);
+  box-shadow: 0 0 0 0.5px rgba(17, 18, 20, 0.06), 0 4px 10px -4px rgba(17, 18, 20, 0.18);
+}
+.glyph svg { display: block; width: 100%; height: 100%; }
+.glyph[data-tone='blue'] { --tile: linear-gradient(160deg, #4a90ff, #2563f0); }
+.glyph[data-tone='green'] { --tile: linear-gradient(160deg, #35d98b, #17c270); }
+.glyph[data-tone='teal'] { --tile: linear-gradient(160deg, #3fd6b4, #14bd98); }
+.glyph[data-tone='amber'] { --tile: linear-gradient(160deg, #ffd25a, #f8b517); }
+.glyph[data-tone='grey'] { --tile: linear-gradient(160deg, #b3b9c4, #959dab); }
+.glyph[data-tone='white'] { --tile: linear-gradient(160deg, #ffffff, #f3f4f7); }
 /* Understands */
 .aeSource {
   display: flex;
@@ -687,12 +696,11 @@
   place-items: center;
   font-size: 12px;
   color: #fff;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%), var(--c);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  background: var(--c);
 }
-.aePlan b[data-c='blue'] { --c: var(--ios-blue); }
-.aePlan b[data-c='orange'] { --c: var(--ios-orange); }
-.aePlan b[data-c='green'] { --c: var(--ios-green); }
+.aePlan b[data-c='blue'] { --c: #2f74f7; }
+.aePlan b[data-c='orange'] { --c: #f8ab17; }
+.aePlan b[data-c='green'] { --c: #1cc576; }
 .aePlan em {
   font-style: normal;
   font-size: 11.5px;
@@ -706,21 +714,9 @@
 .aeReady { display: grid; justify-items: start; gap: 6px; padding-bottom: 24px; }
 .aeReady b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; }
 .aeReady small { font-size: 12.5px; color: var(--ios-secondary); }
-.aeReadyRing {
+.aeReadyIcon {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: conic-gradient(var(--ios-indigo) 0 100%);
-  box-shadow: 0 6px 16px rgba(88, 86, 214, 0.3);
-}
-.aeReadyRing i {
-  width: 18px;
-  height: 10px;
-  border: solid #fff;
-  border-width: 0 0 2.5px 2.5px;
-  transform: translateY(-2px) rotate(-45deg);
 }
 .aeReadyBtn {
   margin-top: 10px;
@@ -2028,7 +2024,6 @@
   align-items: center;
 }
 .wn {
-  --tint: var(--ios-grey);
   width: min(300px, 100%);
   min-height: 58px;
   padding: 9px 18px 9px 10px;
@@ -2045,36 +2040,9 @@
   gap: 11px;
   box-sizing: border-box;
 }
-.wn[data-c='trigger'],
-.wn[data-c='condition'] { --tint: var(--ios-orange); }
-.wn[data-c='ai'] { --tint: var(--ios-green); }
-.wn[data-c='app'] { --tint: var(--ios-indigo); }
-.wn[data-c='channel'] { --tint: var(--ios-blue); }
-.wn[data-c='action'] { --tint: var(--ios-grey); }
 .wi {
-  width: 38px;
-  height: 38px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  color: #fff;
-  /* iOS app-icon finish: lighter top, deeper base, 1px inner highlight,
-     soft tinted shadow. Colour lives inside the shape. */
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%),
-    var(--tint);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    0 0 0 0.5px rgba(0, 0, 0, 0.12),
-    0 4px 10px color-mix(in srgb, var(--tint) 38%, transparent);
-}
-.wi svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.9;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  width: 40px;
+  height: 40px;
 }
 .wt {
   display: grid;

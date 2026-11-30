@@ -1,6 +1,7 @@
 import s from './landing.module.css';
 import LandingCta from './LandingCta';
 import WorkflowBuilderDemo from './WorkflowBuilderDemo';
+import AeGlyph, { type GlyphName } from './AeGlyph';
 
 /* How Aivory works, told through Aivory Aether (this section absorbed the
    former "How it works" band, so the page carries one story instead of two).
@@ -12,24 +13,6 @@ import WorkflowBuilderDemo from './WorkflowBuilderDemo';
    workflow builder, where Aether turns a brief into a workflow, and last
    the governed agents that run it (approval + audit trail). The example
    company and numbers are illustrative. */
-
-const ICONS = {
-  understands: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  reasons: 'M6 3v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',
-  recommends: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
-  builds: 'M4 4h6v6H4zM14 14h6v6h-6zM7 10v4a3 3 0 0 0 3 3h4M17 14V7l-3 3m3-3 3 3',
-  runs: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3zM9 12l2 2 4-4',
-} as const;
-
-function Icon({ name }: { name: keyof typeof ICONS }) {
-  return (
-    <span className={s.aeIcon} aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-        <path d={ICONS[name]} />
-      </svg>
-    </span>
-  );
-}
 
 function Understands() {
   return (
@@ -87,7 +70,7 @@ function Recommends() {
         </ol>
       </div>
       <div className={`${s.hwMock} ${s.aeReady}`}>
-        <span className={s.aeReadyRing}><i /></span>
+        <AeGlyph name="done" className={s.aeReadyIcon} />
         <b>Blueprint ready</b>
         <small>3 automations, ranked by impact</small>
         <span className={s.aeReadyBtn}>Open blueprint</span>
@@ -120,9 +103,9 @@ function Runs() {
 }
 
 const CARDS = [
-  { key: 'understands' as const, cls: s.aeA, tone: 'teal', title: 'Understands', body: 'Learns your business before it asks a single question', mock: <Understands /> },
-  { key: 'reasons' as const, cls: s.aeB, tone: 'peach', title: 'Reasons', body: 'Every next question depends on your last answer', mock: <Reasons /> },
-  { key: 'recommends' as const, cls: s.aeC, tone: 'indigo', title: 'Recommends', body: 'Ends with a plan you can act on, not a chat log', mock: <Recommends /> },
+  { key: 'understands', icon: 'eye' as GlyphName, cls: s.aeA, tone: 'teal', title: 'Understands', body: 'Learns your business before it asks a single question', mock: <Understands /> },
+  { key: 'reasons', icon: 'branch' as GlyphName, cls: s.aeB, tone: 'peach', title: 'Reasons', body: 'Every next question depends on your last answer', mock: <Reasons /> },
+  { key: 'recommends', icon: 'plan' as GlyphName, cls: s.aeC, tone: 'indigo', title: 'Recommends', body: 'Ends with a plan you can act on, not a chat log', mock: <Recommends /> },
 ];
 
 export default function AetherSection() {
@@ -150,7 +133,7 @@ export default function AetherSection() {
           {CARDS.map((c) => (
             <article key={c.key} className={`${s.hwCard} ${c.cls}`} data-ae={c.tone}>
               <div className={s.hwCopy}>
-                <Icon name={c.key} />
+                <AeGlyph name={c.icon} className={s.aeIcon} />
                 <h3>
                   {c.title} <span>{c.body}</span>
                 </h3>
@@ -160,7 +143,7 @@ export default function AetherSection() {
           ))}
           <article id="workflow-builder" className={`${s.hwCard} ${s.aeD}`} data-ae="mint">
             <div className={s.hwCopy}>
-              <Icon name="builds" />
+              <AeGlyph name="flow" className={s.aeIcon} />
               <h3>
                 Builds <span>Describe a process in plain language, Aether turns it into a workflow you review before it goes live</span>
               </h3>
@@ -169,7 +152,7 @@ export default function AetherSection() {
           </article>
           <article className={`${s.hwCard} ${s.aeE}`} data-tone="green">
             <div className={s.hwCopy}>
-              <Icon name="runs" />
+              <AeGlyph name="shield" className={s.aeIcon} />
               <h3>
                 Runs <span>Governed agents work inside your stack with approvals, audit trails and role-based access</span>
               </h3>

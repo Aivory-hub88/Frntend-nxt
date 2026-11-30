@@ -1,28 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import s from './landing.module.css';
+import AeGlyph, { type GlyphName } from './AeGlyph';
 
 // Illustration of the workflow canvas in the landing's iOS light look: pill nodes
-// with squircle glyphs tinted by category, dotted canvas, dashed animated connectors.
-type Category = 'trigger' | 'ai' | 'app' | 'condition' | 'channel' | 'action';
-
-const ICON: Record<string, string> = {
-  mail: 'M3 5h18v14H3zM3 7l9 6 9-6',
-  spark: 'M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8zM18 15l.9 2.1 2.1.9-2.1.9L18 21l-.9-2.1-2.1-.9 2.1-.9z',
-  match: 'M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4M8 12h8',
-  branch: 'M6 3v6a6 6 0 006 6 6 6 0 016 6M18 3v6a6 6 0 01-6 6',
-  chat: 'M4 5h16v11H8l-4 4z',
-  check: 'M5 12l5 5L20 7',
-  doc: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
-};
-
-function Node({ c, icon, title, sub }: { c: Category; icon: keyof typeof ICON; title: string; sub: string }) {
+// with app-icon glyphs, dotted canvas, dashed animated connectors.
+function Node({ icon, title, sub }: { icon: GlyphName; title: string; sub: string }) {
   return (
-    <div className={s.wn} data-c={c}>
-      <span className={s.wi}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d={ICON[icon]} />
-        </svg>
-      </span>
+    <div className={s.wn}>
+      <AeGlyph name={icon} className={s.wi} />
       <span className={s.wt}>
         <b>{title}</b>
         <small>{sub}</small>
@@ -87,13 +72,13 @@ export default function WorkflowBuilderDemo() {
           </div>
 
           <div className={s.wfc} aria-label="Generated workflow">
-            <Node c="trigger" icon="mail" title="New email with PDF" sub="Trigger · Gmail, Finance inbox" />
+            <Node icon="mail" title="New email with PDF" sub="Trigger · Gmail, Finance inbox" />
             <Edge />
-            <Node c="ai" icon="spark" title="Extract invoice fields" sub="AI · vendor, number, amount, due date" />
+            <Node icon="spark" title="Extract invoice fields" sub="AI · vendor, number, amount, due date" />
             <Edge />
-            <Node c="app" icon="match" title="Match to purchase order" sub="App · Odoo Purchase" />
+            <Node icon="match" title="Match to purchase order" sub="App · Odoo Purchase" />
             <Edge />
-            <Node c="condition" icon="branch" title="Amount over $500?" sub="Condition" />
+            <Node icon="branch" title="Amount over $500?" sub="Condition" />
             <svg className={s.wsplit} viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
               <path d="M200 0 C200 30 100 22 100 52" />
               <path d="M200 0 C200 30 300 22 300 52" />
@@ -103,11 +88,11 @@ export default function WorkflowBuilderDemo() {
             <div className={s.wbr}>
               <div className={s.wcol}>
                 <small className={s.wlab}>Yes</small>
-                <Node c="channel" icon="chat" title="Ask Finance to approve" sub="Channel · Slack" />
+                <Node icon="chat" title="Ask Finance to approve" sub="Channel · Slack" />
               </div>
               <div className={s.wcol}>
                 <small className={s.wlab}>No</small>
-                <Node c="action" icon="check" title="Auto-approve" sub="Action · logged" />
+                <Node icon="check" title="Auto-approve" sub="Action · logged" />
               </div>
             </div>
             <svg className={s.wsplit} viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
@@ -115,7 +100,7 @@ export default function WorkflowBuilderDemo() {
               <path d="M300 0 C300 30 200 22 200 52" />
               <polygon points="195,50 205,50 200,58" />
             </svg>
-            <Node c="app" icon="doc" title="Post bill to Odoo" sub="App · Accounting, vendor bills" />
+            <Node icon="doc" title="Post bill to Odoo" sub="App · Accounting, vendor bills" />
           </div>
         </div>
   );
