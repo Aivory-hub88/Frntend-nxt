@@ -39,7 +39,7 @@ export default function GrainBanner({ palette, lockup, lockupWidth, lockupRatio,
         imageSrc={palette.image}
         className="absolute inset-0 z-0 h-full w-full"
       />
-      <FloraDataLayer src={palette.image} from={0.875} seed={palette === PALETTES.iris ? 5 : 2} className="absolute inset-0 z-[1] h-full w-full" />
+      <FloraDataLayer src={palette.image} from={0.885} seed={palette === PALETTES.iris ? 5 : 2} className="absolute inset-0 z-[1] h-full w-full" />
       <img
         className={`${s.gbLockup} z-10`}
         src={lockup}

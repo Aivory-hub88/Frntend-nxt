@@ -72,7 +72,9 @@ export default function FloraDataLayer({
       const ox = (img.naturalWidth - w / scale) / 2;
       const oy = (img.naturalHeight - h / scale) / 2;
 
-      const left = w * from;
+      // A narrow banner is mostly copy: keep only thin streaks at the very edge there.
+      const narrow = w < 600;
+      const left = w * (narrow && detail ? Math.max(from, 0.93) : from);
       const zone = w - left;
       const unit = Math.max(3, Math.min(9, w / 110));
       const time = tick * (FRAME_MS / 1000);
@@ -107,6 +109,11 @@ export default function FloraDataLayer({
       }
 
       if (!detail) {
+        ctx.globalAlpha = 1;
+        return;
+      }
+
+      if (narrow && detail) {
         ctx.globalAlpha = 1;
         return;
       }
