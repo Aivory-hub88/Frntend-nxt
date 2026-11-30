@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
-/* One side of a floral photo dissolving into data: pixel columns pulled out of the art itself,
-   a few hairline links with readouts, and sparse code. The photo underneath stays still.
+/* One side of a floral photo turning into data. With `detail`: a few hairline links with readouts
+   and sparse code. Without it: pixel columns pulled out of the art itself. The photo stays still.
    Plain 2D canvas (no WebGL), ~14 fps, and it only runs while on screen. */
 
 const FRAME_MS = 70;
@@ -35,7 +35,7 @@ export default function FloraDataLayer({
   /** Left edge of the active side, as a share of the width. */
   from?: number;
   seed?: number;
-  /** Links, readouts and code on top of the streaks. Off where the art already carries ASCII. */
+  /** Links, readouts and code. Off (streaks only) where the art already carries ASCII. */
   detail?: boolean;
   className?: string;
 }) {
@@ -67,71 +67,50 @@ export default function FloraDataLayer({
       if (!w || !h || !img.naturalWidth) return;
       ctx.clearRect(0, 0, w, h);
 
-      // Same crop as `object-fit: cover`, so every column keeps the colour it sits on.
-      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-      const ox = (img.naturalWidth - w / scale) / 2;
-      const oy = (img.naturalHeight - h / scale) / 2;
+      // A narrow banner is mostly copy: nothing goes on top of it there.
+      if (detail && w < 600) return;
 
-      // A narrow banner is mostly copy: keep only thin streaks at the very edge there.
-      const narrow = w < 600;
-      const left = w * (narrow && detail ? Math.max(from, 0.93) : from);
+      const left = w * from;
       const zone = w - left;
-      const unit = Math.max(3, Math.min(9, w / 110));
       const time = tick * (FRAME_MS / 1000);
 
-      // Columns: a slow breathing height, with the odd one jumping.
-      const cols = Math.ceil(zone / unit);
-      for (let i = 0; i < cols; i++) {
-        const k = i / cols;
-        if (rnd(i, seed) > (detail ? 0.35 : 0.15) + k * 0.6) continue;
-        // Without detail the art has a title along the foot, so the streaks stay higher.
-        const base = h * (detail ? 0.34 + rnd(i, seed + 1) * 0.42 : 0.28 + rnd(i, seed + 1) * 0.2);
-        const breathe = Math.sin(time * (0.7 + rnd(i, seed + 2) * 1.4) + i) * h * 0.07;
-        const jump = rnd(Math.floor(tick / 5) + i, seed + 3) > 0.93 ? h * 0.14 : 0;
-        const up = h * (0.08 + rnd(i, seed + 4) * 0.3) * (0.4 + k) + breathe + jump;
-        const x = left + i * unit;
-        const cw = unit * (rnd(i, seed + 5) > 0.8 ? 1.8 : 0.8);
-        const sx = Math.max(0, Math.min(img.naturalWidth - 2, ox + x / scale));
-        const sy = Math.max(0, Math.min(img.naturalHeight - 2, oy + base / scale));
-
-        ctx.globalAlpha = 0.45 + k * 0.5;
-        // One row of the photo, stretched into a streak (upwards and a shorter tail below).
-        ctx.drawImage(img, sx, sy, cw / scale, 1, x, base - up, cw, up);
-        ctx.drawImage(img, sx, sy, cw / scale, 1, x, base, cw, up * 0.45);
-        // A lit cap, so the streak reads against its own colour.
-        ctx.globalAlpha = 0.35 + k * 0.45;
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(x, base - up, cw, 1.5);
-        if (detail || rnd(i, seed + 6) > 0.55) {
-          ctx.globalAlpha = (detail ? 0.16 : 0.12) + rnd(i, seed + 7) * 0.34 * (0.4 + k);
-          ctx.fillRect(x, base - up, cw, up * (0.4 + rnd(i, seed + 8) * 0.6));
-        }
-      }
-
       if (!detail) {
+        // Same crop as `object-fit: cover`, so every column keeps the colour it sits on.
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const ox = (img.naturalWidth - w / scale) / 2;
+        const oy = (img.naturalHeight - h / scale) / 2;
+        const unit = Math.max(3, Math.min(9, w / 110));
+
+        // Columns: a slow breathing height, with the odd one jumping.
+        const cols = Math.ceil(zone / unit);
+        for (let i = 0; i < cols; i++) {
+          const k = i / cols;
+          if (rnd(i, seed) > 0.15 + k * 0.6) continue;
+          // The art has a title along the foot, so the streaks stay higher.
+          const base = h * (0.28 + rnd(i, seed + 1) * 0.2);
+          const breathe = Math.sin(time * (0.7 + rnd(i, seed + 2) * 1.4) + i) * h * 0.07;
+          const jump = rnd(Math.floor(tick / 5) + i, seed + 3) > 0.93 ? h * 0.14 : 0;
+          const up = h * (0.08 + rnd(i, seed + 4) * 0.3) * (0.4 + k) + breathe + jump;
+          const x = left + i * unit;
+          const cw = unit * (rnd(i, seed + 5) > 0.8 ? 1.8 : 0.8);
+          const sx = Math.max(0, Math.min(img.naturalWidth - 2, ox + x / scale));
+          const sy = Math.max(0, Math.min(img.naturalHeight - 2, oy + base / scale));
+
+          ctx.globalAlpha = 0.45 + k * 0.5;
+          // One row of the photo, stretched into a streak (upwards and a shorter tail below).
+          ctx.drawImage(img, sx, sy, cw / scale, 1, x, base - up, cw, up);
+          ctx.drawImage(img, sx, sy, cw / scale, 1, x, base, cw, up * 0.45);
+          // A lit cap, so the streak reads against its own colour.
+          ctx.globalAlpha = 0.35 + k * 0.45;
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(x, base - up, cw, 1.5);
+          if (rnd(i, seed + 6) > 0.55) {
+            ctx.globalAlpha = 0.12 + rnd(i, seed + 7) * 0.34 * (0.4 + k);
+            ctx.fillRect(x, base - up, cw, up * (0.4 + rnd(i, seed + 8) * 0.6));
+          }
+        }
         ctx.globalAlpha = 1;
         return;
-      }
-
-      if (narrow && detail) {
-        ctx.globalAlpha = 1;
-        return;
-      }
-
-      // The skyline: a few bright bars that rise from one baseline and fade out downwards to
-      // clear air, the one strong accent against the soft photo.
-      const baseline = h * 0.66;
-      for (let i = 0; i < cols; i += 2) {
-        const k = i / cols;
-        const swing = 0.65 + 0.35 * Math.sin(time * (1.1 + rnd(i, seed + 9)) + i * 1.7);
-        const bar = h * (0.08 + rnd(i, seed + 10) * 0.42) * swing * (0.45 + k * 0.75);
-        const glow = ctx.createLinearGradient(0, baseline - bar, 0, baseline);
-        glow.addColorStop(0, 'rgba(255,255,255,0.95)');
-        glow.addColorStop(0.45, 'rgba(255,236,214,0.6)');
-        glow.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalAlpha = 0.85;
-        ctx.fillStyle = glow;
-        ctx.fillRect(left + i * unit, baseline - bar, unit * 0.7, bar);
       }
 
       // Links from one hub to a few nodes that move every couple of seconds.
