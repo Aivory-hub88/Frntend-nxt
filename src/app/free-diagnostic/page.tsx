@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import FreeSignupClient from "./FreeSignupClient";
+import ReadinessExplainer from "./ReadinessExplainer";
 
-const TITLE = "Free AI Readiness Diagnostic";
+const TITLE = "Free AI Readiness Analysis";
 const DESCRIPTION =
-  "Create a free Aivory account and run 2 AI readiness analyses of your business operations in your dashboard. No card needed.";
+  "A free AI readiness analysis (assessment) in about 3 minutes: 15 questions, a score, your maturity band and what holds you back. No card needed.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,5 +28,10 @@ export const metadata: Metadata = {
 };
 
 export default function FreeDiagnosticPage() {
-  return <FreeSignupClient />;
+  return (
+    <>
+      <FreeSignupClient />
+      <ReadinessExplainer />
+    </>
+  );
 }
