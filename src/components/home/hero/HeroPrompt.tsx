@@ -7,6 +7,8 @@ import styles from './HeroOrbit.module.css';
 /** Operational questions a business would bring to Aivory. They type themselves
  *  into the empty field one after another. No full stops (on-screen copy rule). */
 const EXAMPLES = [
+  // What Aivory does opens the sequence, then the questions follow.
+  'Assess how work really runs, design the change, then carry it out with governed workflows and agents across the tools you already use',
   'Find what is slowing our month-end close',
   'Map how an order moves from quote to invoice',
   'Plan a fix for approvals that stall',
@@ -36,38 +38,46 @@ const APPS: [string, string][] = [
 export const HERO_PROMPT_KEY = 'aivory:hero-prompt';
 const TARGET = '/free-diagnostic';
 
-/** Types each example in, holds it, deletes it, moves on. Stops while the
- *  visitor has focus or text in the field, and under reduced motion. */
+/** Types each example in, holds it, fades it out whole and types the next one
+ *  (no letter-by-letter erasing). Stops while the visitor has focus or text in
+ *  the field, and under reduced motion. */
 function useTypedExample(paused: boolean) {
+  // The first line starts out written, so the field is never empty on arrival.
   const [text, setText] = useState(EXAMPLES[0]);
+  const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let i = 0;
     let n = EXAMPLES[0].length;
-    let deleting = false;
     let t: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      const full = EXAMPLES[i];
-      if (!deleting && n >= full.length) {
-        deleting = true;
-        t = setTimeout(tick, 2600);
-        return;
-      }
-      if (deleting && n <= 0) {
-        deleting = false;
-        i = (i + 1) % EXAMPLES.length;
-        t = setTimeout(tick, 320);
-        return;
-      }
-      n += deleting ? -1 : 1;
-      setText(EXAMPLES[i].slice(0, n));
-      t = setTimeout(tick, deleting ? 14 : 34 + Math.random() * 30);
+    const hold = () => {
+      // The long opening line stays up longer so it can be read.
+      t = setTimeout(fade, EXAMPLES[i].length > 60 ? 4500 : 2200);
     };
-    t = setTimeout(tick, 2600);
-    return () => clearTimeout(t);
+    const fade = () => {
+      setLeaving(true);
+      t = setTimeout(() => {
+        i = (i + 1) % EXAMPLES.length;
+        n = 0;
+        setText('');
+        setLeaving(false);
+        t = setTimeout(type, 200);
+      }, 320);
+    };
+    const type = () => {
+      n += 1;
+      setText(EXAMPLES[i].slice(0, n));
+      if (n < EXAMPLES[i].length) t = setTimeout(type, 34 + Math.random() * 30);
+      else hold();
+    };
+    hold();
+    return () => {
+      clearTimeout(t);
+      setLeaving(false);
+    };
   }, [paused]);
-  return text;
+  return { text, leaving };
 }
 
 /**
@@ -108,9 +118,10 @@ export default function HeroPrompt() {
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onKeyDown={onKey}
-          placeholder={example}
+          placeholder={example.text}
           aria-label="Tell Aivory what to take off your plate"
           className={styles.promptInput}
+          data-leaving={example.leaving || undefined}
         />
         <div className={styles.promptBar}>
           <button type="submit" className={styles.promptSend} aria-label="Send">

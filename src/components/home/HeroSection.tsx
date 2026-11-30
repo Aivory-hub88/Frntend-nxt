@@ -54,10 +54,6 @@ export default function HeroSection() {
               <span className={styles.brand}>Aivory</span>{' '}
               Make your business work as one
             </h1>
-            <p className={styles.sub}>
-              Assess how work really runs, design the change, then carry it out with governed workflows
-              and agents across the tools you already use
-            </p>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
               <HeroBlob />
