@@ -49,9 +49,12 @@ export default function HeroSection() {
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
-            <h1 className={styles.h}>Your business, minus the busywork</h1>
+            <h1 className={styles.h}>
+              <span className={styles.brand}>Aivory</span>{' '}
+              Make your business work as one
+            </h1>
             <p className={styles.sub}>
-              Aivory analyses your business, builds the plan, then runs it through agentic AI that works inside the tools you already use. Approvals stay with you
+              Run your business, without the busywork
             </p>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
