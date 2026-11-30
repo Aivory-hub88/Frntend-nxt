@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { BokehGradient, type BokehScene, type LeafFigure } from '@/components/ui/BokehGradient';
 import { RollButton } from '@/components/ui/RollButton';
 import { GlitchAscii } from './GlitchAscii';
+import FloraDataLayer from './FloraDataLayer';
 
 /* One "tri" scene per card (see BokehGradient): three colours in 60/30/10 —
    a dominant field, one large soft shape, a small glow in the far corner —
@@ -228,6 +229,7 @@ export function GrainPlanCard({
             className="absolute inset-0 h-full w-full select-none object-cover"
           />
           <GlitchAscii name={art.match(/plan-([a-z]+)/)?.[1] ?? ''} className="absolute inset-0 h-full w-full object-cover" />
+          <FloraDataLayer src={art} from={0.68} seed={art.length} detail={false} className="absolute inset-0 h-full w-full" />
           <div className="absolute inset-0" style={{ background: SHADE }} />
           {badge && (
             <span className="absolute left-6 top-5 inline-flex items-center whitespace-nowrap rounded-full bg-black/35 px-3 py-[5px] text-[11.5px] font-medium tracking-[0.02em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45)] backdrop-blur-[14px] backdrop-saturate-[1.4]">
