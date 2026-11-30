@@ -21,6 +21,7 @@ import { useLanguage } from '@/components/context/LanguageContext';
 import { RollButton } from '@/components/ui/RollButton';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import TurnstileWidget from '@/components/payment/TurnstileWidget';
+import { HERO_PROMPT_KEY } from '@/components/home/hero/HeroPrompt';
 
 export const DASHBOARD_DIAGNOSTICS = '/dashboard/diagnostics';
 
@@ -61,6 +62,7 @@ const COPY = {
     showPassword: 'Show password',
     hidePassword: 'Hide password',
     redirecting: 'Opening your dashboard…',
+    asked: 'Your question is saved and shown again in your dashboard',
     panelTitle: 'Your free account',
     panelNote: 'No card needed',
     itemName: 'AI Readiness Analysis',
@@ -105,6 +107,7 @@ const COPY = {
     showPassword: 'Tampilkan kata sandi',
     hidePassword: 'Sembunyikan kata sandi',
     redirecting: 'Membuka dashboard…',
+    asked: 'Pertanyaanmu disimpan dan ditampilkan lagi di dashboard',
     panelTitle: 'Akun gratis kamu',
     panelNote: 'Tanpa kartu',
     itemName: 'Analisis Kesiapan AI',
@@ -147,6 +150,15 @@ export default function FreeSignupClient() {
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
+  // What the visitor typed into the home hero, if anything.
+  const [heroPrompt, setHeroPrompt] = useState('');
+  useEffect(() => {
+    try {
+      setHeroPrompt(sessionStorage.getItem(HERO_PROMPT_KEY) ?? '');
+    } catch {
+      /* storage blocked: nothing to show */
+    }
+  }, []);
   const [langOpen, setLangOpen] = useState(false);
   // Turnstile (signup only). Tokens are single-use: any failed attempt bumps
   // resetSignal for a fresh challenge.
@@ -284,6 +296,13 @@ export default function FreeSignupClient() {
                   <p className="mb-8 text-center text-sm text-white/50">
                     {t.subtitle} · <span className="font-medium text-white/85">{t.subtitleStrong}</span>
                   </p>
+
+                  {heroPrompt && (
+                    <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                      <p className="line-clamp-3 break-words text-sm text-white/85">“{heroPrompt}”</p>
+                      <p className="mt-1.5 text-xs text-white/50">{t.asked}</p>
+                    </div>
+                  )}
 
                   <div className="mb-6 flex rounded-full border border-white/10 bg-white/[0.04] p-1" role="tablist">
                     {(['signup', 'signin'] as const).map((m) => (
