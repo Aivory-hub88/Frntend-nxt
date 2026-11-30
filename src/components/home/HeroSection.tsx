@@ -12,14 +12,12 @@ export const WALKTHROUGH_URL = 'https://book.aivory.uk/book/aivory-call';
 
 const COPY = {
   en: {
-    eyebrow: 'The operating layer for business transformation',
     title: 'Messy work? Just Aivory it',
     primary: 'Assess your operations',
     demo: 'Book Demo',
     note: 'Free account, no card, 3-minute analysis',
   },
   id: {
-    eyebrow: 'Lapisan operasi untuk transformasi bisnis',
     title: 'Kerjaan ribet? Di-Aivory-in aja',
     primary: 'Cek operasional bisnis',
     demo: 'Jadwalkan demo',
@@ -69,7 +67,6 @@ export default function HeroSection() {
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>{copy.eyebrow}</p>
             <h1 className={styles.h}>
               {copy.title}
             </h1>
