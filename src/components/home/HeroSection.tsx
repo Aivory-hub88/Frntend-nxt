@@ -49,10 +49,15 @@ export default function HeroSection() {
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
+            <p className={styles.eyebrow}>The operating layer for business transformation</p>
             <h1 className={styles.h}>
               <span className={styles.brand}>Aivory</span>{' '}
               Make your business work as one
             </h1>
+            <p className={styles.sub}>
+              Assess how work really runs, design the change, then carry it out with governed workflows
+              and agents across the tools you already use
+            </p>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
               <HeroBlob />
@@ -60,7 +65,7 @@ export default function HeroSection() {
               <CtaCursor />
               <div className={styles.cta}>
                 <Link href="/free-diagnostic" data-cta-cursor className={`${styles.btn} ${styles.btnPrimary}`}>
-                  <RollLabel>Start free analysis</RollLabel>
+                  <RollLabel>Assess your operations</RollLabel>
                 </Link>
                 <a
                   href={WALKTHROUGH_URL}
@@ -72,6 +77,7 @@ export default function HeroSection() {
                   <RollLabel>Book Demo</RollLabel>
                 </a>
               </div>
+              <p className={styles.note}>Free account, no card, 3-minute analysis</p>
             </div>
           </div>
 

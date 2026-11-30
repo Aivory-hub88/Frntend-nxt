@@ -4,15 +4,15 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { useRouter } from 'next/navigation';
 import styles from './HeroOrbit.module.css';
 
-/** Things a business would actually ask Aivory to run. They type themselves
+/** Operational questions a business would bring to Aivory. They type themselves
  *  into the empty field one after another. No full stops (on-screen copy rule). */
 const EXAMPLES = [
-  'Reconcile Odoo invoices with Stripe and flag mismatches',
-  'Forecast next quarter’s cash flow and brief the board',
-  'Reorder stock before any SKU runs low',
-  'Score inbound leads and route the best to sales',
-  'Find where approvals stall and fix the flow',
-  'Close the books by day three, variance report included',
+  'Find what is slowing our month-end close',
+  'Map how an order moves from quote to invoice',
+  'Plan a fix for approvals that stall',
+  'Show where the team re-enters the same data',
+  'Decide what to automate first and why',
+  'Turn our lead handoff into one clear process',
 ];
 
 const ICONS = '/integrations/icons';
