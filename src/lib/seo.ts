@@ -215,7 +215,7 @@ const OFFER_DESCRIPTIONS: Record<string, string> = {
   [PRODUCT_IDS.DEEP_DIAGNOSTIC]: 'Operational maturity and AI opportunity analysis, 3 uses included',
   [PRODUCT_IDS.BLUEPRINT]: 'Operational transformation blueprint and AI deployment strategy, 3 uses included',
   [PRODUCT_IDS.FULL_STACK]: 'Analysis, blueprint, and transformation roadmap: 3 full runs',
-  [PRODUCT_IDS.OPERATIONAL]: 'Monthly Operational plan — Operational Workspace and 1 AI Workforce',
+  [PRODUCT_IDS.OPERATIONAL]: 'Monthly Operational plan — Operational Workspace and business workflows',
   [PRODUCT_IDS.BUSINESS]: 'Monthly Business plan for expanded AI operations and automation',
   [PRODUCT_IDS.OPERATIONAL_ANNUAL]: 'Operational plan billed annually — 12 months in one payment',
   [PRODUCT_IDS.BUSINESS_ANNUAL]: 'Business plan billed annually — 12 months in one payment',

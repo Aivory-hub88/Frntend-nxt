@@ -245,8 +245,8 @@ export function GrainPlanCard({
           </h3>
         </div>
 
-        <div className="px-6 pt-1">
-          {(subtitle || description) && <div className="max-w-[300px] text-[13.5px] leading-[1.5] text-[#5c6070]">{subtitle ?? description}</div>}
+        <div className="px-6 pt-5">
+          {(subtitle || description) && <div className="max-w-[300px] text-[16px] font-semibold leading-[1.45] text-[#33364a]">{subtitle ?? description}</div>}
         </div>
 
         <div className="px-6 pt-5">
@@ -265,7 +265,7 @@ export function GrainPlanCard({
           </RollButton>
         </div>
 
-        <ul className="mx-6 mt-5 space-y-[9px] border-t border-white/25 pb-7 pt-[18px] text-[13.5px] leading-[1.4] text-white">
+        <ul className="mx-6 mt-5 space-y-[9px] border-t border-white/25 pb-7 pt-[18px] text-[13.5px] font-medium leading-[1.4] text-white">
           {features.map((f) => (
             <li key={f.text} className={`flex gap-[10px] ${f.strong ? 'font-semibold text-white' : ''}`}>
               <Tick className="text-white" />
