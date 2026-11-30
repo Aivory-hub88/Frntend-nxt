@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import GrainBanner, { PALETTES } from './GrainBanner';
 import s from './landing.module.css';
+import AeGlyph from './AeGlyph';
 
 type Member = { name: string; avatar?: string; agent?: string };
 
@@ -86,21 +87,15 @@ export default function WorkspaceSection() {
 
         <div className={s.feats}>
           <div className={s.feat}>
-            <span className={s.featIc}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-4 8" /></svg>
-            </span>
+            <AeGlyph name="mention" className={s.featIc} />
             <p>Mention @people or @agents in the same thread to assign work.</p>
           </div>
           <div className={s.feat}>
-            <span className={s.featIc}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></svg>
-            </span>
+            <AeGlyph name="review" className={s.featIc} />
             <p>Review approvals, files and decisions alongside the thread.</p>
           </div>
           <div className={s.feat}>
-            <span className={s.featIc}>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c5 0 9 3.6 9 8s-4 8-9 8c-1.2 0-2.3-.2-3.4-.5L4 20l1.3-3.6C3.9 15 3 13.1 3 11c0-4.4 4-8 9-8z" /></svg>
-            </span>
+            <AeGlyph name="chat" className={s.featIc} />
             <p>Keep every conversation, workflow and handoff in one shared record.</p>
           </div>
         </div>

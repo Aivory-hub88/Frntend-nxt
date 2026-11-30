@@ -268,6 +268,78 @@ const GLYPHS = {
       </>
     ),
   },
+  mention: {
+    tone: 'blue',
+    art: (
+      <>
+        <circle cx="24" cy="24" r="6.500" fill={W} />
+        <path d="M30.500 17.500V27a4.500 4.500 0 0 0 9 0v-3a15.500 15.500 0 1 0-6.500 12.600" fill="none" stroke={W} strokeWidth="3.600" strokeLinecap="round" />
+      </>
+    ),
+  },
+  review: {
+    tone: 'amber',
+    art: (
+      <>
+        <rect x="10" y="8" width="23" height="30" rx="5" fill={W} fillOpacity=".95" />
+        <path d="M16 17h11M16 24h7" fill="none" stroke="#f0a400" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="32" cy="32" r="9" fill="#17c270" />
+        <path d="M28 32l3 3 5-6" fill="none" stroke={W} strokeWidth="2.800" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  gdpr: {
+    tone: 'blue',
+    art: (
+      <>
+        <circle cx="40.0" cy="24.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="37.9" cy="32.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="32.0" cy="37.9" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="24.0" cy="40.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="16.0" cy="37.9" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="10.1" cy="32.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="8.0" cy="24.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="10.1" cy="16.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="16.0" cy="10.1" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="24.0" cy="8.0" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="32.0" cy="10.1" r="1.900" fill={W} fillOpacity=".8" />
+        <circle cx="37.9" cy="16.0" r="1.900" fill={W} fillOpacity=".8" />
+        <path d="M18 24.500l4.500 4.500 8-9" fill="none" stroke={W} strokeWidth="3.800" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  lock: {
+    tone: 'green',
+    art: (
+      <>
+        <path d="M16 23v-6a8 8 0 0 1 16 0v6" fill="none" stroke={W} strokeOpacity=".7" strokeWidth="4.500" strokeLinecap="round" />
+        <rect x="11" y="21" width="26" height="20" rx="6" fill={W} />
+        <circle cx="24" cy="29" r="3.500" fill="#17c270" />
+        <path d="M24 30v5" stroke="#17c270" strokeWidth="3" strokeLinecap="round" />
+      </>
+    ),
+  },
+  nologs: {
+    tone: 'violet',
+    art: (
+      <>
+        <rect x="12" y="8" width="24" height="32" rx="5" fill={W} fillOpacity=".92" />
+        <path d="M18 17h12M18 24h12M18 31h7" fill="none" stroke="#b6a1f5" strokeWidth="3" strokeLinecap="round" />
+        <path d="M9 39L39 9" fill="none" stroke="#7650e6" strokeWidth="7" strokeLinecap="round" />
+        <path d="M9 39L39 9" fill="none" stroke={W} strokeWidth="3.200" strokeLinecap="round" />
+      </>
+    ),
+  },
+  private: {
+    tone: 'teal',
+    art: (
+      <>
+        <path d="M24 7l15 5v11c0 9-5.800 15-15 18-9.200-3-15-9-15-18V12z" fill={W} fillOpacity=".93" />
+        <circle cx="24" cy="21" r="5" fill="#14bd98" />
+        <path d="M21.500 23h5l1.500 9h-8z" fill="#14bd98" />
+      </>
+    ),
+  },
 } as const;
 
 export type GlyphName = keyof typeof GLYPHS;
