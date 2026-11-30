@@ -339,7 +339,7 @@ export default async function BlogPage(props: {
             name: "Aivory News & Insights",
             description: metadata.description,
             url: `${SITE_URL}/blog`,
-            publisher: { "@id": `${SITE_URL}/#organization` },
+            publisher: { "@id": `${SITE_URL}/#organisation` },
             blogPost: posts.map((post) => ({
               "@type": "BlogPosting",
               headline: post.title,

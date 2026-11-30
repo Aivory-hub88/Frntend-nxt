@@ -162,6 +162,7 @@ export function createOrganization(siteUrl: PublicSiteUrl) {
     sameAs: [
       'https://www.linkedin.com/company/aivoryai/',
       'https://www.producthunt.com/products/aivory-ai',
+      'https://www.saashub.com/aivory',
       'https://www.instagram.com/its.aivory',
       'https://www.youtube.com/@itsAivory',
       'https://www.threads.com/@its.aivory',
