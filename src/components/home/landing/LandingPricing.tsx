@@ -25,13 +25,10 @@ export default function LandingPricing() {
         <div className={s.head}>
           <span className={s.eyebrow}>Pricing</span>
           <h2 className={s.h2}>
-            Priced for progress.
+            Know what to fix first,
             <br />
-            <span className={s.dim}>Assess first, then choose how you operate.</span>
+            <span className={s.dim}>then run it</span>
           </h2>
-          <p className={s.lede}>
-            Start with a one-time diagnostic or blueprint, then choose an operating plan when your team is ready to deploy.
-          </p>
           {/* Same translucent, rounded, sticky toggle as /pricing. */}
           <div className="sticky top-24 z-50 flex justify-center">
             <div className="bg-white/60 p-1.5 rounded-full inline-flex border border-[#494949]/10 shadow-sm backdrop-blur-md" role="group" aria-label="Currency">

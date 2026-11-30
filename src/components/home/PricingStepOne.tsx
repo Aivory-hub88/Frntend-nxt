@@ -56,56 +56,56 @@ interface PricingCard {
 
 const cards: PricingCard[] = [
   {
-    title: 'Business Operations\nAssessment',
+    title: 'Assessment',
     price: 79,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 uses',
-    description: 'Map how work, data and approvals run today before spending on AI.',
+    description: "See what's slowing you down",
     features: [
-      '• 3 assessments included',
-      '• Operational maturity analysis',
-      '• Business objective alignment',
-      '• Operational bottleneck analysis',
-      '• AI opportunity mapping',
-      '• Process and data readiness',
+      '• 3 assessments',
+      '• How your work runs today',
+      '• Where it gets stuck',
+      '• How it fits your goals',
+      '• Where AI helps',
+      '• Whether your data is ready',
     ],
-    cta: 'Begin Assessment',
+    cta: 'Check my business',
     productId: PRODUCT_IDS.DEEP_DIAGNOSTIC,
   },
   {
-    title: 'Transformation\nBlueprint + Roadmap',
+    title: 'Blueprint + Roadmap',
     price: 249,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 uses',
-    description: 'Turn diagnostic findings into a sequenced workflow architecture and rollout plan.',
+    description: 'Know what to build, in what order',
     features: [
-      '• 3 blueprints + roadmaps included',
-      '• Operational transformation blueprint',
-      '• Future-state workflow architecture',
-      '• AI deployment strategy',
-      '• Integration recommendations',
-      '• Executive implementation framework',
+      '• 3 blueprints and roadmaps',
+      '• Your new way of working',
+      '• Step-by-step workflows',
+      '• Where AI agents fit',
+      '• Which apps to connect',
+      '• A rollout plan for leadership',
     ],
-    cta: 'Request Blueprint',
+    cta: 'Get my blueprint',
     productId: PRODUCT_IDS.BLUEPRINT,
   },
   {
-    title: 'Complete Transformation Package',
-    subtitle: 'Business Operations Assessment\n+\nTransformation Blueprint\n+\nTransformation Roadmap\n+\n1 Month Business Plan',
+    title: 'Complete Package',
+    subtitle: 'Assessment\n+\nBlueprint\n+\nRoadmap\n+\n1 Month Business Plan',
     price: 299,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 uses',
-    description: 'Assessment, blueprint and roadmap in one package, plus one month on the Business plan.',
+    description: 'Both, plus one month of running it',
     features: [
-      '• 3 full runs: Assessment → Blueprint → Roadmap',
-      '• Business Operations Assessment',
-      '• Transformation Blueprint',
-      '• Transformation Roadmap',
-      '• AI opportunity prioritisation',
-      '• Executive implementation plan',
-      '• Includes 1 month of Business plan (once per purchase)',
+      '• 3 full runs',
+      '• Assessment',
+      '• Blueprint',
+      '• Roadmap',
+      '• What to do first',
+      '• A plan for leadership',
+      '• 1 month of Business plan (once per purchase)',
     ],
-    cta: 'Start Transformation',
+    cta: 'Get everything',
     productId: PRODUCT_IDS.FULL_STACK,
     mostPopular: true,
   },
@@ -161,10 +161,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
             </div>
             <div className="w-full h-[3px] bg-[#c4c9b8] mt-2 rounded-full" />
           </div>
-          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Start With Clarity.</h2>
-          <p className="text-xl text-[#494949] font-light leading-relaxed">
-            Pay once for a clear diagnosis and rollout plan. No ongoing commitment required.
-          </p>
+          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pay once, get a clear plan</h2>
         </div>
 
         {/* Cards Grid */}
@@ -184,7 +181,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
               description={card.description}
               features={card.features.map((f) => {
                 const text = f.replace(/^• /, '');
-                return { text, strong: text.startsWith('Includes 1 month') };
+                return { text, strong: text.startsWith('1 month of Business plan') };
               })}
               cta={card.cta}
               onCta={() => setSelectedProduct(card.productId)}

@@ -28,11 +28,8 @@ export default function PricingClientWrapper({
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-12">
           <Heading className="text-[26px] sm:text-[28px] md:text-[28px] lg:text-[32px] font-normal tracking-tight text-[#1a1a1a]" style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}>
-            Priced for Progress.
+            Know what to fix first, then run it
           </Heading>
-          <p className="text-[#494949] text-xl max-w-2xl mx-auto font-light leading-relaxed mt-4">
-            Start with a one-time diagnostic or blueprint, then choose an operating plan when your team is ready to deploy.
-          </p>
         </div>
         <div className="flex justify-center sticky top-24 z-50">
           <div className="bg-white/60 p-1.5 rounded-full inline-flex border border-[#494949]/10 shadow-sm backdrop-blur-md">
