@@ -122,13 +122,10 @@ export default function AetherSection() {
             height={40}
           />
           <h2 className={s.h2}>
-            Aether understands and streamlines
+            Aivory transforms your business processes
             <br />
-            <span className={s.dim}>messy operations in 5&nbsp;minutes</span>
+            <span className={s.dim}>Aether is the brain and the engine behind it</span>
           </h2>
-          <p className={s.lede}>
-            The brain and engine behind Aivory learns your business, plans the change, then builds and runs it with governed agents
-          </p>
         </div>
         <div className={s.ae}>
           {CARDS.map((c) => (

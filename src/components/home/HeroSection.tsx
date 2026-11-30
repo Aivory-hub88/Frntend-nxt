@@ -12,13 +12,13 @@ export const WALKTHROUGH_URL = 'https://book.aivory.uk/book/aivory-call';
 
 const COPY = {
   en: {
-    title: 'Messy work? Just Aivory it',
+    title: 'Streamline your business in 3 minutes with Aivory',
     primary: 'Assess your operations',
     demo: 'Book Demo',
     note: 'Free account, no card, 3-minute analysis',
   },
   id: {
-    title: 'Kerjaan ribet? Di-Aivory-in aja',
+    title: 'Rapikan bisnis dalam 3 menit pakai Aivory',
     primary: 'Cek operasional bisnis',
     demo: 'Jadwalkan demo',
     note: 'Akun gratis, tanpa kartu, analisis 3 menit',
