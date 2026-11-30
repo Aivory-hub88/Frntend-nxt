@@ -53,40 +53,15 @@
   color: var(--ink);
 }
 
-/* The word stays real text for search engines and screen readers; what shows is
-   the wordmark, cut out of an ink fill. Width follows the logo's 204.755 x 29.72. */
+/* The brand name stays real text in the h1 for search engines and screen
+   readers, but is not shown: the navbar already carries the wordmark. */
 .brand {
-  display: block;
-  width: calc(0.372em * 6.89);
-  height: 0.372em;
-  margin: 0 auto 0.35em;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
   white-space: nowrap;
-  color: transparent;
-  background-color: var(--ink);
-  -webkit-mask: url('/aivory-wordmark.svg') center / contain no-repeat;
-  mask: url('/aivory-wordmark.svg') center / contain no-repeat;
-}
-
-@media (forced-colors: active) {
-  .brand {
-    width: auto;
-    height: auto;
-    color: CanvasText;
-    background: none;
-    -webkit-mask: none;
-    mask: none;
-  }
-}
-
-.sub {
-  margin: 14px 0 0;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
-  font-weight: 400;
-  font-size: 23.9px;
-  line-height: 1.45;
-  text-wrap: balance;
-  color: rgba(17, 18, 20, 0.6);
+  opacity: 0;
 }
 
 .cta {
@@ -1175,10 +1150,6 @@
   .h {
     font-size: 44px;
     white-space: nowrap;
-  }
-  .sub {
-    max-width: 640px;
-    margin-inline: auto;
   }
   .rails {
     padding-top: clamp(40px, 6svh, 80px);

@@ -35,13 +35,13 @@ const ROWS = [[...RAIL_A, ...RAIL_B]];
 const byId = (ids: string[]) => ids.map((id) => HERO_CARDS.find((c) => c.id === id)!);
 
 /**
- * The hero is one light field: the headline, sub line, the console-style prompt
+ * The hero is one light field: the headline, the console-style prompt
  * and buttons on top, and one rail of cards running along the foot. The layout
  * and motion are the same at every width; only the card size changes. The rail
  * is a CSS animation (transform only), so there is no script loop here.
  *
  * `hero` opts the whole block out of ScrollRevealProvider's global `h2, p`
- * GSAP pass, which would otherwise hold the subline at opacity 0 on first paint.
+ * GSAP pass.
  */
 export default function HeroSection() {
   return (
@@ -53,9 +53,6 @@ export default function HeroSection() {
               <span className={styles.brand}>Aivory</span>{' '}
               Make your business work as one
             </h1>
-            <p className={styles.sub}>
-              Run your business, without the busywork
-            </p>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
               <HeroBlob />
