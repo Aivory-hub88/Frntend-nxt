@@ -13,9 +13,9 @@ import {
 
 export const revalidate = 3600;
 
-const PAGE_TITLE = "NVIDIA Inception Program — Aivory";
+const PAGE_TITLE = "NVIDIA Inception Program Badge & Member Benefits";
 const PAGE_DESCRIPTION =
-  "Aivory AI is a member of the NVIDIA Inception Program (2026), gaining hardware, training and go-to-market support from NVIDIA.";
+  "See the NVIDIA Inception Program badge and what membership offers a startup, from Aivory, a 2026 member: technical support, training and go-to-market.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -84,7 +84,7 @@ export default function NvidiaInceptionPage() {
           "@type": "WebPage",
           "@id": `${SITE_URL}/nvidia-inception#webpage`,
           url: `${SITE_URL}/nvidia-inception`,
-          name: "NVIDIA Inception Program — Aivory",
+          name: PAGE_TITLE,
           description: PAGE_DESCRIPTION,
           isPartOf: { "@id": `${SITE_URL}/#website` },
           about: {
