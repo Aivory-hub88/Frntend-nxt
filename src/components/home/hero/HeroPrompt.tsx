@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './HeroOrbit.module.css';
 
@@ -71,15 +71,14 @@ function useTypedExample(paused: boolean) {
 }
 
 /**
- * The console composer from the dashboard, on the hero: message on top, + and
- * send in a toolbar row, and the "connect your apps" strip underneath. Sending
+ * The console composer from the dashboard, on the hero: message on top, send in
+ * a toolbar row, and the "connect your apps" strip underneath. Sending
  * keeps the prompt for after sign-up and opens the free analysis.
  */
 export default function HeroPrompt() {
   const router = useRouter();
   const [value, setValue] = useState('');
   const [focused, setFocused] = useState(false);
-  const ref = useRef<HTMLTextAreaElement>(null);
   const example = useTypedExample(focused || value.length > 0);
 
   const send = (e?: FormEvent) => {
@@ -103,7 +102,6 @@ export default function HeroPrompt() {
     <form className={styles.prompt} onSubmit={send}>
       <div className={styles.promptCard} data-glass>
         <textarea
-          ref={ref}
           rows={2}
           value={value}
           onChange={(e) => setValue(e.target.value)}
@@ -115,16 +113,6 @@ export default function HeroPrompt() {
           className={styles.promptInput}
         />
         <div className={styles.promptBar}>
-          <button
-            type="button"
-            className={styles.promptIcon}
-            aria-label="Add a file"
-            onClick={() => ref.current?.focus()}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
           <button type="submit" className={styles.promptSend} aria-label="Send">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="9 10 4 15 9 20" />
