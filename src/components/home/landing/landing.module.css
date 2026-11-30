@@ -2172,9 +2172,10 @@
   font-size: 13.5px;
   color: var(--ink-2);
 }
-.cmpMark[data-status='yes'] svg { color: #2e3d44; }
-.cmpMark[data-status='warn'] svg { color: #7d8b92; }
-.cmpMark[data-status='no'] svg { color: #a9b4b9; }
+.cmpGlyph {
+  width: 24px;
+  height: 24px;
+}
 .cmpMark[data-status='no'] { color: #9aa6ab; }
 .cmpYes {
   display: inline-flex;
@@ -2183,17 +2184,6 @@
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-}
-.cmpYesDot {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .cmpLogo {
   display: block;

@@ -340,6 +340,39 @@ const GLYPHS = {
       </>
     ),
   },
+  yes: {
+    tone: 'green',
+    art: (
+      <>
+        <path d="M13 25l7.500 7.500L35 17" fill="none" stroke={W} strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  partly: {
+    tone: 'amber',
+    art: (
+      <>
+        <circle cx="24" cy="24" r="14" fill={W} fillOpacity=".5" />
+        <path d="M24 10a14 14 0 0 1 0 28z" fill={W} />
+      </>
+    ),
+  },
+  no: {
+    tone: 'white',
+    art: (
+      <>
+        <path d="M15 24h18" fill="none" stroke="#a3abb8" strokeWidth="5" strokeLinecap="round" />
+      </>
+    ),
+  },
+  included: {
+    tone: 'white',
+    art: (
+      <>
+        <path d="M13 25l7.500 7.500L35 17" fill="none" stroke="#2563f0" strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
 } as const;
 
 export type GlyphName = keyof typeof GLYPHS;

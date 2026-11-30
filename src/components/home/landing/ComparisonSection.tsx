@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import s from './landing.module.css';
+import AeGlyph, { type GlyphName } from './AeGlyph';
 
 type Status = 'yes' | 'no' | 'warn';
 
@@ -20,25 +21,13 @@ const LABEL: Record<Status, string> = { yes: 'Yes', warn: 'Partly', no: 'No' };
 const rowLines = (i: number) => ({ '--r': String(i + 2), '--rl': String(2 * i + 2), '--rm': String(2 * i + 3) }) as CSSProperties;
 const HEAD_LINES = { '--r': '1', '--rl': '1', '--rm': '1' } as CSSProperties;
 
-/** Neutral marks for the other columns: filled = yes, half = partly, dashed ring = no. */
+const GLYPH: Record<Status, GlyphName> = { yes: 'yes', warn: 'partly', no: 'no' };
+
+/** Marks for the other columns, in the same app-icon tiles as the rest of the page. */
 function Mark({ status }: { status: Status }) {
   return (
     <span className={s.cmpMark} data-status={status}>
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-        {status === 'yes' && (
-          <>
-            <circle cx="11" cy="11" r="10" fill="currentColor" />
-            <path d="M6.8 11.3l2.8 2.8 5.6-6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </>
-        )}
-        {status === 'warn' && (
-          <>
-            <circle cx="11" cy="11" r="9.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M11 1.75a9.25 9.25 0 0 1 0 18.5z" fill="currentColor" />
-          </>
-        )}
-        {status === 'no' && <circle cx="11" cy="11" r="9.25" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2.4 2.6" />}
-      </svg>
+      <AeGlyph name={GLYPH[status]} className={s.cmpGlyph} />
       <span className={s.cmpMarkLabel}>{LABEL[status]}</span>
     </span>
   );
@@ -47,11 +36,7 @@ function Mark({ status }: { status: Status }) {
 function AivoryMark() {
   return (
     <span className={s.cmpYes}>
-      <span className={s.cmpYesDot}>
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M2.6 6.2l2.2 2.2 4.6-4.9" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      <AeGlyph name="included" className={s.cmpGlyph} />
       <span className={s.cmpMarkLabel}>Included</span>
     </span>
   );
