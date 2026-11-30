@@ -74,7 +74,7 @@ interface Plan {
 const plans: Plan[] = [
   {
     name: 'Operational',
-    description: 'For organisations beginning their operational transformation journey.',
+    description: 'For your first team',
     price: 20,
     frequency: '/month',
     billingNote: 'Billed monthly',
@@ -94,7 +94,7 @@ const plans: Plan[] = [
   },
   {
     name: 'Business',
-    description: 'For growing organisations modernising multiple business functions.',
+    description: 'For several teams',
     price: 99,
     frequency: '/month',
     billingNote: 'Billed monthly',
@@ -116,7 +116,7 @@ const plans: Plan[] = [
   },
   {
     name: 'Enterprise',
-    description: 'For organisation-wide transformation with enterprise governance.',
+    description: 'For the whole company',
     price: 0,
     customPriceString: 'Custom',
     frequency: 'Contact Sales',
@@ -215,10 +215,7 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
             </div>
             <div className="w-full h-[3px] bg-[#c4c9b8] mt-2 rounded-full" />
           </div>
-          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Choose how your organisation runs on Aivory.</h2>
-          <p className="text-xl text-[#494949] font-light leading-relaxed">
-            Scale into recurring workspaces, workflow automation, and team-wide agent governance with predictable monthly or annual billing.
-          </p>
+          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
 
         {/* Billing period */}
