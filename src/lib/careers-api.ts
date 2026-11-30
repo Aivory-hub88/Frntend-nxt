@@ -3,6 +3,7 @@
  * Handles all API calls for the careers/vacancies system
  */
 
+import { normaliseRichContent } from "./careers-content";
 import { resolveFetchBase } from "./services";
 
 /**
@@ -33,6 +34,14 @@ export interface Vacancy {
   updated_at: string;
 }
 
+function normaliseVacancy(vacancy: Vacancy): Vacancy {
+  return {
+    ...vacancy,
+    description: normaliseRichContent(vacancy.description),
+    requirements: normaliseRichContent(vacancy.requirements),
+  };
+}
+
 /**
  * Fetch all open vacancies from the careers service
  * @returns Promise resolving to array of open vacancies
@@ -60,7 +69,7 @@ export async function getVacancies(): Promise<Vacancy[]> {
     }
 
     const vacancies: Vacancy[] = await response.json();
-    return vacancies;
+    return vacancies.map(normaliseVacancy);
   } catch (error) {
     console.error("[CareersAPI] Fetch vacancies failed:", error);
     return [];
@@ -89,7 +98,7 @@ export async function getVacancy(vacancyId: string): Promise<Vacancy | null> {
     }
 
     const vacancy: Vacancy = await response.json();
-    return vacancy;
+    return normaliseVacancy(vacancy);
   } catch (error) {
     console.error("[CareersAPI] Fetch vacancy failed:", error);
     return null;
