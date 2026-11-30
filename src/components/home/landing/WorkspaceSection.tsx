@@ -24,7 +24,7 @@ const avatar = (slug: string) => `/landing/avatars/${slug}.webp`;
 // Same portraits and names as the user dashboard roster (lib/agentRoster.generated.ts):
 // Lex = leads_qualifier, Aira = chief_of_staff, Finn = finance_invoice_ops.
 function AgentAvatar({ type }: { type: string }) {
-  return <img className={s.agentPic} src={`/landing/agents/${type}.svg`} alt="" />;
+  return <img className={s.agentPic} src={`/landing/agents/${type}.webp`} alt="" />;
 }
 
 export default function WorkspaceSection() {

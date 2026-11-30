@@ -446,14 +446,9 @@
 .hwAv {
   width: 40px;
   height: 40px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
+  border-radius: 50%;
+  object-fit: cover;
   flex: none;
-  background: linear-gradient(160deg, #4a90ff, #2563f0);
 }
 .hwChip {
   font-size: 11.5px;
@@ -553,6 +548,8 @@
 .glyph[data-tone='teal'] { --tile: linear-gradient(160deg, #3fd6b4, #14bd98); }
 .glyph[data-tone='amber'] { --tile: linear-gradient(160deg, #ffd25a, #f8b517); }
 .glyph[data-tone='grey'] { --tile: linear-gradient(160deg, #b3b9c4, #959dab); }
+.glyph[data-tone='ink'] { --tile: linear-gradient(160deg, #2b3648, #141b2b); }
+.glyph[data-tone='violet'] { --tile: linear-gradient(160deg, #9a7bf7, #7650e6); }
 .glyph[data-tone='white'] { --tile: linear-gradient(160deg, #ffffff, #f3f4f7); }
 /* Understands */
 .aeSource {
@@ -938,61 +935,8 @@
   gap: 12px;
 }
 .capBadge {
-  inline-size: 38px;
-  block-size: 38px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.capBadgeApps {
-  color: #0f1f26;
-  background: linear-gradient(180deg, #ffffff, #f3f5f8);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 4px 10px -2px rgba(15, 23, 42, 0.08);
-}
-.capBadgeMcp {
-  color: #ffffff;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 58%), #007aff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 0 3px rgba(0, 122, 255, 0.13),
-    0 6px 14px -3px rgba(0, 122, 255, 0.35);
-}
-.capBadgeA2a {
-  color: #ffffff;
-  background: linear-gradient(180deg, #243242, #0f172a);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 0 0 3px rgba(15, 23, 42, 0.08),
-    0 6px 14px -3px rgba(15, 23, 42, 0.28);
-}
-.capGlyph {
-  display: block;
-  inline-size: 19px;
-  block-size: 19px;
-  background-color: currentColor;
-  flex: none;
-  pointer-events: none;
-  forced-color-adjust: none;
-}
-.capGlyphPuzzle {
-  -webkit-mask: url('/landing/strip/puzzle.svg') no-repeat center / contain;
-  mask: url('/landing/strip/puzzle.svg') no-repeat center / contain;
-}
-.capGlyphMcp {
-  inline-size: 18px;
-  block-size: 18px;
-  -webkit-mask: url('/landing/mcp.svg') no-repeat center / contain;
-  mask: url('/landing/mcp.svg') no-repeat center / contain;
-}
-.capGlyphA2a {
-  inline-size: 20px;
-  block-size: 20px;
-  -webkit-mask: url('/landing/strip/a2a.svg') no-repeat center / contain;
-  mask: url('/landing/strip/a2a.svg') no-repeat center / contain;
+  width: 40px;
+  height: 40px;
 }
 .chip {
   display: inline-flex;
@@ -1327,16 +1271,16 @@
   height: 80%;
 }
 .icoHot {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%), var(--ios-blue);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 0 4px rgba(0, 122, 255, 0.16), 0 6px 16px rgba(0, 122, 255, 0.35);
+  aspect-ratio: 1;
+  border-radius: 32%;
+  box-shadow: 0 0 0 4px rgba(37, 99, 240, 0.16), 0 6px 16px rgba(37, 99, 240, 0.3);
 }
-.icoHot img {
-  width: 56%;
-  height: 56%;
-  filter: brightness(0) invert(1);
+.icoHotGlyph {
+  width: 100%;
+  height: 100%;
 }
 
-/* Roles: glossy iOS app glyphs on the glass, no boxes */
+/* Roles: app-icon glyphs on the glass, no boxes */
 .roles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1351,18 +1295,8 @@
   gap: 9px;
 }
 .roleIc {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(180deg, #48484a, #1c1c1e);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 14px rgba(0, 0, 0, 0.22);
-}
-.roleIc svg {
-  width: 22px;
-  height: 22px;
+  width: 46px;
+  height: 46px;
 }
 .role > span:last-child {
   font-size: 12px;
@@ -1402,6 +1336,10 @@
   min-height: 44px;
   padding: 12px 0;
   border-top: 1px solid var(--ios-sep);
+}
+.bxGlyph {
+  width: 32px;
+  height: 32px;
 }
 .bx {
   width: 32px;

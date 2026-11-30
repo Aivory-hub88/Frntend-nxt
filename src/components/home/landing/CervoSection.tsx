@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
-import { ChartColumn, CircleDollarSign, Headset, Monitor, Package, Scale, Settings2, TrendingUp, Users, type LucideIcon } from 'lucide-react';
 import GrainBanner, { PALETTES } from './GrainBanner';
 import s from './landing.module.css';
+import AeGlyph, { type GlyphName } from './AeGlyph';
 
 // 7 x 5 grid; the MCP tile sits mid-grid and is the lit one. `tint` colours
 // icons whose SVGs are white-only (drawn for dark backgrounds).
@@ -43,18 +43,17 @@ const APP_ICONS: Array<{ name: string; src: string; wide?: boolean; tint?: strin
   { name: 'Tencent Cloud', src: 'tencent-cloud.svg' },
 ];
 
-// Role glyphs: Lucide icons on graphite squircles, the same treatment as the
-// How it works numbers and the Aether stage icons.
-const ROLES: Array<{ label: string; Icon: LucideIcon }> = [
-  { label: 'Finance', Icon: CircleDollarSign },
-  { label: 'Sales', Icon: TrendingUp },
-  { label: 'Operations', Icon: Settings2 },
-  { label: 'Support', Icon: Headset },
-  { label: 'People', Icon: Users },
-  { label: 'Procurement', Icon: Package },
-  { label: 'Legal', Icon: Scale },
-  { label: 'IT', Icon: Monitor },
-  { label: 'Analytics', Icon: ChartColumn },
+// Role glyphs: the same app-icon tiles as the Aether section.
+const ROLES: Array<{ label: string; glyph: GlyphName }> = [
+  { label: 'Finance', glyph: 'finance' },
+  { label: 'Sales', glyph: 'sales' },
+  { label: 'Operations', glyph: 'operations' },
+  { label: 'Support', glyph: 'support' },
+  { label: 'People', glyph: 'people' },
+  { label: 'Procurement', glyph: 'procurement' },
+  { label: 'Marketing', glyph: 'marketing' },
+  { label: 'Researcher', glyph: 'researcher' },
+  { label: 'Analytics', glyph: 'analytics' },
 ];
 
 function Line({ d }: { d: string }) {
@@ -66,7 +65,7 @@ function Line({ d }: { d: string }) {
 }
 
 function AgentPic({ type, className }: { type: string; className?: string }) {
-  return <img className={`${s.agentPic} ${className ?? ''}`} src={`/landing/agents/${type}.svg`} alt="" />;
+  return <img className={`${s.agentPic} ${className ?? ''}`} src={`/landing/agents/${type}.webp`} alt="" />;
 }
 
 function Task({ src, badge, tone, text, result, working }: {
@@ -122,9 +121,7 @@ export default function CervoSection() {
         <div className={s.caps} role="group" aria-label="Connectivity architecture">
           <div className={`${s.cap} ${s.capApps}`}>
             <div className={s.capTop}>
-              <span className={`${s.capBadge} ${s.capBadgeApps}`} aria-hidden="true">
-                <span className={`${s.capGlyph} ${s.capGlyphPuzzle}`} />
-              </span>
+              <AeGlyph name="apps" className={s.capBadge} />
               <span className={s.stack} aria-hidden="true">
                 <i style={{ '--i': 0 } as React.CSSProperties}><img src="/landing/strip/gmail.svg" alt="" /></i>
                 <i style={{ '--i': 1 } as React.CSSProperties}><img src="/integrations/icons/google-calendar.svg" alt="" /></i>
@@ -142,9 +139,7 @@ export default function CervoSection() {
 
           <div className={`${s.cap} ${s.capMcp}`}>
             <div className={s.capTop}>
-              <span className={`${s.capBadge} ${s.capBadgeMcp}`} aria-hidden="true">
-                <span className={`${s.capGlyph} ${s.capGlyphMcp}`} />
-              </span>
+              <AeGlyph name="mcp" className={s.capBadge} />
               <span className={s.chip}>
                 <i className={`${s.capDot} ${s.capDotBlue}`} aria-hidden="true" />
                 <span className={s.chipLabel}>Model Context Protocol</span>
@@ -158,9 +153,7 @@ export default function CervoSection() {
 
           <div className={`${s.cap} ${s.capA2a}`}>
             <div className={s.capTop}>
-              <span className={`${s.capBadge} ${s.capBadgeA2a}`} aria-hidden="true">
-                <span className={`${s.capGlyph} ${s.capGlyphA2a}`} />
-              </span>
+              <AeGlyph name="a2a" className={s.capBadge} />
               <span className={s.chip}>
                 <i className={`${s.capDot} ${s.capDotGreen}`} aria-hidden="true" />
                 <span className={s.chipWordmark} role="img" aria-label="Agent2Agent" />
@@ -199,7 +192,7 @@ export default function CervoSection() {
             <div className={`${s.igp} ${s.icons}`}>
               {APP_ICONS.map((app) =>
                 app.src === 'MCP' ? (
-                  <span key={app.name} className={`${s.icoT} ${s.icoHot}`}><img src="/landing/mcp.svg" alt="MCP" /></span>
+                  <span key={app.name} className={s.icoHot} role="img" aria-label="MCP"><AeGlyph name="mcp" className={s.icoHotGlyph} /></span>
                 ) : (
                   <span key={app.name} className={`${s.icoT} ${app.wide ? s.icoWide : ''}`}>
                     {app.tint ? (
@@ -227,7 +220,7 @@ export default function CervoSection() {
             <p className={s.igd}>Give each agent the reasoning model and toolkit its role needs. Finance thinks like finance, sales like sales.</p>
             <div className={`${s.igp} ${s.roles}`}>
               {ROLES.map((r) => (
-                <div key={r.label} className={s.role}><span className={s.roleIc}><r.Icon strokeWidth={1.8} aria-hidden="true" /></span><span>{r.label}</span></div>
+                <div key={r.label} className={s.role}><AeGlyph name={r.glyph} className={s.roleIc} /><span>{r.label}</span></div>
               ))}
             </div>
           </article>
@@ -238,9 +231,9 @@ export default function CervoSection() {
             <div className={`${s.igp} ${s.agentp}`}>
               <div className={s.st}><i />Active · Browser · Files · Sandbox</div>
               <div className={s.flow}>
-                <span className={s.bx}><Line d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z" /></span>
+                <AeGlyph name="globe" className={s.bxGlyph} />
                 <span className={s.ln} />
-                <span className={s.bx}><Line d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6L19 9.4V19a2 2 0 01-2 2z" /></span>
+                <AeGlyph name="file" className={s.bxGlyph} />
                 <span className={s.ln} />
                 <span className={s.bx}><img src="/integrations/icons/google-drive.svg" alt="Google Drive" /></span>
               </div>

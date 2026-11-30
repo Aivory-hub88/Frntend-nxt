@@ -123,6 +123,151 @@ const GLYPHS = {
       </>
     ),
   },
+  finance: {
+    tone: 'green',
+    art: (
+      <>
+        <circle cx="24" cy="24" r="15" fill={W} fillOpacity=".94" />
+        <path d="M29 18.500c-1-2-3-2.800-5.200-2.800-2.800 0-4.800 1.500-4.800 3.800 0 5.500 10.500 2.800 10.500 8.600 0 2.500-2.300 4.200-5.400 4.200-2.600 0-4.700-1.100-5.600-3.200M24 12.500v3M24 32.500v3" fill="none" stroke="#17c270" strokeWidth="3" strokeLinecap="round" />
+      </>
+    ),
+  },
+  sales: {
+    tone: 'blue',
+    art: (
+      <>
+        <rect x="9" y="28" width="8" height="12" rx="3" fill={W} fillOpacity=".55" />
+        <rect x="20" y="22" width="8" height="18" rx="3" fill={W} fillOpacity=".75" />
+        <rect x="31" y="15" width="8" height="25" rx="3" fill={W} />
+        <path d="M10 20l9-8 6 4 11-9" fill="none" stroke="#ffd25a" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  operations: {
+    tone: 'grey',
+    art: (
+      <>
+        <rect x="9" y="12" width="30" height="9" rx="4.500" fill={W} fillOpacity=".6" />
+        <rect x="9" y="27" width="30" height="9" rx="4.500" fill={W} fillOpacity=".6" />
+        <circle cx="31" cy="16.500" r="7" fill={W} />
+        <circle cx="17" cy="31.500" r="7" fill={W} />
+      </>
+    ),
+  },
+  support: {
+    tone: 'teal',
+    art: (
+      <>
+        <path d="M11 27v-4a13 13 0 0 1 26 0v4" fill="none" stroke={W} strokeWidth="4" strokeLinecap="round" />
+        <rect x="7" y="23" width="10" height="15" rx="5" fill={W} />
+        <rect x="31" y="23" width="10" height="15" rx="5" fill={W} />
+        <path d="M36 37c-1 3-4 4.500-9 4.500" fill="none" stroke={W} strokeOpacity=".7" strokeWidth="3" strokeLinecap="round" />
+      </>
+    ),
+  },
+  people: {
+    tone: 'amber',
+    art: (
+      <>
+        <circle cx="31" cy="18" r="6" fill={W} fillOpacity=".62" />
+        <path d="M22 39c0-7 4-11 9-11s9 4 9 11z" fill={W} fillOpacity=".62" />
+        <circle cx="19" cy="16" r="7.500" fill={W} />
+        <path d="M7 39c0-8.500 5.300-13 12-13s12 4.500 12 13z" fill={W} />
+      </>
+    ),
+  },
+  procurement: {
+    tone: 'white',
+    art: (
+      <>
+        <path d="M24 8l15 7.500-15 7.500-15-7.500z" fill="#ffc83d" />
+        <path d="M9 15.500L24 23v18L9 33.500z" fill="#f09a1a" />
+        <path d="M39 15.500L24 23v18l15-7.500z" fill="#f8ab17" fillOpacity=".85" />
+      </>
+    ),
+  },
+  marketing: {
+    tone: 'violet',
+    art: (
+      <>
+        <path d="M12 20h8l16-10v28L20 28h-8a4 4 0 0 1-4-4 4 4 0 0 1 4-4z" fill={W} fillOpacity=".95" />
+        <path d="M15 28h7l3 11a3 3 0 0 1-6 1z" fill={W} fillOpacity=".66" />
+        <path d="M40 19a7 7 0 0 1 0 10" fill="none" stroke={W} strokeWidth="3.200" strokeLinecap="round" />
+      </>
+    ),
+  },
+  researcher: {
+    tone: 'blue',
+    art: (
+      <>
+        <path d="M29 29l10 10" fill="none" stroke={W} strokeWidth="6" strokeLinecap="round" />
+        <circle cx="21" cy="21" r="13" fill={W} fillOpacity=".95" />
+        <path d="M15 25v-3M21 25v-8M27 25v-5" fill="none" stroke="#2563f0" strokeWidth="3" strokeLinecap="round" />
+      </>
+    ),
+  },
+  analytics: {
+    tone: 'white',
+    art: (
+      <>
+        <circle cx="22" cy="26" r="15" fill="#2f6bf5" />
+        <path d="M26 22V7a15 15 0 0 1 15 15z" fill="#1fce7b" />
+        <circle cx="22" cy="26" r="6" fill={W} />
+      </>
+    ),
+  },
+  globe: {
+    tone: 'blue',
+    art: (
+      <>
+        <circle cx="24" cy="24" r="15" fill={W} fillOpacity=".95" />
+        <path d="M9 24h30M24 9c-10 9-10 21 0 30M24 9c10 9 10 21 0 30" fill="none" stroke="#2563f0" strokeWidth="2.600" strokeLinecap="round" />
+      </>
+    ),
+  },
+  file: {
+    tone: 'amber',
+    art: (
+      <>
+        <path d="M13 12a4 4 0 0 1 4-4h12l8 8v20a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill={W} fillOpacity=".95" />
+        <path d="M29 8l8 8h-8z" fill="#ffe3a1" />
+        <path d="M19 24h12M19 31h8" fill="none" stroke="#f0a400" strokeWidth="3" strokeLinecap="round" />
+      </>
+    ),
+  },
+  apps: {
+    tone: 'white',
+    art: (
+      <>
+        <rect x="9" y="9" width="14" height="14" rx="4.500" fill="#2f6bf5" />
+        <rect x="25" y="9" width="14" height="14" rx="7" fill="#ffc83d" />
+        <rect x="9" y="25" width="14" height="14" rx="4.500" fill="#1fce7b" />
+        <rect x="25" y="25" width="14" height="14" rx="4.500" fill="#ff5a4f" />
+      </>
+    ),
+  },
+  mcp: {
+    tone: 'blue',
+    art: (
+      <>
+        <path d="M24 34v9" fill="none" stroke={W} strokeOpacity=".65" strokeWidth="4.500" strokeLinecap="round" />
+        <rect x="16" y="6" width="5" height="13" rx="2.500" fill={W} fillOpacity=".7" />
+        <rect x="27" y="6" width="5" height="13" rx="2.500" fill={W} fillOpacity=".7" />
+        <path d="M11 18a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v5a13 13 0 0 1-26 0z" fill={W} />
+        <circle cx="24" cy="24" r="4" fill="#2563f0" />
+      </>
+    ),
+  },
+  a2a: {
+    tone: 'ink',
+    art: (
+      <>
+        <path d="M15 14c8-7 18-4 20 5M33 34c-8 7-18 4-20-5" fill="none" stroke={W} strokeOpacity=".55" strokeWidth="3.200" strokeLinecap="round" />
+        <circle cx="14" cy="22" r="8" fill="#4a90ff" />
+        <circle cx="34" cy="26" r="8" fill="#35d98b" />
+      </>
+    ),
+  },
 } as const;
 
 export type GlyphName = keyof typeof GLYPHS;
