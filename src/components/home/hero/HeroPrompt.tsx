@@ -5,26 +5,23 @@ import { useRouter } from 'next/navigation';
 import styles from './HeroOrbit.module.css';
 import { useLanguage } from '@/components/context/LanguageContext';
 
-/** The opening line says what happens; then everyday complaints, the "messy work" of the headline.
- *  They type themselves into the empty field one after another. No full stops (on-screen copy rule). */
+/** The hero's subheadline lives in the prompt and changes: the platform line first, then the
+ *  campaign pillars (automate, delegate, transform) and a closing question. They type
+ *  themselves into the empty field. No full stops, no "now" or "today". */
 const EXAMPLES = {
   en: [
-    'Aivory is the operating layer for business transformation: tell it what\'s messy, it plans the fix and puts it to work',
-    'Invoices take us forever',
-    'Approvals keep getting stuck',
-    'We type the same data three times',
-    'Leads go cold before anyone calls',
-    'Nobody knows where the order is',
-    'Month end is chaos every time',
+    'Bring your customers, daily tasks, and AI agents into one no-code platform',
+    'Let Aivory take the busywork off your team’s plate',
+    'Give your team AI agents they can work with on Aivory',
+    'Start changing how your company works with Aivory',
+    'What could your team do if work felt simpler with Aivory?',
   ],
   id: [
-    'Aivory itu lapisan operasi untuk transformasi bisnis: ceritain yang ribet, solusinya disusun dan dijalankan',
-    'Invoice lama banget kelarnya',
-    'Approval sering nyangkut',
-    'Data yang sama diketik tiga kali',
-    'Prospek keburu dingin sebelum ditelepon',
-    'Nggak ada yang tahu pesanannya sampai mana',
-    'Tutup buku selalu kacau',
+    'Satukan pelanggan, kerjaan harian, dan AI agent di satu platform tanpa coding',
+    'Biar Aivory yang angkat kerjaan repetitif dari tim kamu',
+    'Kasih tim kamu AI agent yang bisa diajak kerja bareng di Aivory',
+    'Mulai ubah cara kerja perusahaan kamu bareng Aivory',
+    'Tim kamu bisa ngapain aja kalau kerja terasa lebih simpel bareng Aivory?',
   ],
 };
 
