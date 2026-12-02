@@ -3,6 +3,7 @@ import HeroSection from '@/components/home/HeroSection';
 import Footer from '@/components/Footer';
 import ScrollRevealProvider from '@/components/home/ScrollRevealProvider';
 import { AmbientBackground } from '@/components/ui/AmbientBackground';
+import ProofStripSection from '@/components/home/landing/ProofStripSection';
 import OperatingCycleSection from '@/components/home/landing/OperatingCycleSection';
 import PlatformArchitectureSection from '@/components/home/landing/PlatformArchitectureSection';
 import PromoVideoSection from '@/components/home/landing/PromoVideoSection';
@@ -33,6 +34,8 @@ export default function HomePage() {
 
         <div id="landing-bands" className={`${styles.landing} no-word-split`}>
           <SectionReveal rootId="landing-bands" />
+          {/* Section 2 — Proof strip (Client logos + NVIDIA, Product Hunt, SaaSHub) */}
+          <ProofStripSection />
           {/* Section 3 — Operating cycle */}
           <OperatingCycleSection />
           {/* Section 4 — Platform architecture (3 products, 1 governance layer + Aether & Cervo highlights) */}
