@@ -50,8 +50,7 @@ function RollLabel({ children }: { children: string }) {
   );
 }
 
-/** How many times each rail repeats its cards. One repeat is one loop of the
- *  animation, so four keep the row filled on screens up to about 5000px wide. */
+/** How many times each rail repeats its cards on desktop for seamless CSS marquee. */
 const COPIES = [0, 1];
 
 /** Two rails: every card once. Surfaces take turns (gradient, photo, dark UI, white)
@@ -125,20 +124,21 @@ export default function HeroSection() {
           </div>
 
           <div className={styles.rails} style={{ paddingBottom: '64px' }} aria-label="Capabilities across Aivory">
-            {ROWS.map((ids, r) => (
-              <div key={r} className={styles.row} data-dir={r ? 'back' : 'fwd'}>
-                <div className={styles.track}>
-                  {COPIES.map((copyIdx) =>
-                    byId(ids).map((def) => (
-                      // The upper rail's first run is the readable one; the second copy is purely seamless loop geometry.
-                      <div key={`${copyIdx}-${def.id}`} className={styles.slot} aria-hidden={r > 0 || copyIdx > 0 || undefined}>
-                        <HeroCard def={def} decorative={r > 0 || copyIdx > 0} />
-                      </div>
-                    )),
-                  )}
-                </div>
+            <div className={styles.row} data-dir="fwd">
+              <div className={styles.track}>
+                {COPIES.map((copyIdx) =>
+                  HERO_CARDS.map((def) => (
+                    <div
+                      key={`${copyIdx}-${def.id}`}
+                      className={`${styles.slot} ${copyIdx > 0 ? styles.slotDup : ''}`}
+                      aria-hidden={copyIdx > 0 || undefined}
+                    >
+                      <HeroCard def={def} decorative={copyIdx > 0} />
+                    </div>
+                  )),
+                )}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>
