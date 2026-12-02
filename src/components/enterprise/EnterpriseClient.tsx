@@ -202,7 +202,7 @@ export default function EnterpriseClient() {
                   width={3030}
                   height={293}
                   loading="lazy"
-                  className="h-auto w-full max-w-[860px] opacity-85"
+                  className="h-auto w-full max-w-[1060px] opacity-85"
                 />
               </div>
 
