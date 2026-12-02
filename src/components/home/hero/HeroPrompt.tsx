@@ -143,22 +143,22 @@ export default function HeroPrompt() {
       <div className={styles.promptApps}>
         <span className={styles.promptAppIcons} aria-hidden>
           {APPS.map(([name, src]) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={name}
-              src={src}
-              alt=""
-              title={name}
-              width={16}
-              height={16}
-              loading="lazy"
-              decoding="async"
-              className={name === 'Odoo' ? styles.promptWordmark : undefined}
-            />
+            <span key={name} className={styles.promptAppChip} title={name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={src}
+                alt=""
+                width={14}
+                height={14}
+                loading="lazy"
+                decoding="async"
+                className={name === 'Odoo' ? styles.promptWordmark : undefined}
+              />
+            </span>
           ))}
         </span>
         <span className={styles.promptAppsLabel}>
-          connect your tools to
+          Connect 100+ apps to
           <img src="/aivory-wordmark.svg" alt="Aivory" className={styles.promptBrand} decoding="async" />
         </span>
       </div>

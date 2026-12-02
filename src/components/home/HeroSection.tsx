@@ -101,23 +101,6 @@ export default function HeroSection() {
                   <RollLabel>{copy.secondary}</RollLabel>
                 </Link>
               </div>
-              <div className={styles.note}>
-                <span className={styles.noteIcons} aria-hidden="true">
-                  {HERO_NOTE_ICONS.map((app) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={app.name}
-                      src={app.src}
-                      alt=""
-                      width={18}
-                      height={18}
-                      loading="eager"
-                      decoding="async"
-                    />
-                  ))}
-                </span>
-                <span>{copy.note}</span>
-              </div>
             </div>
           </div>
 

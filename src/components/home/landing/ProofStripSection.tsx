@@ -12,7 +12,7 @@ export default function ProofStripSection() {
           <div className="flex w-full flex-col items-center gap-4">
             <span className={s.eyebrow}>Trusted by teams at</span>
             <img
-              src="/images/badges/client-logos.svg"
+              src="/images/badges/client-logos.svg?v=2"
               alt="Client teams using Aivory"
               width={3030}
               height={293}
