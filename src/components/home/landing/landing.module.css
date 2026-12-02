@@ -1516,7 +1516,7 @@
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 45% / cover no-repeat;
-  filter: blur(26px) saturate(1.45) brightness(1.05);
+  filter: blur(56px) saturate(1.35) brightness(1.12);
   transform: scale(1.06);
 }
 
@@ -1766,7 +1766,7 @@
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
-  filter: blur(26px) saturate(1.45) brightness(1.04);
+  filter: blur(56px) saturate(1.35) brightness(1.12);
   transform: scale(1.06);
 }
 
@@ -1824,8 +1824,8 @@
 .igp {
   margin-top: auto;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.18));
-  -webkit-backdrop-filter: saturate(175%) blur(26px);
-  backdrop-filter: saturate(175%) blur(26px);
+  -webkit-backdrop-filter: saturate(175%) blur(40px);
+  backdrop-filter: saturate(175%) blur(40px);
   border: 1px solid rgba(255, 255, 255, 0.68);
   border-bottom: 0;
   border-radius: 22px 22px 0 0;
@@ -2304,7 +2304,7 @@
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
-  filter: blur(26px) saturate(1.45) brightness(1.04);
+  filter: blur(56px) saturate(1.35) brightness(1.12);
   transform: scale(1.06);
 }
 
@@ -2553,8 +2553,8 @@
 /* Copilot card: translucent frosted blurry glass */
 .cop {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2));
-  -webkit-backdrop-filter: saturate(180%) blur(26px);
-  backdrop-filter: saturate(180%) blur(26px);
+  -webkit-backdrop-filter: saturate(180%) blur(40px);
+  backdrop-filter: saturate(180%) blur(40px);
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 26px;
   box-shadow:
@@ -2755,8 +2755,8 @@
   background-color: rgba(255, 255, 255, 0.34);
   background-image: radial-gradient(circle, rgba(60, 60, 67, 0.14) 1px, transparent 1.3px);
   background-size: 24px 24px;
-  -webkit-backdrop-filter: saturate(180%) blur(26px);
-  backdrop-filter: saturate(180%) blur(26px);
+  -webkit-backdrop-filter: saturate(180%) blur(40px);
+  backdrop-filter: saturate(180%) blur(40px);
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 26px;
   box-shadow:
