@@ -4301,3 +4301,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ------------------------------------------------------------------ mobile layout fixes */
+@media (max-width: 640px) {
+  .popup {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .copH {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .wbr {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .wsplit {
+    display: none;
+  }
+}

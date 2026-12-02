@@ -1506,12 +1506,28 @@
   }
 
   .slot {
-    --slot: 240px;
+    --slot: 208px;
     scroll-snap-align: start;
   }
 
   .slotDup {
     display: none;
+  }
+
+  .promptApps {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .promptAppIcons {
+    justify-content: center;
+  }
+
+  .promptAppChip {
+    width: 20px;
+    height: 20px;
   }
 }
 
