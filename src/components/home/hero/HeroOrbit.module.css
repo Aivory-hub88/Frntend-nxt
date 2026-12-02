@@ -22,12 +22,12 @@
   background:
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.28) 28%,
-      rgba(225, 242, 255, 0.22) 55%,
-      rgba(210, 240, 248, 0.42) 100%
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      rgba(255, 255, 255, 0) 58%,
+      rgba(255, 255, 255, 0.25) 100%
     ),
-    url('/landing/hero-landscape-v2.jpg') center center / cover no-repeat,
+    url('/landing/hero-landscape-flow.jpg') center center / cover no-repeat,
     #fff;
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65);
 }
