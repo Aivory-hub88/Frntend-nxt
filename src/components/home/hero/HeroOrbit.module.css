@@ -24,7 +24,8 @@
       180deg,
       rgba(255, 255, 255, 0.36) 0%,
       rgba(255, 255, 255, 0.08) 32%,
-      rgba(255, 255, 255, 0) 60%
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.5) 100%
     ),
     url('/landing/hero-landscape-minimal.jpg') center center / cover no-repeat,
     #fff;
