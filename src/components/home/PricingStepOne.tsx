@@ -56,20 +56,20 @@ interface PricingCard {
 
 const cards: PricingCard[] = [
   {
-    title: 'Assessment',
+    title: 'Diagnostic',
     price: 79,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 uses',
-    description: "See what's slowing you down",
+    description: 'Finding where AI pays off',
     features: [
-      '• 3 assessments',
-      '• How your work runs today',
-      '• Where it gets stuck',
-      '• How it fits your goals',
-      '• Where AI helps',
-      '• Whether your data is ready',
+      '• 3 full diagnostic runs included',
+      '• Operational maturity & data readiness score',
+      '• Bottlenecks ranked by time and cost impact',
+      '• Goal alignment & process gap map',
+      '• Priority AI opportunity shortlist',
+      '• Exportable AI readiness report',
     ],
-    cta: 'Check my business',
+    cta: 'Get Diagnostic',
     productId: PRODUCT_IDS.DEEP_DIAGNOSTIC,
   },
   {
@@ -77,35 +77,34 @@ const cards: PricingCard[] = [
     price: 249,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 uses',
-    description: 'Know what to build, in what order',
+    description: 'Turn findings into an implementation plan',
     features: [
-      '• 3 blueprints and roadmaps',
-      '• Your new way of working',
-      '• Step-by-step workflows',
-      '• Where AI agents fit',
-      '• Which apps to connect',
-      '• A rollout plan for leadership',
+      '• 3 blueprint and roadmap runs included',
+      '• Target workflow architecture',
+      '• Step-by-step automation specifications',
+      '• Governed agent roles & approval gates',
+      '• System & app integration plan',
+      '• Phased rollout roadmap for leadership',
     ],
-    cta: 'Get my blueprint',
+    cta: 'Get Blueprint',
     productId: PRODUCT_IDS.BLUEPRINT,
   },
   {
     title: 'Complete Package',
-    subtitle: 'Assessment\n+\nBlueprint\n+\nRoadmap\n+\n1 Month Business Plan',
+    subtitle: 'Diagnostic\n+\nBlueprint\n+\nRoadmap\n+\n1 Month Business Plan',
     price: 299,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 uses',
-    description: 'Both, plus one month of running it',
+    description: 'Full diagnostic, blueprint, plus 1 month live',
     features: [
-      '• 3 full runs',
-      '• Assessment',
-      '• Blueprint',
-      '• Roadmap',
-      '• What to do first',
-      '• A plan for leadership',
-      '• 1 month of Business plan (once per purchase)',
+      '• 3 full end-to-end runs included',
+      '• Full Diagnostic report',
+      '• Architecture Blueprint & phased Roadmap',
+      '• Ranked automation backlog',
+      '• Executive rollout summary',
+      '• 1 month of Business plan (5 seats, once per purchase)',
     ],
-    cta: 'Get everything',
+    cta: 'Get Complete Package',
     productId: PRODUCT_IDS.FULL_STACK,
     mostPopular: true,
   },
@@ -153,15 +152,18 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
       {landing && <CtaCursor />}
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-20 text-center md:text-left">
+        <div className="mb-16 text-center md:text-left">
           <div className="inline-block mb-6">
             <div className="flex items-center gap-2.5">
-              <span className="text-[22px] md:text-[26px] font-extrabold text-[#494949]">Step 1</span>
+              <span className="text-[22px] md:text-[26px] font-extrabold text-[#494949]">Step 1 — One-Time Diagnostic &amp; Blueprint</span>
               <StepIcon />
             </div>
             <div className="w-full h-[3px] bg-[#c4c9b8] mt-2 rounded-full" />
           </div>
-          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pay once, get a clear plan</h2>
+          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-3`}>Pay once, get a ranked plan</h2>
+          <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 mx-auto md:mx-0">
+            <strong>What &ldquo;3 uses&rdquo; means:</strong> every one-time package includes 3 full runs—assess separate departments, test a second business unit, or re-run the diagnostic after rollout to measure improvement.
+          </p>
         </div>
 
         {/* Cards Grid */}
@@ -175,7 +177,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
               badge={card.mostPopular ? 'Best value' : undefined}
               title={card.title}
               price={getFormattedPrice(card.price)}
-              priceSuffix={isIdr ? card.frequency.replace('3 uses', '3x pemakaian') : card.frequency}
+              priceSuffix={card.frequency}
               priceSmall={isIdr}
               priceSuffixStrong
               description={card.description}

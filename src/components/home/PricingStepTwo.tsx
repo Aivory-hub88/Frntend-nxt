@@ -74,7 +74,7 @@ interface Plan {
 const plans: Plan[] = [
   {
     name: 'Operational',
-    description: 'For your first team',
+    description: 'Individuals and small teams',
     price: 20,
     frequency: '/month',
     billingNote: 'Billed monthly',
@@ -84,26 +84,25 @@ const plans: Plan[] = [
       'Operational Workspace',
       'Business Workflows',
       'Operational Dashboard',
-      'Standard Governance',
+      'Standard Governance & Approval Gates',
       'Telegram or Slack',
-      'Multilingual',
     ],
     cta: 'Start with Operational',
     productId: PRODUCT_IDS.OPERATIONAL,
   },
   {
     name: 'Business',
-    description: 'For several teams',
+    description: 'Growing teams',
     price: 99,
     frequency: '/month',
     billingNote: 'Billed monthly',
     features: [
       '5 seats',
       ...creditFeatures(6500),
-      'Multi-team Workspace',
+      'Shared Multi-Team Workspace',
       'Advanced Business Workflows',
       'Executive Dashboard',
-      'Department Governance',
+      'Department Governance & Audit Trail',
       'Multi-channel Deployment',
       'Operational Orchestration',
       'Usage Analytics',
@@ -114,23 +113,21 @@ const plans: Plan[] = [
   },
   {
     name: 'Enterprise',
-    description: 'For the whole company',
+    description: 'Large organizations',
     price: 0,
     customPriceString: 'Custom',
     frequency: 'Contact Sales',
     billingNote: 'Custom scope & deployment',
     features: [
-      'Custom seats (15+)',
+      'Custom seat allocation (no fixed seat cap)',
       'Custom Intelligence Credit allowance',
       'Unlimited Operational Workspaces',
       'Unlimited Business Workflows',
-      'Enterprise Integrations',
-      'Advanced Governance',
-      'Audit Logs',
-      'SSO',
-      'Private Deployment',
-      'Dedicated Success Manager',
-      'SLA',
+      'Enterprise Integrations (MCP & A2A)',
+      'Advanced Governance & Action Audit Logs',
+      'SSO & Role-Based Permissions',
+      'Private or Dedicated Deployment',
+      'Dedicated Support & SLA',
     ],
     cta: 'Talk to Sales',
     // Enterprise is sales-assisted, not self-serve checkout.
@@ -144,7 +141,7 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
   const { language, exchangeRate } = useLanguage();
   const router = useRouter();
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const [billing, setBilling] = useState<Billing>('monthly');
+  const billing: Billing = 'monthly';
 
   // What a card shows and checks out for the chosen billing period. Annual is
   // a separate product (12 months up front), priced from the catalogue.
@@ -164,7 +161,7 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
   const handleCtaClick = (plan: Plan) => {
     const { productId } = offerFor(plan);
     if (!productId) {
-      router.push('/contact');
+      router.push('/enterprise#contact-sales');
       return;
     }
     // Confirm the selection first; the modal's Continue opens checkout.
@@ -215,31 +212,7 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
 
-        {/* Billing period */}
-        <div className="mb-10 flex justify-center md:justify-start">
-          <div
-            role="radiogroup"
-            aria-label="Billing period"
-            className="inline-flex rounded-full border border-[#b0b5b4] bg-white/60 p-1"
-          >
-            {(['monthly', 'annual'] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                role="radio"
-                aria-checked={billing === option}
-                onClick={() => setBilling(option)}
-                className={`rounded-full px-5 py-2 text-[14px] font-semibold transition-colors ${
-                  billing === option ? 'bg-[#1a1a1a] text-white' : 'text-[#494949] hover:bg-[#e4e6e8]'
-                }`}
-              >
-                {option === 'monthly'
-                  ? language === 'id' ? 'Bulanan' : 'Monthly'
-                  : language === 'id' ? 'Tahunan' : 'Annually'}
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* Billing period toggle hidden per launch directive (only currency toggle remains visible) */}
 
         {/* Plans Grid */}
         <div className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 items-stretch ${landing ? 'gap-5 mb-12' : 'mb-20 gap-y-12 md:gap-x-8 md:gap-y-0'}`}>
@@ -340,17 +313,20 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
           })}
         </div>
 
-        {/* IC Explanation */}
-        <div className="mx-auto mt-24 max-w-5xl border-t-2 border-[#6f7473] pt-8">
+        {/* IC Explanation + Worked Example */}
+        <div className="mx-auto mt-20 max-w-5xl border-t-2 border-[#6f7473] pt-8 space-y-3">
           <p className="text-[16px] md:text-[17px] font-bold leading-[1.65] text-[#494949]">
-            Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 28,000 AI tokens at peak hours and 43,334 off-peak, billed for the tokens your team actually uses. Need more capacity? Top up anytime from $15 for 1,000 IC; purchased top-ups never expire.
+            Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 28,000 AI tokens at peak hours and 43,334 off-peak, billed only for the tokens your team uses.
+          </p>
+          <p className="text-[15px] md:text-[16px] font-normal leading-[1.65] text-[#494949]">
+            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 5–15 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 100–300 runs per month, and a Business plan (6,500 IC/month) covers roughly 400–1,200 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
           </p>
         </div>
 
         {/* Bottom note */}
-        <div className="mt-16 text-center">
+        <div className="mt-12 text-center">
           <p className="text-[15px] md:text-[17px] font-medium leading-tight text-[#494949]">
-            Role-based access controls, audit trails, and monthly or annual billing included.
+            Approval gates, role-based access controls, and action audit trails included on every plan.
           </p>
         </div>
       </div>

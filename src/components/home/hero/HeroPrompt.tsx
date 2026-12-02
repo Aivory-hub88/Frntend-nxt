@@ -10,18 +10,16 @@ import { useLanguage } from '@/components/context/LanguageContext';
  *  themselves into the empty field. No full stops, no "now" or "today". */
 const EXAMPLES = {
   en: [
-    'Bring your customers, daily tasks, and AI agents into one no-code platform',
-    'Let Aivory take the busywork off your team’s plate',
-    'Give your team AI agents they can work with on Aivory',
-    'Start changing how your company works with Aivory',
-    'What could your team do if work felt simpler with Aivory?',
+    'Send a reminder to clients whose invoice is 7 days overdue',
+    'Map where finance approvals stall across Gmail and Odoo',
+    'Summarize HubSpot deal changes and ask Sales for sign-off in Slack',
+    'Draft replies in our shared mailbox with approval before first contact',
   ],
   id: [
-    'Satukan pelanggan, kerjaan harian, dan AI agent di satu platform tanpa coding',
-    'Biar Aivory yang angkat kerjaan repetitif dari tim kamu',
-    'Kasih tim kamu AI agent yang bisa diajak kerja bareng di Aivory',
-    'Mulai ubah cara kerja perusahaan kamu bareng Aivory',
-    'Tim kamu bisa ngapain aja kalau kerja terasa lebih simpel bareng Aivory?',
+    'Send a reminder to clients whose invoice is 7 days overdue',
+    'Map where finance approvals stall across Gmail and Odoo',
+    'Summarize HubSpot deal changes and ask Sales for sign-off in Slack',
+    'Draft replies in our shared mailbox with approval before first contact',
   ],
 };
 
@@ -114,6 +112,7 @@ export default function HeroPrompt() {
   };
 
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.nativeEvent.isComposing) return;
     if (e.key === 'Enter' && !e.shiftKey) send(e);
   };
 

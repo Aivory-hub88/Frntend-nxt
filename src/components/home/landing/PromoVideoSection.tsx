@@ -58,7 +58,7 @@ export default function PromoVideoSection() {
             preload="metadata"
             width={1920}
             height={1080}
-            aria-label="Aivory walkthrough film: scattered apps and data that do not match, then the Deep Diagnostic chat, the Transformation Blueprint and Roadmap, the Workflow Builder testing and repairing a flow, Cervo agents chatting, delegating and working in 100+ apps, and the Workspace where people and agents meet"
+            aria-label="Aivory walkthrough film: scattered apps and data that do not match, then the Deep Diagnostic chat, the Transformation Blueprint and Roadmap, the Workflow Builder testing and repairing a flow, Cervo agents chatting, delegating and working across your connected apps, and the Workspace where people and agents meet"
           />
         </div>
       </div>

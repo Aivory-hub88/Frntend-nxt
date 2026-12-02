@@ -84,12 +84,12 @@ const UiReport = () => (
     </div>
     <dl className={styles.uiMetrics}>
       <div>
-        <dt>Hours saved</dt>
-        <dd>2,340</dd>
+        <dt>Bottlenecks</dt>
+        <dd>Ranked</dd>
       </div>
       <div>
-        <dt>Payback</dt>
-        <dd>4.2 mo</dd>
+        <dt>Workflows</dt>
+        <dd>Scoped</dd>
       </div>
     </dl>
   </div>
@@ -123,21 +123,18 @@ const UiTimeline = () => (
   </div>
 );
 
-/** Aivory Mail: the app mark glowing over a field of ciphertext, which melts away
- *  around it. The hex is generated from a fixed seed so server and client match. */
-const CIPHER = (() => {
-  let x = 0x5eed1e55;
-  let out = '';
-  for (let i = 0; i < 440; i++) {
-    x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
-    out += '0123456789abcdef'[x >>> 28] + (i % 4 === 3 ? ' ' : '');
-  }
-  return out;
-})();
-
+/** Aivory Mail: app mark over a pure SVG geometric lattice (no stray hex text in the DOM). */
 const UiMail = () => (
   <div className={styles.mail} aria-hidden="true">
-    <p>{CIPHER}</p>
+    <svg viewBox="0 0 196 196" width="196" height="196" className="absolute inset-0 opacity-25">
+      <defs>
+        <pattern id="mail-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="#ffffff" />
+          <rect x="6" y="1.5" width="5" height="1" rx="0.5" fill="#ffffff" opacity="0.55" />
+        </pattern>
+      </defs>
+      <rect width="196" height="196" fill="url(#mail-grid)" />
+    </svg>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src="/integrations/icons/aivory-mail.svg" alt="" width={92} height={92} loading="lazy" decoding="async" />
   </div>
@@ -259,7 +256,7 @@ export const HERO_CARDS: CardDef[] = [
             <img key={src} src={src} alt="" loading="lazy" decoding="async" />
           ))}
         </div>
-        {cap('Works with 100+ apps')}
+        {cap('Connects to your existing apps')}
       </>
     ),
   },
@@ -350,16 +347,6 @@ export const HERO_CARDS: CardDef[] = [
       <>
         <Render name="vault" />
         {glassCap('Data sovereignty')}
-      </>
-    ),
-  },
-  {
-    id: 'proof',
-    classes: ['glass', 'num'],
-    body: () => (
-      <>
-        <b>500+</b>
-        {cap('Business running on Aivory')}
       </>
     ),
   },

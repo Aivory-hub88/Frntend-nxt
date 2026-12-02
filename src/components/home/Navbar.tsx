@@ -1,11 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { useLanguage } from '@/components/context/LanguageContext';
 import SignInModal from '@/components/auth/SignInModal';
 import { isAuthenticated, getUser, logout } from '@/lib/auth';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
@@ -30,7 +28,6 @@ function ArrowIcon({ className = '' }: { className?: string }) {
  */
 export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) {
   const pathname = usePathname();
-  const { language, setLanguage } = useLanguage();
   const [isSignInModalOpen, setIsSignInModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [authed, setAuthed] = useState(false);
@@ -108,7 +105,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   // "Sign in" + solid "Dashboard" on the right. Light pages (home, templates)
   // get dark type and, once scrolled, a frosted white bar; dark pages keep
   // white type over a dark wash.
-  const lightPage = pathname === '/' || lightFromTop;
+  const lightPage = pathname === '/' || pathname === '/enterprise' || lightFromTop;
   const onCard = lightPage; // dark type (kept for the mobile hamburger below)
   const ink = lightPage ? 'text-[#0f1f26]' : 'text-white';
   const navLinkClass = `${ink} px-2.5 py-2 text-[14px] font-normal no-underline opacity-90 hover:opacity-100 transition-opacity duration-200`;
@@ -117,6 +114,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
 
   const NAV_LINKS = [
     { href: '/product', label: 'Product' },
+    { href: '/enterprise', label: 'Enterprise' },
     { href: '/company', label: 'Company' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/blog', label: 'Blog' },
@@ -150,7 +148,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
             height={30}
             fetchPriority="high"
             decoding="sync"
-            className={`h-[20px] w-auto object-contain transition-[filter] duration-300 ${lightPage && (isScrolled || pathname === '/') ? 'brightness-0' : ''}`}
+            className={`h-[20px] w-auto object-contain transition-[filter] duration-300 ${lightPage && (isScrolled || pathname === '/' || pathname === '/enterprise') ? 'brightness-0' : ''}`}
           />
         </Link>
 
@@ -163,29 +161,8 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
           ))}
         </div>
 
-        {/* Right: language, sign in / out, dashboard */}
+        {/* Right: sign in / out, dashboard (language toggle hidden until ID copy ships) */}
         <div className="hidden lg:flex items-center gap-3 shrink-0" style={manrope}>
-          <div className="flex items-center gap-2 mr-1">
-            <button
-              onClick={() => setLanguage('en')}
-              className={`flex items-center gap-1.5 text-[12px] transition-all duration-300 ${ink} ${
-                language === 'en' ? 'opacity-100 grayscale-0' : 'opacity-40 grayscale hover:opacity-70'
-              }`}
-            >
-              <Image src="/uk-flag.svg" alt="EN" width={14} height={10} className="rounded-[2px] object-cover h-[10px] w-[14px]" />
-              EN
-            </button>
-            <span className={`${lightPage ? 'text-black/25' : 'text-white/30'} text-[12px]`}>|</span>
-            <button
-              onClick={() => setLanguage('id')}
-              className={`flex items-center gap-1.5 text-[12px] transition-all duration-300 ${ink} ${
-                language === 'id' ? 'opacity-100 grayscale-0' : 'opacity-40 grayscale hover:opacity-70'
-              }`}
-            >
-              <Image src="/id-flag.svg" alt="ID" width={14} height={10} className="rounded-[2px] object-cover h-[10px] w-[14px]" />
-              ID
-            </button>
-          </div>
           {!authed && (
             <button onClick={() => setIsSignInModalOpen(true)} className={outlineBtn}>
               Sign in
@@ -257,6 +234,14 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
             Product
           </Link>
           <Link
+            href="/enterprise"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="text-white text-3xl font-light tracking-tight no-underline hover:text-white/70 transition-colors"
+            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+          >
+            Enterprise
+          </Link>
+          <Link
             href="/company"
             onClick={() => setIsMobileMenuOpen(false)}
             className="text-white text-3xl font-light tracking-tight no-underline hover:text-white/70 transition-colors"
@@ -319,31 +304,6 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
               Admin
             </TechnicalFrameButton>
           )}
-        </div>
-
-        {/* Bottom: Language Toggle */}
-        <div className="px-8 pb-10 flex items-center gap-4">
-          <button
-            onClick={() => { setLanguage('en'); setIsMobileMenuOpen(false); }}
-            className={`flex items-center gap-2 transition-all duration-300 ${
-              language === 'en' ? 'opacity-100 grayscale-0' : 'opacity-40 grayscale hover:opacity-70'
-            }`}
-            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif", fontSize: '12px' }}
-          >
-            <Image src="/uk-flag.svg" alt="EN" width={18} height={12} className="rounded-[2px] object-cover h-[12px] w-[18px]" />
-            EN
-          </button>
-          <span className="text-white/30 text-xs">|</span>
-          <button
-            onClick={() => { setLanguage('id'); setIsMobileMenuOpen(false); }}
-            className={`flex items-center gap-2 transition-all duration-300 ${
-              language === 'id' ? 'opacity-100 grayscale-0' : 'opacity-40 grayscale hover:opacity-70'
-            }`}
-            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif", fontSize: '12px' }}
-          >
-            <Image src="/id-flag.svg" alt="ID" width={18} height={12} className="rounded-[2px] object-cover h-[12px] w-[18px]" />
-            ID
-          </button>
         </div>
       </div>
 

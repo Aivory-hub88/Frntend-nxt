@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/components/context/LanguageContext';
 import PricingStepOne from '@/components/home/PricingStepOne';
@@ -7,8 +8,8 @@ import PricingStepTwo from '@/components/home/PricingStepTwo';
 import PaymentMethods from '@/components/home/PaymentMethods';
 import s from './landing.module.css';
 
-// Same plans, currency logic and checkout (PlanConfirmModal) as /pricing; the
-// step components render in their 'landing' variant inside a light band.
+// Section 8 — Pricing: keeps currency toggle (IDR / USD), resolves free vs paid diagnostic,
+// defines "3 uses", and provides a worked Intelligence Credits example.
 export default function LandingPricing() {
   const { language } = useLanguage();
   const [currency, setCurrency] = useState<'IDR' | 'USD' | null>(null);
@@ -25,13 +26,27 @@ export default function LandingPricing() {
         <div className={s.head}>
           <span className={s.eyebrow}>Pricing</span>
           <h2 className={s.h2}>
-            Know what to fix first,
+            Transparent pricing for diagnostics
             <br />
-            <span className={s.dim}>then run it</span>
+            <span className={s.dim}>and ongoing AI operations.</span>
           </h2>
-          {/* Same translucent, rounded, sticky toggle as /pricing. */}
-          <div className="sticky top-24 z-50 flex justify-center">
-            <div className="bg-white/60 p-1.5 rounded-full inline-flex border border-[#494949]/10 shadow-sm backdrop-blur-md" role="group" aria-label="Currency">
+
+          {/* Free vs. paid clarity — clean editorial lede, no boxed banner */}
+          <p className={s.lede}>
+            Your account and{' '}
+            <Link href="/free-diagnostic" className="font-semibold text-[#0f1f26] underline underline-offset-4 hover:opacity-75">
+              3-minute readiness check
+            </Link>{' '}
+            are free (no card required). Full 3-run Diagnostic packages and monthly Operating Plans are paid below.
+          </p>
+
+          {/* Currency toggle — kept visible per directive */}
+          <div className="sticky top-24 z-50 flex justify-center mt-2">
+            <div
+              className="bg-white/75 p-1.5 rounded-full inline-flex border border-[#494949]/15 shadow-sm backdrop-blur-md"
+              role="group"
+              aria-label="Currency"
+            >
               {(['IDR', 'USD'] as const).map((c) => (
                 <button
                   key={c}

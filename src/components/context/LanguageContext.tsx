@@ -21,7 +21,7 @@ export function LanguageProvider({
   children: ReactNode;
   initialLanguage?: Language;
 }) {
-  const [language, setLanguage] = useState<Language>(initialLanguage ?? 'id');
+  const [language, setLanguage] = useState<Language>(initialLanguage ?? 'en');
   const [exchangeRate, setExchangeRate] = useState<number>(16000); // default fallback
 
   useEffect(() => {

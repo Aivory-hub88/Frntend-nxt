@@ -187,7 +187,7 @@ export default function CervoSection() {
           </article>
 
           <article className={s.igc}>
-            <h3>100+ Apps &amp; Any MCP</h3>
+            <h3>Connected Apps &amp; Any MCP</h3>
             <p className={s.igd}>Agents read and write in the tools your teams already use. Plug in any MCP server and it becomes a new skill.</p>
             <div className={`${s.igp} ${s.icons}`}>
               {APP_ICONS.map((app) =>

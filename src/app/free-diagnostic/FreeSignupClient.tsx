@@ -138,7 +138,7 @@ const fieldError = 'mt-1.5 block text-xs text-red-300';
 const WORDMARK_MASK = 'url(/aivory-wordmark.svg) center / contain no-repeat';
 
 export default function FreeSignupClient() {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const lang: Lang = language === 'id' ? 'id' : 'en';
   const t = COPY[lang];
 
@@ -159,7 +159,6 @@ export default function FreeSignupClient() {
       /* storage blocked: nothing to show */
     }
   }, []);
-  const [langOpen, setLangOpen] = useState(false);
   // Turnstile (signup only). Tokens are single-use: any failed attempt bumps
   // resetSignal for a fresh challenge.
   const turnstileEnabled = TURNSTILE_SITE_KEY.length > 0;
@@ -246,41 +245,7 @@ export default function FreeSignupClient() {
                   style={{ WebkitMask: WORDMARK_MASK, mask: WORDMARK_MASK }}
                 />
               </a>
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setLangOpen((v) => !v)}
-                  aria-haspopup="listbox"
-                  aria-expanded={langOpen}
-                  className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-sm font-medium text-white/85 transition hover:bg-white/10"
-                >
-                  {lang === 'id' ? 'Bahasa Indonesia' : 'English'}
-                  <svg className="h-4 w-4 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                {langOpen && (
-                  <div role="listbox" className="absolute right-0 z-10 mt-2 w-44 overflow-hidden rounded-xl border border-white/10 bg-[#101218] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]">
-                    {(['en', 'id'] as const).map((lng) => (
-                      <button
-                        key={lng}
-                        type="button"
-                        role="option"
-                        aria-selected={lang === lng}
-                        onClick={() => {
-                          setLanguage(lng);
-                          setLangOpen(false);
-                        }}
-                        className={`block w-full px-4 py-2.5 text-left text-sm transition hover:bg-white/[0.06] ${
-                          lang === lng ? 'font-semibold text-[#b9b0ff]' : 'text-white/70'
-                        }`}
-                      >
-                        {lng === 'en' ? 'English' : 'Bahasa Indonesia'}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* Language toggle hidden until localized copy ships */}
             </div>
 
             <div className="mx-auto flex w-full max-w-md flex-grow flex-col items-center justify-center">
