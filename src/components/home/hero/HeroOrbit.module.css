@@ -1672,7 +1672,8 @@
   }
 
   .slot {
-    --slot: 208px;
+    --slot: 176px;
+    --k: calc(176 / 236);
     scroll-snap-align: start;
   }
 
@@ -1684,16 +1685,25 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 28px 14px 10px;
   }
 
   .promptAppIcons {
+    gap: 0;
+    flex-wrap: wrap;
     justify-content: center;
   }
 
   .promptAppChip {
     width: 20px;
     height: 20px;
+  }
+
+  .promptAppsLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
   }
 }
 
