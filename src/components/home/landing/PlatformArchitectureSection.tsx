@@ -216,7 +216,7 @@ export default function PlatformArchitectureSection() {
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/integrations/icons/aivory-mail.svg"
+                  src="/integrations/icons/aivory-mail.svg?v=2"
                   alt="Aivory Mail"
                   width={44}
                   height={44}
