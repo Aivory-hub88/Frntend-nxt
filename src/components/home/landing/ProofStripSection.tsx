@@ -9,7 +9,7 @@ export default function ProofStripSection() {
     <section id="proof-strip" className={`${s.band} ${s.light}`} style={{ paddingBlock: 'clamp(36px, 4.5vw, 56px)' }}>
       <div className={s.wrap}>
         <div className="flex flex-col items-center gap-6 text-center">
-          <div className="flex w-full flex-col items-center gap-4">
+          <div className="flex w-full flex-col items-center gap-1">
             <span className={s.eyebrow}>Trusted by teams at</span>
             <img
               src="/images/badges/client-logos.svg?v=2"
@@ -18,7 +18,7 @@ export default function ProofStripSection() {
               height={293}
               loading="lazy"
               decoding="async"
-              className="h-auto w-full max-w-[1120px] opacity-85"
+              className="-mt-2 h-auto w-full max-w-[1120px] opacity-85"
             />
           </div>
 
