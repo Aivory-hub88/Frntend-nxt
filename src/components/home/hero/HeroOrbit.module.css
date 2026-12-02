@@ -27,7 +27,7 @@
       rgba(255, 255, 255, 0) 86%,
       rgba(255, 255, 255, 0.35) 100%
     ),
-    url('/landing/hero-landscape-thea-v2.jpg') center 45% / cover no-repeat,
+    url('/landing/hero-landscape-lavender.jpg') center 48% / cover no-repeat,
     #fff;
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65);
 }
