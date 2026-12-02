@@ -95,31 +95,28 @@ const UiReport = () => (
   </div>
 );
 
-/** Workspace timeline close-up: a week of the Gantt view, today and a deadline marked. */
-const GANTT_DAYS = [11, 12, 13, 14, 15, 16, 17];
-const GANTT_TODAY = 13;
-const GANTT_BARS: { label: string; tone: 'done' | 'doing' | 'todo'; left: number; width: number }[] = [
-  { label: 'Vendor setup', tone: 'done', left: 4, width: 82 },
-  { label: 'Q4 close', tone: 'doing', left: 46, width: 104 },
-  { label: 'Board deck', tone: 'todo', left: 102, width: 110 },
+/** Workspace people & agents pills over a floral workspace backdrop. */
+const THREAD_PILLS: { name: string; src: string; agent?: boolean }[] = [
+  { name: 'Ben', src: '/landing/avatars/ben.webp' },
+  { name: 'Rachel', src: '/landing/avatars/rachel.webp' },
+  { name: 'Lex', src: '/landing/hero/head-lex.webp', agent: true },
+  { name: 'Leah', src: '/landing/avatars/leah.webp' },
+  { name: 'Aira', src: '/landing/hero/head-aira.webp', agent: true },
+  { name: 'Finn', src: '/landing/hero/head-finn.webp', agent: true },
 ];
-const UiTimeline = () => (
-  <div className={styles.uiGantt} aria-hidden="true">
-    <i className={styles.uiGanttGrid} />
-    <div className={styles.uiGanttDays}>
-      {GANTT_DAYS.map((d) => (
-        <span key={d} data-today={d === GANTT_TODAY || undefined}>
-          <b>{d}</b>
+const UiWorkspaceThread = () => (
+  <div className={styles.uiThread} aria-hidden="true">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className={styles.uiThreadBg} src="/landing/flora/banner-workspace-bloom.webp" alt="" loading="lazy" decoding="async" />
+    <div className={styles.uiThreadGrid}>
+      {THREAD_PILLS.map((p) => (
+        <span key={p.name} className={p.agent ? `${styles.uiThreadPill} ${styles.uiThreadPillAgent}` : styles.uiThreadPill}>
+          <span>{p.name}</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.src} alt="" loading="lazy" decoding="async" />
         </span>
       ))}
     </div>
-    <i className={styles.uiGanttToday} />
-    <i className={styles.uiGanttDeadline} />
-    {GANTT_BARS.map((b, i) => (
-      <span key={b.label} className={styles.uiGanttBar} data-tone={b.tone} style={{ left: b.left, width: b.width, top: 34 + i * 24 }}>
-        {b.label}
-      </span>
-    ))}
   </div>
 );
 
@@ -297,7 +294,7 @@ export const HERO_CARDS: CardDef[] = [
     classes: ['ui', 'uiLight'],
     body: () => (
       <>
-        <UiTimeline />
+        <UiWorkspaceThread />
         {uiCap('People and agents, one thread')}
       </>
     ),
