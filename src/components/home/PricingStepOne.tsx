@@ -59,7 +59,7 @@ const cards: PricingCard[] = [
     title: 'Diagnostic',
     price: 79,
     // Each purchase includes 3 runs (avry-backend feature_uses).
-    frequency: '3 uses',
+    frequency: '3 runs included',
     description: 'Finding where AI pays off',
     features: [
       '• 3 full diagnostic runs included',
@@ -76,7 +76,7 @@ const cards: PricingCard[] = [
     title: 'Blueprint + Roadmap',
     price: 249,
     // Each purchase includes 3 runs (avry-backend feature_uses).
-    frequency: '3 uses',
+    frequency: '3 runs included',
     description: 'Turn findings into an implementation plan',
     features: [
       '• 3 blueprint and roadmap runs included',
@@ -94,7 +94,7 @@ const cards: PricingCard[] = [
     subtitle: 'Diagnostic\n+\nBlueprint\n+\nRoadmap\n+\n1 Month Business Plan',
     price: 299,
     // Each purchase includes 3 runs (avry-backend feature_uses).
-    frequency: '3 uses',
+    frequency: '3 runs included',
     description: 'Full diagnostic, blueprint, plus 1 month live',
     features: [
       '• 3 full end-to-end runs included',
@@ -162,7 +162,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
           </div>
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-3`}>Pay once, get a ranked plan</h2>
           <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 mx-auto md:mx-0">
-            <strong>What &ldquo;3 uses&rdquo; means:</strong> every one-time package includes 3 full runs—assess separate departments, test a second business unit, or re-run the diagnostic after rollout to measure improvement.
+            <strong>What &ldquo;3 runs included&rdquo; means:</strong> every one-time package includes 3 full runs—assess separate departments, test a second business unit, or re-run the diagnostic after rollout to measure improvement.
           </p>
         </div>
 
