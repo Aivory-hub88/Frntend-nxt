@@ -27,7 +27,7 @@
       rgba(255, 255, 255, 0) 60%,
       rgba(255, 255, 255, 0.5) 100%
     ),
-    url('/landing/hero-landscape-minimal.jpg') center center / cover no-repeat,
+    url('/landing/hero-landscape-v2.jpg') center center / cover no-repeat,
     #fff;
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65);
 }
