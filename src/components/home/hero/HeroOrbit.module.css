@@ -1256,6 +1256,13 @@
   margin: 0;
   transform: scale(var(--k));
   transform-origin: 0 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.slot .hcSupport {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* No live blur on moving panes (the rail never stops). The white cards are translucent
