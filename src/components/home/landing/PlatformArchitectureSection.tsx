@@ -228,12 +228,12 @@ export default function PlatformArchitectureSection() {
                 Work from your mailbox, or give each agent its own.
               </h3>
               <p className={s.highlightSub}>
-                Connect Gmail, Outlook or any provider so agents work from your existing mailbox, or use Aivory Mail
-                for a dedicated agent address. Either way, approval comes before first contact with anyone new.
+                Connect Gmail, Outlook, or use Aivory Mail for a dedicated agent address. First contact with any new
+                recipient always waits for your approval.
               </p>
               <p className="text-[14px] leading-[1.55] text-[#2c373d]">
                 <strong className="font-semibold text-[#1c1c1e]">Owner visibility:</strong> every agent mailbox has a
-                named human owner and an audit trail of every message drafted, approved, and sent.
+                human owner and a full audit trail.
               </p>
             </div>
 
