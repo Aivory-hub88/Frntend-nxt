@@ -25,7 +25,7 @@ const PRODUCTS: Array<{
     {
       title: 'Cervo',
       subtitle: 'AI agent teams',
-      icon: 'chat',
+      icon: 'cervo',
       tone: 'peach',
       pain: 'Chatbots only answer and automations only run. Teams still bridge the two by hand.',
       how: 'Agents you can talk to that also run the workflows you have approved, across your apps.',

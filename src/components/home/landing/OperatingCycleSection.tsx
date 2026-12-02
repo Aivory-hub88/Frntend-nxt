@@ -16,8 +16,8 @@ const STEPS: Array<{
   {
     num: '01',
     step: 'Understand',
-    line: 'Find where operations lose time and money.',
-    output: 'AI readiness report with bottlenecks ranked',
+    line: 'Where do we even start?',
+    output: 'The diagnostic finds the leak',
     icon: 'eye',
     tone: 'teal',
     linkLabel: 'View sample report',
@@ -27,8 +27,8 @@ const STEPS: Array<{
   {
     num: '02',
     step: 'Transform',
-    line: 'Turn findings into a plan.',
-    output: 'Blueprint and roadmap with priorities',
+    line: 'What comes first?',
+    output: 'The blueprint puts it first',
     icon: 'plan',
     tone: 'peach',
     linkLabel: 'View sample blueprint',
@@ -38,8 +38,8 @@ const STEPS: Array<{
   {
     num: '03',
     step: 'Execute',
-    line: 'Build and test workflows and agents.',
-    output: 'Working workflow running on your apps, with approval gates',
+    line: 'Is it safe to let AI act?',
+    output: 'The reminder is drafted, then waits for you',
     icon: 'flow',
     tone: 'mint',
     linkLabel: 'See workflow demo',
@@ -49,8 +49,8 @@ const STEPS: Array<{
   {
     num: '04',
     step: 'Operate',
-    line: 'Run people, systems and agents in one place.',
-    output: 'Shared workspace with an audit trail',
+    line: 'How do we know it happened?',
+    output: 'Every step is on record',
     icon: 'review',
     tone: 'indigo',
     linkLabel: 'See workspace demo',
@@ -68,11 +68,23 @@ function StepPreview({ kind }: { kind: 'understand' | 'transform' | 'execute' | 
           <span>Diagnostic scan &middot; 15 checkpoints</span>
           <span className={s.aeBar}><i /></span>
         </div>
-        <div className={s.aeTools} style={{ marginTop: 0 }}>
-          <span data-c="violet">Maturity: 68/100</span>
-          <span data-c="red">3 bottlenecks</span>
-          <span data-c="green">Data ready</span>
-        </div>
+        <ol className={s.aePlan}>
+        <li className="!py-2 text-[13px]">
+          <b data-c="orange">!</b>
+          <span>Overdue invoices chased by hand</span>
+          <em>Biggest leak</em>
+        </li>
+        <li className="!py-2 text-[13px]">
+          <b data-c="muted" />
+          <span>Approvals waiting in chat</span>
+          <em></em>
+        </li>
+        <li className="!py-2 text-[13px]">
+          <b data-c="muted" />
+          <span>Reports rebuilt every week</span>
+          <em></em>
+        </li>
+        </ol>
       </div>
     );
   }
@@ -81,13 +93,18 @@ function StepPreview({ kind }: { kind: 'understand' | 'transform' | 'execute' | 
       <ol className={s.aePlan}>
         <li className="!py-2 text-[13px]">
           <b data-c="blue">1</b>
-          <span>Invoice-to-PO matching</span>
+          <span>Overdue invoice reminder</span>
           <em>Priority 1</em>
         </li>
         <li className="!py-2 text-[13px]">
           <b data-c="orange">2</b>
-          <span>Slack approval routing</span>
+          <span>Approval routing</span>
           <em>Priority 2</em>
+        </li>
+        <li className="!py-2 text-[13px]">
+          <b data-c="blue">3</b>
+          <span>Weekly report</span>
+          <em>Priority 3</em>
         </li>
       </ol>
     );
@@ -111,8 +128,8 @@ function StepPreview({ kind }: { kind: 'understand' | 'transform' | 'execute' | 
           <span className={s.statusDot}><i />Approval gate</span>
         </div>
         <div className={s.hwBtns} style={{ marginTop: 0 }}>
-          <span data-p>Approve &amp; deploy</span>
-          <span>Edit in n8n</span>
+          <span data-p>Approve &amp; send</span>
+          <span>Edit draft</span>
         </div>
       </div>
     );
@@ -126,7 +143,12 @@ function StepPreview({ kind }: { kind: 'understand' | 'transform' | 'execute' | 
       </li>
       <li className="!py-2 text-[12.5px]">
         <i data-ok />
-        <span>Approved by Rachel &amp; logged</span>
+        <span>Approved by Rachel</span>
+        <small>09:17</small>
+      </li>
+      <li className="!py-2 text-[12.5px]">
+        <i data-ok />
+        <span>Reminder sent and logged</span>
         <small>09:17</small>
       </li>
     </ol>
@@ -141,12 +163,12 @@ export default function OperatingCycleSection() {
         <div className={s.head}>
           <span className={s.eyebrow}>Operating cycle</span>
           <h2 className={s.h2}>
-            Four steps from bottleneck
+            Not sure where AI fits?
             <br />
-            <span className={s.dim}>to governed operations.</span>
+            <span className={s.dim}>Start with one leak.</span>
           </h2>
           <p className={s.lede}>
-            Every stage produces a concrete deliverable your team can inspect, approve, and run.
+            Follow one overdue invoice through four steps. Each one leaves something your team can inspect and approve.
           </p>
         </div>
 
@@ -168,7 +190,7 @@ export default function OperatingCycleSection() {
               <div className={s.hwMock}>
                 <div className={s.hwMockInner}>
                   <div className={s.hwMockRow}>
-                    <small>Concrete output</small>
+                    <small>Overdue invoice</small>
                   </div>
                   <p className="text-[14.5px] font-semibold leading-[1.45] text-[#1c1c1e]">
                     {item.output}
@@ -177,6 +199,11 @@ export default function OperatingCycleSection() {
                   <a href={item.href} className={s.hwMockLink}>
                     {item.linkLabel} <span aria-hidden="true">&rarr;</span>
                   </a>
+                  <div className={s.hwProgress} aria-hidden="true">
+                    {STEPS.map((other) => (
+                      <i key={other.step} data-on={other.num <= item.num ? '' : undefined} />
+                    ))}
+                  </div>
                 </div>
               </div>
             </article>

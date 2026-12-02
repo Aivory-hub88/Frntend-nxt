@@ -839,6 +839,13 @@
   --tile: linear-gradient(160deg, #ffd25a, #f8b517);
 }
 
+.glyph[data-tone='cervo'] {
+  --tile:
+    radial-gradient(120% 90% at 18% 10%, #ff9a7a 0%, rgba(255, 154, 122, 0) 55%),
+    radial-gradient(110% 100% at 90% 95%, #4f8cff 0%, rgba(79, 140, 255, 0) 60%),
+    linear-gradient(145deg, #ff6fa8 0%, #a16bff 55%, #5a7dff 100%);
+}
+
 .glyph[data-tone='grey'] {
   --tile: linear-gradient(160deg, #b3b9c4, #959dab);
 }
@@ -4339,4 +4346,18 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   background: rgba(255, 255, 255, 0.72);
+}
+
+/* Operating cycle: one case followed across the four cards */
+.hwProgress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.hwProgress i { height: 3px; border-radius: 3px; background: rgba(60, 60, 67, 0.12); }
+.hwProgress i[data-on] { background: var(--ios-blue); }
+.aePlan b[data-c="muted"] { background: rgba(60, 60, 67, 0.12); }
+/* keep the approval row inside the card on narrow phones */
+.hwMockInner { grid-template-columns: minmax(0, 1fr); }
+.hwMockInner > .grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 480px) {
+  .hwMockInner .hwApproveTop { flex-wrap: wrap; }
+  .hwMockInner .hwApproveTop div { flex-basis: 200px; }
+  .hwMockInner .hwApproveTop .statusDot { margin-left: 52px; }
 }
