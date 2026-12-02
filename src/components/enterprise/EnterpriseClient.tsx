@@ -190,8 +190,23 @@ export default function EnterpriseClient() {
               </LandingCta>
             </div>
 
-            {/* 2. Verified Badges Strip */}
-            <div className="mt-14 pt-8 border-t border-[#e4e9eb] flex flex-wrap items-center gap-x-10 gap-y-5">
+            {/* 2. Client Logos & Verified Badges Strip */}
+            <div className="mt-14 pt-8 border-t border-[#e4e9eb] space-y-6">
+              <div className="flex flex-col gap-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5f6f77]">
+                  Trusted by teams at
+                </span>
+                <img
+                  src="/images/badges/client-logos.svg"
+                  alt="Client teams using Aivory"
+                  width={3030}
+                  height={293}
+                  loading="lazy"
+                  className="h-auto w-full max-w-[860px] opacity-85"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-5 pt-2">
               <div className="flex items-center gap-3">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5f6f77]">Member of</span>
                 <Link href="/nvidia-inception" aria-label="NVIDIA Inception Program">
@@ -239,6 +254,7 @@ export default function EnterpriseClient() {
                     className="h-[32px] w-auto"
                   />
                 </a>
+              </div>
               </div>
             </div>
           </div>

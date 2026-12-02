@@ -141,7 +141,23 @@ export default function HeroSection() {
             ))}
           </div>
 
-          {/* Section 2 — Proof strip directly under the hero: verified memberships & listings only */}
+          {/* Section 2 — Proof strip directly under the hero: client logos + verified memberships & listings */}
+          <div className="mx-auto mt-4 mb-2 flex w-full max-w-[1040px] flex-col items-center gap-3 px-5 text-center">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111214]/50">
+              Trusted by teams at
+            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/badges/client-logos.svg"
+              alt="Client teams using Aivory"
+              width={3030}
+              height={293}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full max-w-[820px] opacity-80"
+            />
+          </div>
+
           <ul className={styles.trust} aria-label="Verified programs and listings">
             <li>
               <span>Member of</span>
