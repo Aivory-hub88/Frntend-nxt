@@ -133,7 +133,7 @@ const UiMail = () => (
       <rect width="196" height="196" fill="url(#mail-grid)" />
     </svg>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/landing/aivory-mail-icon.png" alt="" width={92} height={92} loading="lazy" decoding="async" />
+    <img src="/integrations/icons/aivory-mail.svg" alt="" width={92} height={92} loading="lazy" decoding="async" />
   </div>
 );
 
