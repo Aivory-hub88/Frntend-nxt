@@ -337,12 +337,12 @@
 .hwCard::before {
   content: '';
   position: absolute;
-  inset: -44px;
+  inset: -64px;
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 48% / cover no-repeat;
-  filter: blur(44px) saturate(1.35) brightness(1.14);
-  transform: scale(1.08);
+  filter: blur(64px) saturate(1.35) brightness(1.14);
+  transform: scale(1.12);
 }
 
 .hwCard::after {
@@ -424,8 +424,8 @@
 /* Product mock: frosted white glass, bleeds off the card's bottom edge */
 .hwMock {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.28));
-  -webkit-backdrop-filter: saturate(175%) blur(32px);
-  backdrop-filter: saturate(175%) blur(32px);
+  -webkit-backdrop-filter: saturate(175%) blur(44px);
+  backdrop-filter: saturate(175%) blur(44px);
   border: 1px solid rgba(255, 255, 255, 0.74);
   border-radius: 22px 22px 0 0;
   box-shadow:
@@ -4286,8 +4286,8 @@
 
 .hwMockInset {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.34));
-  -webkit-backdrop-filter: saturate(175%) blur(32px);
-  backdrop-filter: saturate(175%) blur(32px);
+  -webkit-backdrop-filter: saturate(175%) blur(44px);
+  backdrop-filter: saturate(175%) blur(44px);
   border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: 20px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 32px -18px rgba(20, 30, 60, 0.14);
