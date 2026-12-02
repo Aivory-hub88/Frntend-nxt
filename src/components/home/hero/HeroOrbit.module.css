@@ -1609,11 +1609,11 @@
 }
 
 .promptAppsLabel {
-  color: #1c2329 !important;
+  color: rgba(255, 255, 255, 0.96) !important;
   font-weight: 700 !important;
-  text-shadow: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 
 .promptBrand {
-  filter: brightness(0);
+  filter: brightness(0) invert(1);
 }
