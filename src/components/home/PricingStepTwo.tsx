@@ -201,9 +201,9 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
       {landing && <CtaCursor />}
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-20 text-center md:text-left">
+        <div className="mb-20 text-center">
           <div className="inline-block mb-6">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center gap-2.5">
               <span className="text-[22px] md:text-[26px] font-extrabold text-[#494949]">Step 2 — Operating Plan</span>
               <StepIcon />
             </div>

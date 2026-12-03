@@ -139,16 +139,16 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
       {landing && <CtaCursor />}
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-16 text-center md:text-left">
+        <div className="mb-16 text-center">
           <div className="inline-block mb-6">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center gap-2.5">
               <span className="text-[22px] md:text-[26px] font-extrabold text-[#494949]">Step 1 — One-Time Diagnostic &amp; Blueprint</span>
               <StepIcon />
             </div>
             <div className="w-full h-[3px] bg-[#c4c9b8] mt-2 rounded-full" />
           </div>
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-3`}>Pay once, get a ranked plan</h2>
-          <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 mx-auto md:mx-0">
+          <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 mx-auto">
             <strong>What &ldquo;3 runs included&rdquo; means:</strong> every one-time package includes 3 full runs—assess separate departments, test a second business unit, or re-run the diagnostic after rollout to measure improvement.
           </p>
         </div>
