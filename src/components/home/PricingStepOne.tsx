@@ -56,53 +56,37 @@ interface PricingCard {
 
 const cards: PricingCard[] = [
   {
-    title: 'Diagnostic',
+    title: 'Starter Package',
+    subtitle: 'Diagnostic\n+\nBlueprint\n+\nRoadmap\n+\n1 Month Operational Plan',
     price: 79,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 runs included',
-    description: 'Finding where AI pays off',
+    description: 'Diagnostic, blueprint and roadmap, plus 1 month of Operational',
     features: [
-      '• 3 full diagnostic runs included',
-      '• Operational maturity & data readiness score',
-      '• Bottlenecks ranked by time and cost impact',
-      '• Goal alignment & process gap map',
-      '• Priority AI opportunity shortlist',
-      '• Exportable AI readiness report',
+      '• 1 month of Operational plan (1 seat, once per purchase)',
+      '• 3 full end-to-end runs included',
+      '• Maturity score and ranked bottlenecks',
+      '• Architecture blueprint and phased roadmap',
+      '• Ranked automation backlog',
+      '• Executive rollout summary',
     ],
-    cta: 'Get Diagnostic',
-    productId: PRODUCT_IDS.DEEP_DIAGNOSTIC,
-  },
-  {
-    title: 'Blueprint + Roadmap',
-    price: 249,
-    // Each purchase includes 3 runs (avry-backend feature_uses).
-    frequency: '3 runs included',
-    description: 'Turn findings into an implementation plan',
-    features: [
-      '• 3 blueprint and roadmap runs included',
-      '• Target workflow architecture',
-      '• Step-by-step automation specifications',
-      '• Governed agent roles & approval gates',
-      '• System & app integration plan',
-      '• Phased rollout roadmap for leadership',
-    ],
-    cta: 'Get Blueprint',
-    productId: PRODUCT_IDS.BLUEPRINT,
+    cta: 'Get Starter Package',
+    productId: PRODUCT_IDS.STARTER,
   },
   {
     title: 'Complete Package',
     subtitle: 'Diagnostic\n+\nBlueprint\n+\nRoadmap\n+\n1 Month Business Plan',
-    price: 299,
+    price: 99,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 runs included',
-    description: 'Full diagnostic, blueprint, plus 1 month live',
+    description: 'Diagnostic, blueprint and roadmap, plus 1 month of Business',
     features: [
+      '• 1 month of Business plan (5 seats, once per purchase)',
       '• 3 full end-to-end runs included',
-      '• Full Diagnostic report',
-      '• Architecture Blueprint & phased Roadmap',
+      '• Maturity score and ranked bottlenecks',
+      '• Architecture blueprint and phased roadmap',
       '• Ranked automation backlog',
       '• Executive rollout summary',
-      '• 1 month of Business plan (5 seats, once per purchase)',
     ],
     cta: 'Get Complete Package',
     productId: PRODUCT_IDS.FULL_STACK,
@@ -167,13 +151,13 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
         </div>
 
         {/* Cards Grid */}
-        <div className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 items-stretch ${landing ? 'gap-5 mb-12' : 'mb-20 gap-y-12 md:gap-x-8 md:gap-y-0'}`}>
+        <div className={`max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 items-stretch ${landing ? 'gap-5 mb-12' : 'mb-20 gap-y-12 md:gap-x-8 md:gap-y-0'}`}>
           {cards.map((card, idx) => landing ? (
             <GrainPlanCard
               key={card.title}
-              world={[WORLD_FRESH, WORLD_DUSK, WORLD_PLATINUM][idx]}
+              world={[WORLD_FRESH, WORLD_PLATINUM][idx]}
               surface="floral"
-              art={['/landing/pricing/flora/plan-assessment-v2.webp', '/landing/pricing/flora/plan-blueprint-v2.webp', '/landing/pricing/flora/plan-complete-v2.webp'][idx]}
+              art={['/landing/pricing/flora/plan-assessment-v2.webp', '/landing/pricing/flora/plan-complete-v2.webp'][idx]}
               badge={card.mostPopular ? 'Best value' : undefined}
               title={card.title}
               price={getFormattedPrice(card.price)}
@@ -183,7 +167,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
               description={card.description}
               features={card.features.map((f) => {
                 const text = f.replace(/^• /, '');
-                return { text, strong: text.startsWith('1 month of Business plan') };
+                return { text, strong: text.startsWith('1 month of') };
               })}
               cta={card.cta}
               onCta={() => setSelectedProduct(card.productId)}
@@ -192,7 +176,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
             <div 
               key={card.title} 
               className={`flex flex-col ${
-                idx === 0 ? 'md:pr-10 pb-12 border-b border-[#b0b5b4] md:border-b-0 md:pb-0' : idx === 1 ? 'md:px-10 md:border-x border-[#b0b5b4] pb-12 border-b md:border-b-0 md:pb-0' : 'md:pl-10'
+                idx === 0 ? 'md:pr-10 pb-12 border-b border-[#b0b5b4] md:border-b-0 md:pb-0' : 'md:pl-10 md:border-l border-[#b0b5b4]'
               }`}
             >
               {/* Title area */}

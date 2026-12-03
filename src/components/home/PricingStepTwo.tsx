@@ -47,7 +47,7 @@ function StepIcon() {
  * TIER_ALLOWANCES and TOKENS_PER_CREDIT_PEAK/OFFPEAK in avry-backend's
  * app/services/tiers.py, which is what is actually granted and charged: a
  * credit is a slice of LLM spend, so it buys more tokens off-peak. */
-const TOKENS_PER_CREDIT = { peak: 28000, offpeak: 43334 };
+const TOKENS_PER_CREDIT = { peak: 17250, offpeak: 26700 };
 
 function creditFeatures(credits: number): string[] {
   const m = (n: number) => `${Math.round(n / 1e6)}M`;
@@ -75,7 +75,7 @@ const plans: Plan[] = [
   {
     name: 'Operational',
     description: 'Individuals and small teams',
-    price: 20,
+    price: 15,
     frequency: '/month',
     billingNote: 'Billed monthly',
     features: [
@@ -93,7 +93,7 @@ const plans: Plan[] = [
   {
     name: 'Business',
     description: 'Growing teams',
-    price: 99,
+    price: 50,
     frequency: '/month',
     billingNote: 'Billed monthly',
     features: [
@@ -316,10 +316,10 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
         {/* IC Explanation + Worked Example */}
         <div className="mx-auto mt-20 max-w-5xl border-t-2 border-[#6f7473] pt-8 space-y-3">
           <p className="text-[16px] md:text-[17px] font-bold leading-[1.65] text-[#494949]">
-            Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 28,000 AI tokens at peak hours and 43,334 off-peak, billed only for the tokens your team uses.
+            Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 17,250 AI tokens at peak hours and 26,700 off-peak, billed only for the tokens your team uses.
           </p>
           <p className="text-[15px] md:text-[16px] font-normal leading-[1.65] text-[#494949]">
-            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 5–15 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 100–300 runs per month, and a Business plan (6,500 IC/month) covers roughly 400–1,200 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
+            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (6,500 IC/month) covers roughly 270–800 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
           </p>
         </div>
 

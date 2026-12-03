@@ -91,19 +91,15 @@ export default function ImpactStudiesSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div
               className="lg:col-span-5 rounded-[22px] overflow-hidden relative min-h-[340px] p-7 flex flex-col justify-between text-white bg-[#0b2c2a]"
-              style={{
-                backgroundImage: "url('/landing/sample-report-cover.jpg')",
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
             >
-              <div>
+              <div className={s.sampleCoverArt} aria-hidden />
+              <div className="relative">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">
                   Sample &middot; Illustrative data
                 </span>
                 <h3 className={s.sampleCoverTitle}>AI Readiness &amp; Bottleneck Diagnostic</h3>
               </div>
-              <div className={s.sampleCoverMeta}>
+              <div className={`relative ${s.sampleCoverMeta}`}>
                 <img
                   src="/aivory-wordmark.svg"
                   alt="Aivory"

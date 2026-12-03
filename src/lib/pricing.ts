@@ -92,6 +92,7 @@ export const PRODUCT_IDS = {
   DEEP_DIAGNOSTIC: 'ai_snapshot',
   BLUEPRINT: 'ai_blueprint',
   FULL_STACK: 'full_stack',
+  STARTER: 'ai_starter',
   OPERATIONAL: 'operational',
   BUSINESS: 'business',
   // The same plans billed annually (12 months up front). avry-payments prices
@@ -136,7 +137,28 @@ export function creditPackId(credits: number): string {
 // ONE-TIME PRODUCTS
 // ============================================================================
 
+/** The two packages on sale. */
 export const ONE_TIME_PRODUCTS: OneTimeProduct[] = [
+  {
+    id: PRODUCT_IDS.STARTER,
+    name: 'Starter Transformation Package',
+    price: 79,
+    currency: PRICING_CURRENCY,
+    kind: 'one-time',
+    interval: 'one-time',
+  },
+  {
+    id: PRODUCT_IDS.FULL_STACK,
+    name: 'Complete Transformation Package',
+    price: 99,
+    currency: PRICING_CURRENCY,
+    kind: 'one-time',
+    interval: 'one-time',
+  },
+];
+
+/** No longer sold on the site; kept so earlier orders and links still resolve. */
+export const RETIRED_ONE_TIME_PRODUCTS: OneTimeProduct[] = [
   {
     id: PRODUCT_IDS.DEEP_DIAGNOSTIC,
     name: 'Business Operations Analysis',
@@ -149,14 +171,6 @@ export const ONE_TIME_PRODUCTS: OneTimeProduct[] = [
     id: PRODUCT_IDS.BLUEPRINT,
     name: 'Transformation Blueprint',
     price: 249,
-    currency: PRICING_CURRENCY,
-    kind: 'one-time',
-    interval: 'one-time',
-  },
-  {
-    id: PRODUCT_IDS.FULL_STACK,
-    name: 'Complete Transformation Package',
-    price: 299,
     currency: PRICING_CURRENCY,
     kind: 'one-time',
     interval: 'one-time',
@@ -175,7 +189,7 @@ const MONTHLY_SUBSCRIPTIONS: SubscriptionProduct[] = [
   {
     id: PRODUCT_IDS.OPERATIONAL,
     name: 'Operational',
-    price: 20,
+    price: 15,
     currency: PRICING_CURRENCY,
     kind: 'subscription',
     interval: 'month',
@@ -183,7 +197,7 @@ const MONTHLY_SUBSCRIPTIONS: SubscriptionProduct[] = [
   {
     id: PRODUCT_IDS.BUSINESS,
     name: 'Business',
-    price: 99,
+    price: 50,
     currency: PRICING_CURRENCY,
     kind: 'subscription',
     interval: 'month',
@@ -263,6 +277,7 @@ export const CREDIT_PACKS: CreditPackProduct[] = CREDIT_PACK_DEFINITIONS.map(
 /** Every product defined in the pricing catalog. */
 export const ALL_PRODUCTS: Product[] = [
   ...ONE_TIME_PRODUCTS,
+  ...RETIRED_ONE_TIME_PRODUCTS,
   ...SUBSCRIPTION_PRODUCTS,
   ...CREDIT_PACKS,
 ];

@@ -337,11 +337,11 @@
 .hwCard::before {
   content: '';
   position: absolute;
-  inset: -64px;
+  inset: -96px;
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 48% / cover no-repeat;
-  filter: blur(64px) saturate(1.35) brightness(1.14);
+  filter: blur(90px) saturate(1.35) brightness(1.34);
   transform: scale(1.12);
 }
 
@@ -1519,11 +1519,11 @@
 .caps::before {
   content: '';
   position: absolute;
-  inset: -24px;
+  inset: -72px;
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 45% / cover no-repeat;
-  filter: blur(56px) saturate(1.35) brightness(1.12);
+  filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
 
@@ -1769,11 +1769,11 @@
 .igc::before {
   content: '';
   position: absolute;
-  inset: -28px;
+  inset: -72px;
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
-  filter: blur(56px) saturate(1.35) brightness(1.12);
+  filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
 
@@ -2248,28 +2248,6 @@
   height: 41.2cqw;
 }
 
-.wshGlow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(3cqw);
-}
-
-.wg1 {
-  left: 4cqw;
-  top: 27cqw;
-  width: 34cqw;
-  height: 16cqw;
-  background: rgba(222, 250, 170, 0.75);
-}
-
-.wg2 {
-  left: 50cqw;
-  top: 28cqw;
-  width: 22cqw;
-  height: 14cqw;
-  background: rgba(206, 198, 255, 0.55);
-}
-
 .wshIll {
   position: absolute;
   left: 7.78cqw;
@@ -2307,11 +2285,11 @@
 .stage::before {
   content: '';
   position: absolute;
-  inset: -28px;
+  inset: -72px;
   z-index: -2;
   pointer-events: none;
   background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
-  filter: blur(56px) saturate(1.35) brightness(1.12);
+  filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
 
@@ -2918,11 +2896,11 @@
 .cmpBackdrop::before {
   content: '';
   position: absolute;
-  inset: -44px;
+  inset: -72px;
   background-image: url('/images/hero-new/hero-surreal-bg-v2.webp');
   background-size: cover;
   background-position: 50% 42%;
-  filter: blur(36px) saturate(1.4) brightness(1.06);
+  filter: blur(52px) saturate(1.4) brightness(1.27);
   transform: scale(1.08);
   z-index: 0;
 }
@@ -4031,6 +4009,15 @@
   justify-content: space-between;
 }
 
+/* Blurred, lifted copy of the report cover art, behind the cover text */
+.sampleCoverArt {
+  position: absolute;
+  inset: -48px;
+  pointer-events: none;
+  background: url('/landing/sample-report-cover.jpg') center center / cover no-repeat;
+  filter: blur(40px) saturate(1.35) brightness(1.65);
+}
+
 .sampleBadge {
   display: inline-flex;
   align-items: center;
@@ -4160,9 +4147,9 @@
 }
 
 .hwCardDark::before {
-  inset: -36px;
+  inset: -60px;
   background: url('/landing/enterprise-dark-bg.jpg') center center / cover no-repeat;
-  filter: blur(28px) saturate(1.25) brightness(0.96);
+  filter: blur(42px) saturate(1.25) brightness(1.26);
   transform: scale(1.08);
 }
 
