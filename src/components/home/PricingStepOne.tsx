@@ -176,7 +176,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
             <div 
               key={card.title} 
               className={`flex flex-col ${
-                idx === 0 ? 'md:pr-10 pb-12 border-b border-[#b0b5b4] md:border-b-0 md:pb-0' : idx === 1 ? 'md:px-10 md:border-x border-[#b0b5b4] pb-12 border-b md:border-b-0 md:pb-0' : 'md:pl-10'
+                idx === 0 ? 'md:pr-10 pb-12 border-b border-[#b0b5b4] md:border-b-0 md:pb-0' : 'md:pl-10 md:border-l border-[#b0b5b4]'
               }`}
             >
               {/* Title area */}
