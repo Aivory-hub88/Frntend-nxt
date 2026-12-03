@@ -43,7 +43,7 @@ const STATIC_ROUTES: Array<{
 // route directory per locale, e.g. src/app/de/company) with matching
 // hreflang tags already emitted by those pages. English is the untranslated
 // default and stays out of this list -- it is already in STATIC_ROUTES.
-const TRANSLATED_LOCALES = ["ar", "de", "es", "fr", "ja", "ko", "nl", "pt", "zh"];
+const TRANSLATED_LOCALES = ["id", "ar", "de", "es", "fr", "ja", "ko", "nl", "pt", "zh"];
 const TRANSLATED_PATHS = ["/about", "/company"];
 
 /** Pull every published post by walking the paginated listing endpoint. */

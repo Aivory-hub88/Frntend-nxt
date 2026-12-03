@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { LocaleSuggestionBannerClient } from "./LocaleSuggestionBannerClient";
 
 export type LocalePath = "about" | "company";
-export type SiteLocale = "en" | "ar" | "ja" | "ko" | "zh" | "de" | "nl" | "es" | "pt" | "fr";
+export type SiteLocale = "en" | "id" | "ar" | "ja" | "ko" | "zh" | "de" | "nl" | "es" | "pt" | "fr";
 export type SuggestableLocale = Exclude<SiteLocale, "en">;
 
 /**
@@ -13,6 +13,7 @@ export type SuggestableLocale = Exclude<SiteLocale, "en">;
  */
 const GCC_ARABIC_COUNTRIES = new Set(["AE", "SA", "QA", "BH", "OM"]);
 const COUNTRY_TO_LOCALE: Record<string, SuggestableLocale> = {
+  ID: "id",
   JP: "ja",
   KR: "ko",
   CN: "zh",

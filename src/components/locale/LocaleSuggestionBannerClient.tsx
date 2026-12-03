@@ -5,6 +5,10 @@ import { useEffect, useState } from "react";
 import type { LocalePath, SuggestableLocale } from "./LocaleSuggestionBanner";
 
 const COPY: Record<SuggestableLocale, { message: string; cta: string }> = {
+  id: {
+    message: "Sepertinya Anda berkunjung dari Indonesia. Ingin melihat halaman ini dalam Bahasa Indonesia?",
+    cta: "Lihat dalam Bahasa Indonesia",
+  },
   ar: {
     message: "يبدو أنك تزور من منطقة تتحدث العربية. هل تريد عرض هذه الصفحة بالعربية؟",
     cta: "عرض بالعربية",

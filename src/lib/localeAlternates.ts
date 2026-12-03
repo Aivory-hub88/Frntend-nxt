@@ -1,4 +1,4 @@
-const LOCALE_PREFIXES = ["ar", "ja", "ko", "zh", "de", "nl", "es", "pt", "fr"] as const;
+const LOCALE_PREFIXES = ["id", "ar", "ja", "ko", "zh", "de", "nl", "es", "pt", "fr"] as const;
 
 /**
  * Every language variant of a given English page ("about" | "company"),
@@ -10,11 +10,14 @@ const LOCALE_PREFIXES = ["ar", "ja", "ko", "zh", "de", "nl", "es", "pt", "fr"] a
 export function buildLanguageAlternates(path: "about" | "company"): Record<string, string> {
   const languages: Record<string, string> = {
     en: `/${path}`,
+    "en-GB": `/${path}`,
+    "en-US": `/${path}`,
     "x-default": `/${path}`,
   };
   for (const locale of LOCALE_PREFIXES) {
     languages[locale] = `/${locale}/${path}`;
   }
+  languages["id-ID"] = `/id/${path}`;
   return languages;
 }
 
@@ -24,6 +27,7 @@ export const ALL_LOCALES = ["en", ...LOCALE_PREFIXES] as const;
 /** Native-language display names for the language switcher. */
 export const LOCALE_LABELS: Record<(typeof ALL_LOCALES)[number], string> = {
   en: "English",
+  id: "Bahasa Indonesia",
   ar: "العربية",
   ja: "日本語",
   ko: "한국어",
