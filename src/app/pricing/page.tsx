@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
-import PricingStepOne from '@/components/home/PricingStepOne';
-import PricingStepTwo from '@/components/home/PricingStepTwo';
+import { CtaCursor } from '@/components/ui/CtaCursor';
 import PricingClientWrapper from './PricingClientWrapper';
 import {
   JsonLd,
@@ -36,17 +35,10 @@ export default function PricingPage() {
           { name: 'Pricing', item: absoluteUrl('/pricing') },
         ])}
       />
-      <div className="flex min-h-screen flex-col bg-[#050505] font-manrope">
+      <div className="flex min-h-screen flex-col bg-[#f5f7f8] font-manrope">
         <Navbar />
-        <main
-          className="flex-1 bg-[#E4E6E8] text-[#11110f]"
-          style={{
-            fontFamily: "var(--font-manrope), 'Manrope', sans-serif",
-            fontWeight: 300,
-            background:
-              'linear-gradient(to bottom, #050505 0, #050505 64px, #E4E6E8 64px, #E4E6E8 100%)',
-          }}
-        >
+        <CtaCursor />
+        <main className="flex-1 pt-16">
           <PricingClientWrapper headingAs="h1" />
         </main>
 

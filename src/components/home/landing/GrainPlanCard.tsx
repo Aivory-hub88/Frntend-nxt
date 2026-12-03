@@ -100,6 +100,7 @@ export function GrainPlanCard({
   title,
   subtitle,
   description,
+  includes,
   price,
   priceSuffix,
   priceSmall = false,
@@ -117,6 +118,8 @@ export function GrainPlanCard({
   title: string;
   subtitle?: ReactNode;
   description?: string;
+  /** 'floral': what comes bundled, shown as a solid pill above the price. */
+  includes?: string;
   price: string;
   priceSuffix: string;
   /** Long prices (IDR) step the size down so they stay on one line. */
@@ -247,6 +250,12 @@ export function GrainPlanCard({
 
         <div className="px-6 pt-5">
           {(subtitle || description) && <div className="max-w-[300px] text-[16px] font-semibold leading-[1.45] text-[#33364a]">{subtitle ?? description}</div>}
+          {includes && (
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#17181c] px-3.5 py-[7px] text-[13px] font-semibold leading-none text-white">
+              <Tick className="!mt-0 text-white" />
+              {includes}
+            </span>
+          )}
         </div>
 
         <div className="px-6 pt-5">

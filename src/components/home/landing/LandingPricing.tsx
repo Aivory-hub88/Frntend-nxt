@@ -10,7 +10,7 @@ import s from './landing.module.css';
 
 // Section 8 — Pricing: keeps currency toggle (IDR / USD), resolves free vs paid diagnostic,
 // defines "3 uses", and provides a worked Intelligence Credits example.
-export default function LandingPricing() {
+export default function LandingPricing({ headingAs: Heading = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
   const { language } = useLanguage();
   const [currency, setCurrency] = useState<'IDR' | 'USD' | null>(null);
 
@@ -25,11 +25,11 @@ export default function LandingPricing() {
       <div className={s.wrap}>
         <div className={s.head}>
           <span className={s.eyebrow}>Pricing</span>
-          <h2 className={s.h2}>
+          <Heading className={s.h2}>
             Transparent pricing for diagnostics
             <br />
             <span className={s.dim}>and ongoing AI operations.</span>
-          </h2>
+          </Heading>
 
           {/* Free vs. paid clarity — clean editorial lede, no boxed banner */}
           <p className={s.lede}>
