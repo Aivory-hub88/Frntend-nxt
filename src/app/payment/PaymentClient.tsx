@@ -160,6 +160,8 @@ export default function PaymentClient() {
         return 'Business Operations Analysis';
       case paymentConfig.products.BLUEPRINT:
         return 'Transformation Blueprint';
+      case paymentConfig.products.STARTER:
+        return 'Starter Transformation Package';
       case paymentConfig.products.FULL_STACK:
         return 'Complete Transformation Package';
       case paymentConfig.products.OPERATIONAL:

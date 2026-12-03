@@ -72,6 +72,7 @@ export const PAYMENT_CONFIG: PaymentConfig = {
     SNAPSHOT: PRODUCT_IDS.DEEP_DIAGNOSTIC,
     BLUEPRINT: PRODUCT_IDS.BLUEPRINT,
     FULL_STACK: PRODUCT_IDS.FULL_STACK,
+    STARTER: PRODUCT_IDS.STARTER,
     OPERATIONAL: PRODUCT_IDS.OPERATIONAL,
     BUSINESS: PRODUCT_IDS.BUSINESS,
     OPERATIONAL_ANNUAL: PRODUCT_IDS.OPERATIONAL_ANNUAL,
@@ -1071,6 +1072,8 @@ export async function openPaymentModal(product: string | number): Promise<void> 
     currentPaymentAmount = PAYMENT_CONFIG.blueprintPrice;
   } else if (product === PAYMENT_CONFIG.products.FULL_STACK) {
     currentPaymentAmount = PAYMENT_CONFIG.fullStackPrice;
+  } else if (product === PAYMENT_CONFIG.products.STARTER) {
+    currentPaymentAmount = getProductPrice(PRODUCT_IDS.STARTER) as number;
   } else if (product === PAYMENT_CONFIG.products.OPERATIONAL) {
     currentPaymentAmount = PAYMENT_CONFIG.operationalPrice;
   } else if (product === PAYMENT_CONFIG.products.BUSINESS) {

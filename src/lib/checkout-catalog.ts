@@ -39,6 +39,16 @@ const CHECKOUT_SERVICE_INFO: Record<string, CheckoutServiceInfo> = {
       'Executive implementation framework',
     ],
   },
+  [PRODUCT_IDS.STARTER]: {
+    description:
+      'Operational analysis, blueprint and roadmap, with a month of the Operational plan.',
+    features: [
+      'Business Operations Analysis',
+      'Transformation Blueprint and Roadmap',
+      '3 full runs: Analysis → Blueprint → Roadmap',
+      'Includes 1 month of Operational plan (once per purchase)',
+    ],
+  },
   [PRODUCT_IDS.FULL_STACK]: {
     description:
       'Everything required to move from operational analysis to a clear transformation strategy.',

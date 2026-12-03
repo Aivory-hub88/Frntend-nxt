@@ -214,6 +214,7 @@ export function buildSiteGraph(siteUrl: PublicSiteUrl): Record<string, unknown> 
 const OFFER_DESCRIPTIONS: Record<string, string> = {
   [PRODUCT_IDS.DEEP_DIAGNOSTIC]: 'Operational maturity and AI opportunity analysis, 3 uses included',
   [PRODUCT_IDS.BLUEPRINT]: 'Operational transformation blueprint and AI deployment strategy, 3 uses included',
+  [PRODUCT_IDS.STARTER]: 'Analysis, blueprint, and roadmap: 3 full runs, plus 1 month of Operational',
   [PRODUCT_IDS.FULL_STACK]: 'Analysis, blueprint, and transformation roadmap: 3 full runs',
   [PRODUCT_IDS.OPERATIONAL]: 'Monthly Operational plan — Operational Workspace and business workflows',
   [PRODUCT_IDS.BUSINESS]: 'Monthly Business plan for expanded AI operations and automation',
@@ -328,7 +329,7 @@ function createTransformationService(siteUrl: PublicSiteUrl) {
     url: `${siteUrl}/`,
     offers: {
       '@type': 'Offer',
-      price: 249,
+      price: 99,
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },

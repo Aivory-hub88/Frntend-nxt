@@ -42,6 +42,7 @@ export interface PaymentHistoryProps {
  */
 function getProductName(product: string): string {
   const productNames: Record<string, string> = {
+    ai_starter: 'Starter Transformation Package',
     ai_snapshot: 'Business Operations Analysis',
     ai_blueprint: 'Transformation Blueprint',
     full_stack: 'Complete Transformation Package',
