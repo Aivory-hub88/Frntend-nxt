@@ -175,7 +175,7 @@ const MONTHLY_SUBSCRIPTIONS: SubscriptionProduct[] = [
   {
     id: PRODUCT_IDS.OPERATIONAL,
     name: 'Operational',
-    price: 20,
+    price: 15,
     currency: PRICING_CURRENCY,
     kind: 'subscription',
     interval: 'month',
@@ -183,7 +183,7 @@ const MONTHLY_SUBSCRIPTIONS: SubscriptionProduct[] = [
   {
     id: PRODUCT_IDS.BUSINESS,
     name: 'Business',
-    price: 99,
+    price: 50,
     currency: PRICING_CURRENCY,
     kind: 'subscription',
     interval: 'month',
