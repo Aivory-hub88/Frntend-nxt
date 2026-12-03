@@ -172,7 +172,7 @@ export default function EnterpriseClient() {
 
         {/* 1. Enterprise Hero — matches landing page atmospheric hero */}
         <section
-          className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 text-center"
+          className="relative overflow-hidden pt-24 pb-16 md:pt-28 md:pb-24 text-center"
           style={{
             background:
               "linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.34) 60%, rgba(255, 255, 255, 0.18) 100%), url('/landing/hero-landscape-final.jpg?v=4') center 70% / cover no-repeat, #fff",
@@ -183,16 +183,16 @@ export default function EnterpriseClient() {
               Aivory Enterprise
             </span>
             <h1
-              className="mx-auto mt-5 max-w-[18ch] text-[38px] sm:text-[50px] md:text-[62px] font-light leading-[1.06] tracking-[-0.03em] text-[#0f1f26]"
+              className="mx-auto mt-4 max-w-[18ch] text-[38px] sm:text-[50px] md:text-[62px] font-light leading-[1.06] tracking-[-0.03em] text-[#0f1f26]"
               style={{ textWrap: 'balance' }}
             >
               AI operations for the enterprise.
             </h1>
-            <p className="mx-auto mt-5 max-w-[58ch] text-[17px] md:text-[19px] font-normal leading-[1.6] text-[#162830]">
+            <p className="mx-auto mt-4 max-w-[58ch] text-[17px] md:text-[19px] font-normal leading-[1.6] text-[#162830]">
               Understand cross-department bottlenecks, deploy workflows to the infrastructure you control, and run AI
               agents under strict approval gates and a complete action audit trail.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <LandingCta href="#contact-sales">Contact sales</LandingCta>
               <a
                 href="#enterprise-sample"
