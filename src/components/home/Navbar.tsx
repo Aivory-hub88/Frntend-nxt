@@ -105,7 +105,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   // "Sign in" + solid "Dashboard" on the right. Light pages (home, templates)
   // get dark type and, once scrolled, a frosted white bar; dark pages keep
   // white type over a dark wash.
-  const lightPage = pathname === '/' || pathname === '/enterprise' || lightFromTop;
+  const lightPage = pathname === '/' || pathname === '/enterprise' || pathname === '/pricing' || lightFromTop;
   const onCard = lightPage; // dark type (kept for the mobile hamburger below)
   const ink = lightPage ? 'text-[#0f1f26]' : 'text-white';
   const navLinkClass = `${ink} px-2.5 py-2 text-[14px] font-normal no-underline opacity-90 hover:opacity-100 transition-opacity duration-200`;
@@ -148,7 +148,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
             height={30}
             fetchPriority="high"
             decoding="sync"
-            className={`h-[20px] w-auto object-contain transition-[filter] duration-300 ${lightPage && (isScrolled || pathname === '/' || pathname === '/enterprise') ? 'brightness-0' : ''}`}
+            className={`h-[20px] w-auto object-contain transition-[filter] duration-300 ${lightPage && (isScrolled || pathname === '/' || pathname === '/enterprise' || pathname === '/pricing') ? 'brightness-0' : ''}`}
           />
         </Link>
 
