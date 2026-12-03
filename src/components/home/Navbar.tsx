@@ -194,7 +194,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                     className="absolute left-1/2 top-full z-50 pt-2.5 -translate-x-1/2"
                   >
                     <div
-                      className={`min-w-[216px] rounded-[20px] p-1.5 ${
+                      className={`w-[252px] rounded-[20px] p-1.5 ${
                         lightPage ? 'text-[#0f1f26]' : 'text-white'
                       }`}
                       style={
@@ -222,7 +222,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                           key={loc}
                           href={localeHref(loc, 'company')}
                           onClick={() => setIsCompanyOpen(false)}
-                          className={`flex items-center justify-between rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors ${
+                          className={`flex items-center justify-between gap-4 whitespace-nowrap rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors ${
                             lightPage ? 'hover:bg-black/[0.06]' : 'hover:bg-white/10'
                           }`}
                         >
