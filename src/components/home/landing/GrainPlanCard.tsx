@@ -86,8 +86,8 @@ function Tick({ className = 'text-[#17181c]' }: { className?: string }) {
   );
 }
 
-/** Darkens the foot of the header art so the white plan name reads on any photo. */
-const SHADE = 'linear-gradient(180deg,transparent 50%,rgba(8,10,24,.45) 100%)';
+/** Lifts the foot of the header art so the dark plan name reads on any photo. */
+const SHADE = 'linear-gradient(180deg,transparent 50%,rgba(255,255,255,.78) 100%)';
 
 export interface GrainPlanFeature {
   text: string;
@@ -208,7 +208,7 @@ export function GrainPlanCard({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-10 -z-20 scale-110 bg-cover bg-center blur-[80px] saturate-150 brightness-105"
+          className="pointer-events-none absolute -inset-10 -z-20 scale-110 bg-cover bg-center blur-[80px] saturate-[1.35] brightness-[1.32]"
           style={{ backgroundImage: "url('/images/hero-new/hero-surreal-bg-v2.webp')" }}
         />
         <div
@@ -232,12 +232,12 @@ export function GrainPlanCard({
           <FloraDataLayer src={art} from={0.68} seed={art.length} detail={false} className="absolute inset-0 h-full w-full" />
           <div className="absolute inset-0" style={{ background: SHADE }} />
           {badge && (
-            <span className="absolute left-6 top-5 inline-flex items-center whitespace-nowrap rounded-full bg-black/35 px-3 py-[5px] text-[11.5px] font-medium tracking-[0.02em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45)] backdrop-blur-[14px] backdrop-saturate-[1.4]">
+            <span className="absolute left-6 top-5 inline-flex items-center whitespace-nowrap rounded-full bg-white/65 px-3 py-[5px] text-[11.5px] font-medium tracking-[0.02em] text-[#17181c] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.8)] backdrop-blur-[14px] backdrop-saturate-[1.4]">
               {badge}
             </span>
           )}
           <h3
-            className={`absolute left-6 right-6 whitespace-pre-line font-light tracking-[-0.03em] text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.35)] ${
+            className={`absolute left-6 right-6 whitespace-pre-line font-light tracking-[-0.03em] text-[#17181c] [text-shadow:0_1px_14px_rgba(255,255,255,0.6)] ${
               title.length > 14 ? 'bottom-5 text-[28px] leading-[1.08]' : 'bottom-6 text-[34px] leading-none'
             }`}
           >
@@ -265,10 +265,10 @@ export function GrainPlanCard({
           </RollButton>
         </div>
 
-        <ul className="mx-6 mt-5 space-y-[9px] border-t border-white/25 pb-7 pt-[18px] text-[13.5px] font-medium leading-[1.4] text-white">
+        <ul className="mx-6 mt-5 space-y-[9px] border-t border-[#17181c]/15 pb-7 pt-[18px] text-[13.5px] font-medium leading-[1.4] text-[#17181c]">
           {features.map((f) => (
-            <li key={f.text} className={`flex gap-[10px] ${f.strong ? 'font-semibold text-white' : ''}`}>
-              <Tick className="text-white" />
+            <li key={f.text} className={`flex gap-[10px] ${f.strong ? 'font-semibold' : ''}`}>
+              <Tick />
               <span>{f.text}</span>
             </li>
           ))}

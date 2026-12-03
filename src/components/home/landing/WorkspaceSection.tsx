@@ -43,8 +43,6 @@ export default function WorkspaceSection() {
 
         <div className={s.wsh} role="img" aria-label="Workspace: where teams and AI agents work side by side">
           <div className={s.wshIn}>
-            <i className={`${s.wshGlow} ${s.wg1}`} />
-            <i className={`${s.wshGlow} ${s.wg2}`} />
             <GrainBanner
               palette={PALETTES.iris}
               lockup="/landing/brand/workspace-lockup.webp"
