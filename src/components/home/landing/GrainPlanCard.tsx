@@ -251,7 +251,7 @@ export function GrainPlanCard({
         <div className="px-6 pt-5">
           {(subtitle || description) && <div className="max-w-[300px] text-[16px] font-semibold leading-[1.45] text-[#33364a]">{subtitle ?? description}</div>}
           {includes && (
-            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#17181c] px-3.5 py-[7px] text-[13px] font-semibold leading-none text-white">
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full [background-image:linear-gradient(90deg,#2f5bff,#8b3dff)] [background-color:#5b4cff] px-4 py-[8px] text-[13.5px] font-bold leading-none text-white shadow-[0_10px_22px_-8px_rgba(87,66,255,0.75),inset_0_1px_0_rgba(255,255,255,0.35)]">
               <Tick className="!mt-0 text-white" />
               {includes}
             </span>
