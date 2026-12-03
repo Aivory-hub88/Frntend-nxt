@@ -9,6 +9,7 @@ import { isAuthenticated, getUser, logout } from '@/lib/auth';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import AccountMenu from '@/components/home/AccountMenu';
 import glass from '@/components/home/AccountMenu.module.css';
+import { ALL_LOCALES, LOCALE_LABELS, localeHref } from '@/lib/localeAlternates';
 
 /* ─── Arrow Icon ─── */
 function ArrowIcon({ className = '' }: { className?: string }) {
@@ -30,6 +31,8 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   const pathname = usePathname();
   const [isSignInModalOpen, setIsSignInModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCompanyOpen, setIsCompanyOpen] = useState(false);
+  const [isMobileCompanyOpen, setIsMobileCompanyOpen] = useState(false);
   const [authed, setAuthed] = useState(false);
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
@@ -154,11 +157,72 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
 
         {/* Centre: links */}
         <div className="hidden lg:flex flex-1 justify-center items-center gap-1 px-6" style={manrope}>
-          {NAV_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={navLinkClass}>
-              {l.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((l) =>
+            l.href === '/company' ? (
+              <div
+                key={l.href}
+                className="relative"
+                onMouseEnter={() => setIsCompanyOpen(true)}
+                onMouseLeave={() => setIsCompanyOpen(false)}
+              >
+                <div className="inline-flex items-center">
+                  <Link href="/company" className={navLinkClass}>
+                    {l.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Company languages"
+                    aria-expanded={isCompanyOpen}
+                    onClick={() => setIsCompanyOpen((v) => !v)}
+                    className={`${ink} -ml-1.5 inline-flex items-center justify-center p-1 opacity-75 hover:opacity-100 transition-opacity bg-transparent border-none cursor-pointer`}
+                  >
+                    <svg
+                      viewBox="0 0 12 12"
+                      className={`h-3 w-3 transition-transform duration-200 ${isCompanyOpen ? 'rotate-180' : ''}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                {isCompanyOpen && (
+                  <div
+                    className={`absolute left-1/2 top-full z-50 pt-2 -translate-x-1/2`}
+                  >
+                    <div
+                      className={`min-w-[200px] rounded-2xl border p-1.5 shadow-xl backdrop-blur-xl ${
+                        lightPage
+                          ? 'border-black/10 bg-white/95 text-[#0f1f26]'
+                          : 'border-white/15 bg-[#0b141a]/95 text-white'
+                      }`}
+                    >
+                      {ALL_LOCALES.map((loc) => (
+                        <Link
+                          key={loc}
+                          href={localeHref(loc, 'company')}
+                          onClick={() => setIsCompanyOpen(false)}
+                          className={`flex items-center justify-between rounded-xl px-3 py-1.5 text-[13px] no-underline transition-colors ${
+                            lightPage ? 'hover:bg-black/[0.05]' : 'hover:bg-white/10'
+                          }`}
+                        >
+                          <span>{LOCALE_LABELS[loc]}</span>
+                          <span className="text-[11px] uppercase opacity-50">{loc}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link key={l.href} href={l.href} className={navLinkClass}>
+                {l.label}
+              </Link>
+            ),
+          )}
         </div>
 
         {/* Right: sign in / out, dashboard (language toggle hidden until ID copy ships) */}
@@ -241,14 +305,54 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
           >
             Enterprise
           </Link>
-          <Link
-            href="/company"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="text-white text-3xl font-light tracking-tight no-underline hover:text-white/70 transition-colors"
-            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
-          >
-            Company
-          </Link>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <Link
+                href="/company"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-white text-3xl font-light tracking-tight no-underline hover:text-white/70 transition-colors"
+                style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+              >
+                Company
+              </Link>
+              <button
+                type="button"
+                aria-label="Toggle Company languages"
+                aria-expanded={isMobileCompanyOpen}
+                onClick={() => setIsMobileCompanyOpen((v) => !v)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 bg-transparent cursor-pointer"
+              >
+                <svg
+                  viewBox="0 0 12 12"
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${isMobileCompanyOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+            {isMobileCompanyOpen && (
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 pl-2 pt-1">
+                {ALL_LOCALES.map((loc) => (
+                  <Link
+                    key={loc}
+                    href={localeHref(loc, 'company')}
+                    onClick={() => {
+                      setIsMobileCompanyOpen(false);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="text-sm text-white/75 no-underline hover:text-white transition-colors"
+                    style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+                  >
+                    {LOCALE_LABELS[loc]}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
           <Link
             href="/pricing"
             onClick={() => setIsMobileMenuOpen(false)}
