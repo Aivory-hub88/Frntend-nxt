@@ -6,6 +6,8 @@ import Link from 'next/link';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
 import { CtaCursor } from '@/components/ui/CtaCursor';
+import { AmbientBackground } from '@/components/ui/AmbientBackground';
+import ProofStripSection from '@/components/home/landing/ProofStripSection';
 import LandingCta from '@/components/home/landing/LandingCta';
 import AeGlyph from '@/components/home/landing/AeGlyph';
 import s from '@/components/home/landing/landing.module.css';
@@ -162,105 +164,46 @@ export default function EnterpriseClient() {
   };
 
   return (
-    <div className={`${s.landing} min-h-screen bg-[#f5f7f8] text-[#0f1f26] font-manrope`} style={{ zoom: 1, marginTop: 0, paddingBlock: 0 }}>
-      <Navbar inPlace />
-      <CtaCursor />
+    <main className="relative font-manrope">
+      <section style={{ padding: 0 }} className="relative isolate z-[1] bg-[#03141b]">
+        <AmbientBackground className="fixed inset-0 z-0" />
+        <Navbar inPlace />
+        <CtaCursor />
 
-      <main>
-        {/* 1. Enterprise Hero */}
-        <section className="relative overflow-hidden bg-white pt-36 pb-20 md:pt-44 md:pb-28 border-b border-[#e4e9eb]">
-          <div className="mx-auto max-w-[1160px] px-5">
+        {/* 1. Enterprise Hero — matches landing page atmospheric hero */}
+        <section
+          className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 text-center"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0) 86%, rgba(255, 255, 255, 0.35) 100%), url('/landing/hero-landscape-final.jpg?v=4') center 48% / cover no-repeat, #fff",
+          }}
+        >
+          <div className="relative z-10 mx-auto max-w-[820px] px-5">
             <span className={s.eyebrow}>
               Aivory Enterprise
             </span>
             <h1
-              className="mt-5 max-w-[20ch] text-[38px] sm:text-[48px] md:text-[60px] font-light leading-[1.06] tracking-[-0.03em] text-[#0f1f26]"
+              className="mx-auto mt-5 max-w-[18ch] text-[38px] sm:text-[50px] md:text-[62px] font-light leading-[1.06] tracking-[-0.03em] text-[#0f1f26]"
               style={{ textWrap: 'balance' }}
             >
               AI operations for the enterprise.
             </h1>
-            <p className="mt-5 max-w-[60ch] text-[17px] md:text-[19px] font-normal leading-[1.6] text-[#5f6f77]">
+            <p className="mx-auto mt-5 max-w-[58ch] text-[17px] md:text-[19px] font-normal leading-[1.6] text-[#2d3e46]">
               Understand cross-department bottlenecks, deploy workflows to the infrastructure you control, and run AI
               agents under strict approval gates and a complete action audit trail.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <LandingCta href="#contact-sales">Contact sales</LandingCta>
               <LandingCta ghost href="#enterprise-sample">
                 Read sample report
               </LandingCta>
             </div>
-
-            {/* 2. Client Logos & Verified Badges Strip */}
-            <div className="mt-14 pt-8 border-t border-[#e4e9eb] space-y-6">
-              <div className="flex flex-col gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5f6f77]">
-                  Trusted by teams at
-                </span>
-                <img
-                  src="/images/badges/client-logos.svg"
-                  alt="Client teams using Aivory"
-                  width={3030}
-                  height={293}
-                  loading="lazy"
-                  className="h-auto w-full max-w-[1060px] opacity-85"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-10 gap-y-5 pt-2">
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5f6f77]">Member of</span>
-                <Link href="/nvidia-inception" aria-label="NVIDIA Inception Program">
-                  <img
-                    src="/images/nvidia-inception/nvidia-inception-program-badge-rgb-for-screen.svg"
-                    alt="NVIDIA Inception Program"
-                    width={450}
-                    height={166}
-                    className="h-[30px] w-auto grayscale opacity-75"
-                  />
-                </Link>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5f6f77]">Featured on</span>
-                <a
-                  href="https://www.producthunt.com/products/aivory-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-aivory-ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Aivory on Product Hunt"
-                >
-                  <img
-                    src="/images/badges/producthunt-light.svg"
-                    alt="Aivory on Product Hunt"
-                    width={250}
-                    height={54}
-                    loading="lazy"
-                    className="h-[32px] w-auto"
-                  />
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5f6f77]">Approved on</span>
-                <a
-                  href="https://www.saashub.com/aivory?utm_source=badge&utm_campaign=badge&utm_content=aivory&badge_variant=color&badge_kind=approved"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Approved on SaaSHub"
-                >
-                  <img
-                    src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1"
-                    alt="Approved on SaaSHub"
-                    width={150}
-                    height={50}
-                    loading="lazy"
-                    className="h-[32px] w-auto"
-                  />
-                </a>
-              </div>
-              </div>
-            </div>
           </div>
         </section>
 
-        <div className={`${s.landing} no-word-split`} style={{ marginTop: 0, paddingTop: '16px' }}>
+        <div id="landing-bands" className={`${s.landing} no-word-split`}>
+          {/* 2. Proof strip (Client logos + NVIDIA, Product Hunt, SaaSHub) */}
+          <ProofStripSection />
           {/* 3. Governance First */}
           <section id="governance" className={`${s.band} ${s.light}`}>
             <div className={s.wrap}>
@@ -287,7 +230,7 @@ export default function EnterpriseClient() {
                     <div className={s.hwCopy}>
                       {item.icon === 'mail' ? (
                         <img
-                          src="/integrations/icons/aivory-mail.svg"
+                          src="/integrations/icons/aivory-mail.svg?v=2"
                           alt="Aivory Mail"
                           width={44}
                           height={44}
@@ -637,23 +580,31 @@ export default function EnterpriseClient() {
 
               <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {PROCUREMENT_PACK.map((doc, i) => (
-                  <div key={doc.title} className={s.hwMockInset}>
-                    <div className="flex items-center gap-3 mb-2">
-                      {(['doc', 'review', 'mail', 'mcp'] as const)[i] === 'mail' ? (
-                        <img
-                          src="/integrations/icons/aivory-mail.svg"
-                          alt="Aivory Mail"
-                          width={32}
-                          height={32}
-                          className="w-8 h-8 rounded-[10px] object-contain shrink-0"
-                        />
-                      ) : (
-                        <AeGlyph name={(['doc', 'review', 'mail', 'mcp'] as const)[i]} className="w-8 h-8" />
-                      )}
-                      <b className="text-[15px] font-semibold text-[#1c1c1e]">{doc.title}</b>
+                  <article
+                    key={doc.title}
+                    className={`${s.hwCard} ${s.hwCardTight}`}
+                    data-ae={(['teal', 'indigo', 'mint', 'peach'] as const)[i]}
+                  >
+                    <div className={s.hwCopy}>
+                      <div className="flex items-center gap-3">
+                        {(['doc', 'review', 'mail', 'mcp'] as const)[i] === 'mail' ? (
+                          <img
+                            src="/integrations/icons/aivory-mail.svg?v=2"
+                            alt="Aivory Mail"
+                            width={40}
+                            height={40}
+                            className="w-10 h-10 rounded-[12px] shadow-sm object-contain shrink-0"
+                          />
+                        ) : (
+                          <AeGlyph name={(['doc', 'review', 'mail', 'mcp'] as const)[i]} className={s.aeIcon} />
+                        )}
+                        <h3>{doc.title}</h3>
+                      </div>
                     </div>
-                    <p className="text-[14px] leading-[1.55] text-[#3d474c]">{doc.desc}</p>
-                  </div>
+                    <div className={s.hwMock}>
+                      <p className="text-[14px] leading-[1.6] text-[#1c1c1e]">{doc.desc}</p>
+                    </div>
+                  </article>
                 ))}
               </div>
 
@@ -695,7 +646,7 @@ export default function EnterpriseClient() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-7 rounded-3xl border border-[#e4e9eb] bg-[#f5f7f8] p-6 sm:p-9">
+                <div className={`lg:col-span-7 ${s.hwCard} ${s.hwCardTight} p-6 sm:p-9`} data-ae="teal">
                   {status === 'success' ? (
                     <div role="status" aria-live="polite" className="py-8">
                       <h3 className="text-[24px] font-medium text-[#0f1f26]">Enquiry received</h3>
@@ -842,7 +793,7 @@ export default function EnterpriseClient() {
                       <button
                         type="submit"
                         disabled={status === 'submitting'}
-                        className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#0f1f26] px-7 py-3.5 text-[15px] font-semibold text-white transition hover:bg-[#1d4a9a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4a9a] disabled:opacity-60 cursor-pointer"
+                        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#1d4a9a] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(29,74,154,0.45)] transition hover:bg-[#173c7e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4a9a] disabled:opacity-60 cursor-pointer"
                       >
                         {status === 'submitting' ? 'Sending…' : 'Send enterprise enquiry'}
                       </button>
@@ -853,9 +804,9 @@ export default function EnterpriseClient() {
             </div>
           </section>
         </div>
-      </main>
 
-      <Footer />
-    </div>
+        <Footer landingAmbient />
+      </section>
+    </main>
   );
 }
