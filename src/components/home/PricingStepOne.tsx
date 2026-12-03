@@ -47,6 +47,7 @@ interface PricingCard {
   price: number;
   frequency: string;
   description: string;
+  includes: string;
   features: string[];
   cta: string;
   productId: string;
@@ -61,7 +62,8 @@ const cards: PricingCard[] = [
     price: 79,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 runs included',
-    description: 'Diagnostic, blueprint and roadmap, plus 1 month of Operational',
+    description: 'Diagnostic, blueprint and roadmap',
+    includes: '+ 1 month Operational Plan',
     features: [
       '• 1 month of Operational plan (1 seat, once per purchase)',
       '• 3 full end-to-end runs included',
@@ -79,7 +81,8 @@ const cards: PricingCard[] = [
     price: 99,
     // Each purchase includes 3 runs (avry-backend feature_uses).
     frequency: '3 runs included',
-    description: 'Diagnostic, blueprint and roadmap, plus 1 month of Business',
+    description: 'Diagnostic, blueprint and roadmap',
+    includes: '+ 1 month Business Plan',
     features: [
       '• 1 month of Business plan (5 seats, once per purchase)',
       '• 3 full end-to-end runs included',
@@ -165,6 +168,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
               priceSmall={isIdr}
               priceSuffixStrong
               description={card.description}
+              includes={card.includes}
               features={card.features.map((f) => {
                 const text = f.replace(/^• /, '');
                 return { text, strong: text.startsWith('1 month of') };
