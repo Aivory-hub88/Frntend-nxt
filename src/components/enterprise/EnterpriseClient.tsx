@@ -172,7 +172,7 @@ export default function EnterpriseClient() {
 
         {/* 1. Enterprise Hero — matches landing page atmospheric hero */}
         <section
-          className="relative overflow-hidden pt-20 pb-36 md:pt-24 md:pb-48 text-center"
+          className="relative overflow-hidden min-h-[78svh] md:min-h-[84svh] pt-20 pb-36 md:pt-24 md:pb-48 text-center"
           style={{
             background:
               "linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.34) 60%, rgba(255, 255, 255, 0.18) 100%), url('/landing/hero-landscape-final.jpg?v=4') center 70% / cover no-repeat, #fff",
