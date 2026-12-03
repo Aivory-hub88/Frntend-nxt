@@ -148,7 +148,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
             <div className="w-full h-[3px] bg-[#c4c9b8] mt-2 rounded-full" />
           </div>
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-3`}>Pay once, get a ranked plan</h2>
-          <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 mx-auto">
+          <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 !mx-auto text-center" style={{ marginLeft: 'auto', marginRight: 'auto' }}>
             <strong>What &ldquo;3 runs included&rdquo; means:</strong> every one-time package includes 3 full runs—assess separate departments, test a second business unit, or re-run the diagnostic after rollout to measure improvement.
           </p>
         </div>
