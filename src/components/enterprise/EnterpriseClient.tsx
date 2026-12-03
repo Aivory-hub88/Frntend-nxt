@@ -175,7 +175,7 @@ export default function EnterpriseClient() {
           className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 text-center"
           style={{
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0) 86%, rgba(255, 255, 255, 0.35) 100%), url('/landing/hero-landscape-final.jpg?v=4') center 48% / cover no-repeat, #fff",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.34) 60%, rgba(255, 255, 255, 0.18) 100%), url('/landing/hero-landscape-final.jpg?v=4') center 70% / cover no-repeat, #fff",
           }}
         >
           <div className="relative z-10 mx-auto max-w-[820px] px-5">
@@ -188,15 +188,18 @@ export default function EnterpriseClient() {
             >
               AI operations for the enterprise.
             </h1>
-            <p className="mx-auto mt-5 max-w-[58ch] text-[17px] md:text-[19px] font-normal leading-[1.6] text-[#2d3e46]">
+            <p className="mx-auto mt-5 max-w-[58ch] text-[17px] md:text-[19px] font-normal leading-[1.6] text-[#162830]">
               Understand cross-department bottlenecks, deploy workflows to the infrastructure you control, and run AI
               agents under strict approval gates and a complete action audit trail.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <LandingCta href="#contact-sales">Contact sales</LandingCta>
-              <LandingCta ghost href="#enterprise-sample">
+              <a
+                href="#enterprise-sample"
+                className="inline-flex h-[46px] items-center justify-center rounded-full border border-[#0f1f26]/15 bg-white/92 px-6 text-[14px] font-semibold text-[#0f1f26] shadow-sm transition hover:bg-white no-underline"
+              >
                 Read sample report
-              </LandingCta>
+              </a>
             </div>
           </div>
         </section>
