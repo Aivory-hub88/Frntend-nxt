@@ -191,26 +191,43 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
 
                 {isCompanyOpen && (
                   <div
-                    className={`absolute left-1/2 top-full z-50 pt-2 -translate-x-1/2`}
+                    className="absolute left-1/2 top-full z-50 pt-2.5 -translate-x-1/2"
                   >
                     <div
-                      className={`min-w-[200px] rounded-2xl border p-1.5 shadow-xl backdrop-blur-xl ${
-                        lightPage
-                          ? 'border-black/10 bg-white/95 text-[#0f1f26]'
-                          : 'border-white/15 bg-[#0b141a]/95 text-white'
+                      className={`min-w-[216px] rounded-[20px] p-1.5 ${
+                        lightPage ? 'text-[#0f1f26]' : 'text-white'
                       }`}
+                      style={
+                        lightPage
+                          ? {
+                              background:
+                                'linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%), linear-gradient(315deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 38%), rgba(255, 255, 255, 0.42)',
+                              WebkitBackdropFilter: 'blur(26px) saturate(190%)',
+                              backdropFilter: 'blur(26px) saturate(190%)',
+                              boxShadow:
+                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(255, 255, 255, 0.4), inset 1px 0 1px rgba(255, 255, 255, 0.35), inset -1px 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(15, 31, 38, 0.07), 0 24px 48px -20px rgba(15, 31, 38, 0.32), 0 8px 16px -10px rgba(15, 31, 38, 0.18)',
+                            }
+                          : {
+                              background:
+                                'linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%), rgba(11, 20, 26, 0.58)',
+                              WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+                              backdropFilter: 'blur(26px) saturate(180%)',
+                              boxShadow:
+                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 48px -20px rgba(0, 0, 0, 0.55)',
+                            }
+                      }
                     >
                       {ALL_LOCALES.map((loc) => (
                         <Link
                           key={loc}
                           href={localeHref(loc, 'company')}
                           onClick={() => setIsCompanyOpen(false)}
-                          className={`flex items-center justify-between rounded-xl px-3 py-1.5 text-[13px] no-underline transition-colors ${
-                            lightPage ? 'hover:bg-black/[0.05]' : 'hover:bg-white/10'
+                          className={`flex items-center justify-between rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors ${
+                            lightPage ? 'hover:bg-black/[0.06]' : 'hover:bg-white/10'
                           }`}
                         >
                           <span>{LOCALE_LABELS[loc]}</span>
-                          <span className="text-[11px] uppercase opacity-50">{loc}</span>
+                          <span className="text-[11px] uppercase opacity-55">{loc}</span>
                         </Link>
                       ))}
                     </div>

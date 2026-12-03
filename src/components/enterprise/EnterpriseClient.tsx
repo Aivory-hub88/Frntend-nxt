@@ -280,6 +280,7 @@ export default function EnterpriseClient() {
                 <div className={s.archProducts}>
                   <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
                     <div className={s.hwCopy}>
+                      <AeGlyph name="spark" className={`${s.aeIcon} mb-3`} />
                       <span className={s.archProdTag}>Aether</span>
                       <h3>Analysis &amp; Blueprint</h3>
                     </div>
@@ -291,6 +292,7 @@ export default function EnterpriseClient() {
                   </article>
                   <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="peach">
                     <div className={s.hwCopy}>
+                      <AeGlyph name="cervo" className={`${s.aeIcon} mb-3`} />
                       <span className={s.archProdTag}>Cervo</span>
                       <h3>AI Agent Teams</h3>
                     </div>
@@ -302,6 +304,7 @@ export default function EnterpriseClient() {
                   </article>
                   <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="indigo">
                     <div className={s.hwCopy}>
+                      <AeGlyph name="mention" className={`${s.aeIcon} mb-3`} />
                       <span className={s.archProdTag}>Workspace</span>
                       <h3>Shared Operations</h3>
                     </div>
@@ -313,37 +316,54 @@ export default function EnterpriseClient() {
                   </article>
                 </div>
 
-                {/* Tier 3: Governance Layer */}
-                <div className={s.archGovBar}>
-                  <div className={s.archGovTitle}>
-                    <AeGlyph name="shield" className={s.wi} />
-                    <div>
-                      <b>Aivory Governance Layer</b>
-                      <span className="block">
-                        Enforces policy, credentials, and human sign-off on every read/write boundary
-                      </span>
+                {/* Tier 3 & 4: Governance Layer + Connected Enterprise Systems (matches landing page frosted bento) */}
+                <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="indigo" aria-label="Aivory Governance Layer and connected enterprise systems">
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div className="flex items-start sm:items-center gap-4">
+                      <AeGlyph name="shield" className={s.aeIcon} />
+                      <div>
+                        <span className={s.eyebrow}>Aivory Governance Layer</span>
+                        <h3 className="text-[19px] font-medium tracking-[-0.02em] text-[#1c1c1e] mt-0.5">
+                          Enforces policy, credentials, and human sign-off on every read/write boundary.
+                        </h3>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2 text-[13px] font-medium text-[#3d474c] border-t lg:border-t-0 lg:border-l border-black/10 pt-4 lg:pt-0 lg:pl-6 shrink-0">
+                      <span>RBAC &amp; SSO</span>
+                      <span>Approval gates</span>
+                      <span>Scoped OAuth &amp; keys</span>
+                      <span>Action audit log</span>
                     </div>
                   </div>
-                  <div className={s.archGovPills}>
-                    <span>RBAC &amp; SSO</span>
-                    <span>Approval gates</span>
-                    <span>Scoped OAuth &amp; keys</span>
-                    <span>Untrusted-input isolation</span>
-                    <span>Action audit log</span>
-                  </div>
-                </div>
 
-                {/* Tier 4: Systems & Infrastructure */}
-                <div className={`${s.archSysBar} ${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
-                  <span className={s.archSysLabel}>04 &middot; Enterprise systems, n8n &amp; open protocols</span>
-                  <div className={s.archGovPills}>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">ERP / CRM / Ticketing</span>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Self-hosted or Cloud n8n</span>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Model Context Protocol (MCP)</span>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Agent2Agent (A2A)</span>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Isolated Tenant / Private Cloud</span>
+                  <div className={`${s.hwMock} mt-5`} style={{ padding: '16px 20px', borderRadius: '18px' }}>
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <span className={s.eyebrow}>04 &middot; Enterprise systems, n8n &amp; open protocols</span>
+                      <div className="flex flex-wrap items-center gap-5">
+                        <img src="/integrations/icons/slack.svg" alt="Slack" title="Slack" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/integrations/icons/gmail.svg" alt="Gmail" title="Gmail" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/landing/hero/app-hubspot.svg" alt="HubSpot" title="HubSpot" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/integrations/icons/odoo-wordmark.svg" alt="Odoo" title="Odoo" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/integrations/icons/salesforce.svg" alt="Salesforce" title="Salesforce" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/integrations/icons/outlook.svg" alt="Outlook" title="Outlook" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/integrations/icons/jira.svg" alt="Jira" title="Jira" loading="lazy" className="h-5 w-auto object-contain" />
+                        <img src="/integrations/icons/notion.svg" alt="Notion" title="Notion" loading="lazy" className="h-5 w-auto object-contain" />
+                        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1c1c1e]">
+                          <img src="/integrations/icons/n8n.svg" alt="n8n" className="h-4 w-4 object-contain" loading="lazy" />
+                          n8n
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1c1c1e]">
+                          <AeGlyph name="mcp" className="w-5 h-5" />
+                          MCP
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1c1c1e]">
+                          <AeGlyph name="a2a" className="w-5 h-5" />
+                          A2A
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </article>
               </div>
             </div>
           </section>
