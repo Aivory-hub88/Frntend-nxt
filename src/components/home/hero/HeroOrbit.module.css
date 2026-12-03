@@ -1323,6 +1323,12 @@
     margin-inline: auto;
   }
 
+  .sub {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(15px, 1.33vw, 18px);
+  }
+
   .rails {
     padding-top: clamp(40px, 6svh, 80px);
     margin-bottom: 0;
