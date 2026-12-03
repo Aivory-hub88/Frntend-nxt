@@ -27,6 +27,7 @@ const AI_ANSWER_BOTS = [
   "Perplexity-User", // Perplexity user-triggered fetch
   "Claude-SearchBot", // Anthropic search index
   "Claude-User", // Claude user-triggered fetch
+  "Google-Extended", // Gemini URL fetch & Google AI grounding
   "Amazonbot", // Alexa / Rufus answers
   "Applebot", // Siri / Spotlight (search, not training)
 ];
@@ -36,7 +37,6 @@ const AI_TRAINING_BOTS = [
   "GPTBot",
   "ClaudeBot",
   "anthropic-ai",
-  "Google-Extended",
   "CCBot",
   "Bytespider",
   "Meta-ExternalAgent",
