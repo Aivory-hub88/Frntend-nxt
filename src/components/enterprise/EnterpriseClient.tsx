@@ -267,32 +267,50 @@ export default function EnterpriseClient() {
 
               <div className={s.archStack} aria-label="Four-tier enterprise architecture diagram">
                 {/* Tier 1: Channels */}
-                <div className={s.archSysBar} style={{ borderStyle: 'solid' }}>
+                <div className={`${s.archSysBar} ${s.hwCard} ${s.hwCardTight}`} data-ae="mint" style={{ borderStyle: 'solid' }}>
                   <span className={s.archSysLabel}>01 &middot; Human &amp; team interfaces</span>
                   <div className={s.archGovPills}>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Aivory Workspace</span>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Slack &amp; Microsoft Teams</span>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Gmail, Outlook &amp; Aivory Mail</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Aivory Workspace</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Slack &amp; Microsoft Teams</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Gmail, Outlook &amp; Aivory Mail</span>
                   </div>
                 </div>
 
                 {/* Tier 2: Products */}
                 <div className={s.archProducts}>
-                  <div className={s.archProdCard}>
-                    <span className={s.archProdTag}>Aether</span>
-                    <h3>Analysis &amp; Blueprint</h3>
-                    <p>Maps processes, ranks operational bottlenecks, and compiles plain-language specs into workflows.</p>
-                  </div>
-                  <div className={s.archProdCard}>
-                    <span className={s.archProdTag}>Cervo</span>
-                    <h3>AI Agent Teams</h3>
-                    <p>Role-specific agents that converse with staff and execute approved multi-system workflows.</p>
-                  </div>
-                  <div className={s.archProdCard}>
-                    <span className={s.archProdTag}>Workspace</span>
-                    <h3>Shared Operations</h3>
-                    <p>Single thread where managers, operators, and agents coordinate tasks, files, and sign-offs.</p>
-                  </div>
+                  <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
+                    <div className={s.hwCopy}>
+                      <span className={s.archProdTag}>Aether</span>
+                      <h3>Analysis &amp; Blueprint</h3>
+                    </div>
+                    <div className={s.hwMock}>
+                      <p className="text-[13.5px] leading-[1.55] text-[#1c1c1e]">
+                        Maps processes, ranks operational bottlenecks, and compiles plain-language specs into workflows.
+                      </p>
+                    </div>
+                  </article>
+                  <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="peach">
+                    <div className={s.hwCopy}>
+                      <span className={s.archProdTag}>Cervo</span>
+                      <h3>AI Agent Teams</h3>
+                    </div>
+                    <div className={s.hwMock}>
+                      <p className="text-[13.5px] leading-[1.55] text-[#1c1c1e]">
+                        Role-specific agents that converse with staff and execute approved multi-system workflows.
+                      </p>
+                    </div>
+                  </article>
+                  <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="indigo">
+                    <div className={s.hwCopy}>
+                      <span className={s.archProdTag}>Workspace</span>
+                      <h3>Shared Operations</h3>
+                    </div>
+                    <div className={s.hwMock}>
+                      <p className="text-[13.5px] leading-[1.55] text-[#1c1c1e]">
+                        Single thread where managers, operators, and agents coordinate tasks, files, and sign-offs.
+                      </p>
+                    </div>
+                  </article>
                 </div>
 
                 {/* Tier 3: Governance Layer */}
@@ -316,14 +334,14 @@ export default function EnterpriseClient() {
                 </div>
 
                 {/* Tier 4: Systems & Infrastructure */}
-                <div className={s.archSysBar}>
+                <div className={`${s.archSysBar} ${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
                   <span className={s.archSysLabel}>04 &middot; Enterprise systems, n8n &amp; open protocols</span>
                   <div className={s.archGovPills}>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">ERP / CRM / Ticketing</span>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Self-hosted or Cloud n8n</span>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Model Context Protocol (MCP)</span>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Agent2Agent (A2A)</span>
-                    <span className="!bg-white !text-[#0f1f26] !border-[#e4e9eb]">Isolated Tenant / Private Cloud</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">ERP / CRM / Ticketing</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Self-hosted or Cloud n8n</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Model Context Protocol (MCP)</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Agent2Agent (A2A)</span>
+                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Isolated Tenant / Private Cloud</span>
                   </div>
                 </div>
               </div>
@@ -346,16 +364,18 @@ export default function EnterpriseClient() {
                 </p>
               </div>
 
-              <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5">
-                {INTEGRATIONS.map((app) => (
-                  <div
-                    key={app.name}
-                    className="flex items-center justify-center gap-2.5 rounded-2xl border border-[#e4e9eb] bg-[#f5f7f8] px-4 py-4 text-[13.5px] font-medium text-[#0f1f26]"
-                  >
-                    <img src={app.src} alt="" className="h-5 w-auto max-w-[64px] object-contain" loading="lazy" />
-                    {app.name !== 'Odoo' && <span>{app.name}</span>}
-                  </div>
-                ))}
+              <div className={`mt-10 ${s.hwCard} ${s.hwCardTight} p-5`} data-ae="teal">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                  {INTEGRATIONS.map((app) => (
+                    <div
+                      key={app.name}
+                      className={`${s.hwMockInset} flex items-center justify-center gap-2.5 !px-3.5 !py-3.5 text-[13.5px] font-medium text-[#0f1f26]`}
+                    >
+                      <img src={app.src} alt="" className="h-5 w-auto max-w-[64px] object-contain" loading="lazy" />
+                      {app.name !== 'Odoo' && <span>{app.name}</span>}
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -437,7 +457,7 @@ export default function EnterpriseClient() {
                   </div>
                 </div>
 
-                <div className={s.sampleBody}>
+                <div className={`${s.sampleBody} ${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className={s.hwMockInset}>
                       <div className="flex flex-col items-center text-center pt-1">
