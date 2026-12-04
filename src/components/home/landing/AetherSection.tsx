@@ -159,7 +159,7 @@ export default function AetherSection() {
           </article>
         </div>
         <div className={`${s.row} ${s.aeCta}`}>
-          <LandingCta href="/free-diagnostic">Meet Aether in your Deep Diagnostic</LandingCta>
+          <LandingCta href="/free-diagnostic" signupLocation="aether_section">Meet Aether in your Deep Diagnostic</LandingCta>
         </div>
       </div>
     </section>

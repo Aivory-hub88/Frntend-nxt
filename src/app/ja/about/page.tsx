@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SignupLink } from '@/components/analytics/SignupLink';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
@@ -93,13 +94,14 @@ export default function AboutPageJapanese() {
                 Aivoryは、組織が実際の業務の流れを理解し、適切な変革アーキテクチャを設計し、失敗のない形でガバナンスの効いたAIシステムを導入できるよう支援します。
               </p>
               <div className="mt-10 flex flex-wrap gap-x-10 gap-y-5">
-                <Link
+                <SignupLink
                   href="/free-diagnostic"
+                  location="about"
                   className="inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-55"
                 >
                   評価を開始する
                   <ArrowIcon />
-                </Link>
+                </SignupLink>
                 <Link
                   href="/ja/company"
                   className="inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-55"
@@ -280,7 +282,7 @@ export default function AboutPageJapanese() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <TechnicalFrameButton href="/free-diagnostic">
+            <TechnicalFrameButton href="/free-diagnostic" signupLocation="about">
               <ArrowIcon /> 評価を開始する
             </TechnicalFrameButton>
             <TechnicalFrameButton href="/contact">

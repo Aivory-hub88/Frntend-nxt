@@ -16,6 +16,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { isAuthenticated } from '@/lib/auth';
 import { confirmOrder, type OrderConfirmation } from '@/lib/payment';
+import { trackPurchaseOnce } from '@/lib/analytics';
 
 type View = 'checking' | 'paid' | 'paidHint' | 'activating' | 'pending' | 'failed' | 'signin' | 'unknown';
 
@@ -132,6 +133,15 @@ export default function CheckoutSuccessClient() {
     setView('checking');
     const result = await confirmOrder(orderId);
     setOrder(result);
+    if (result.ok && result.granted) {
+      trackPurchaseOnce(orderId, {
+        value: result.amountIdr ?? 0,
+        currency: 'IDR',
+        ...(result.productName
+          ? { items: [{ item_name: result.productName, quantity: 1 }] }
+          : {}),
+      });
+    }
     const fallback = viewFromHint(hint);
     setView(result.ok ? viewFor(result) : fallback === 'paid' ? 'paidHint' : fallback);
   }, [orderId, hint]);

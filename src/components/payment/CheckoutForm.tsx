@@ -51,7 +51,7 @@ import { RollButton } from '@/components/ui/RollButton';
 import TurnstileWidget from '@/components/payment/TurnstileWidget';
 import GooglePayButton from '@/components/payment/GooglePayButton';
 import { PasswordInput } from '@/components/ui/PasswordInput';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, trackPurchaseOnce } from '@/lib/analytics';
 
 // Live. Set to true only to demo the flow without touching the gateway; the
 // mock path collects card-shaped fields locally and transmits nothing.
@@ -410,6 +410,24 @@ export function CheckoutForm({
   const [signupToken, setSignupToken] = useState<string | null>(null);
   const [signupTokenReset, setSignupTokenReset] = useState(0);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const beginCheckoutTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (beginCheckoutTrackedRef.current) return;
+    beginCheckoutTrackedRef.current = true;
+    trackEvent('begin_checkout', {
+      currency: 'USD',
+      value: priceUsd,
+      items: [
+        {
+          item_id: productId,
+          item_name: productName,
+          price: priceUsd,
+          quantity: 1,
+        },
+      ],
+    });
+  }, [productId, productName, priceUsd]);
 
   // Card fields
   const [cardNumber, setCardNumber] = useState('');
@@ -522,7 +540,18 @@ export function CheckoutForm({
       if (stopped || !c.ok) return;
       if (c.granted) {
         stopped = true;
-        trackEvent('purchase', { value: priceUsd, currency: 'USD', transaction_id: orderId });
+        trackPurchaseOnce(orderId, {
+          value: priceUsd,
+          currency: 'USD',
+          items: [
+            {
+              item_id: productId,
+              item_name: productName,
+              price: priceUsd,
+              quantity: 1,
+            },
+          ],
+        });
         setStep('success');
       } else if (c.status === 'failed' || c.status === 'amount_mismatch') {
         stopped = true;
@@ -628,10 +657,17 @@ export function CheckoutForm({
         () => setThreeDsUrl(null),
       );
       if (outcome === 'success') {
-        trackEvent('purchase', {
+        trackPurchaseOnce(result.order_id, {
           value: priceUsd,
           currency: 'USD',
-          transaction_id: result.order_id,
+          items: [
+            {
+              item_id: productId,
+              item_name: productName,
+              price: priceUsd,
+              quantity: 1,
+            },
+          ],
         });
         setStep('success');
         return true;
@@ -726,10 +762,17 @@ export function CheckoutForm({
           (transactionStatus === 'capture' && snapResult?.fraud_status !== 'challenge');
 
         if (isPaid) {
-          trackEvent('purchase', {
+          trackPurchaseOnce(result.order_id, {
             value: priceUsd,
             currency: 'USD',
-            transaction_id: result.order_id,
+            items: [
+              {
+                item_id: productId,
+                item_name: productName,
+                price: priceUsd,
+                quantity: 1,
+              },
+            ],
           });
         }
         setStep('success');
@@ -889,6 +932,9 @@ export function CheckoutForm({
         authMode === 'signin'
           ? await login(authEmail, authPassword)
           : await signup(authEmail, authPassword, authCompany || undefined, signupToken ?? undefined);
+      if (authMode === 'signup') {
+        trackEvent('sign_up', { method: 'email', source: 'checkout-form' });
+      }
       setCurrentUser(user);
       setStep('method');
     } catch (err) {

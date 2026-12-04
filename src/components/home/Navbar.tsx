@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import SignInModal from '@/components/auth/SignInModal';
 import { isAuthenticated, getUser, logout } from '@/lib/auth';
+import { trackEvent } from '@/lib/analytics';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import AccountMenu from '@/components/home/AccountMenu';
 import glass from '@/components/home/AccountMenu.module.css';
@@ -300,7 +301,12 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                                   <li key={sub.href}>
                                     <Link
                                       href={sub.href}
-                                      onClick={() => setIsProductOpen(false)}
+                                      onClick={() => {
+                                        if (sub.href === '/free-diagnostic') {
+                                          trackEvent('signup_click', { location: 'navbar' });
+                                        }
+                                        setIsProductOpen(false);
+                                      }}
                                       className={`block rounded-[8px] px-2 py-1 -mx-2 text-[13px] no-underline transition-colors ${
                                         lightPage
                                           ? 'text-[#0f1f26]/85 hover:text-[#0f1f26] hover:bg-black/[0.05]'

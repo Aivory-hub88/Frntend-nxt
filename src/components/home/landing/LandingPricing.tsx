@@ -6,6 +6,7 @@ import { useLanguage } from '@/components/context/LanguageContext';
 import PricingStepOne from '@/components/home/PricingStepOne';
 import PricingStepTwo from '@/components/home/PricingStepTwo';
 import PaymentMethods from '@/components/home/PaymentMethods';
+import { trackEvent } from '@/lib/analytics';
 import s from './landing.module.css';
 
 // Section 8 — Pricing: keeps currency toggle (IDR / USD), resolves free vs paid diagnostic,
@@ -34,7 +35,11 @@ export default function LandingPricing({ headingAs: Heading = 'h2' }: { headingA
           {/* Free vs. paid clarity — clean editorial lede, no boxed banner */}
           <p className={s.lede}>
             Your account and{' '}
-            <Link href="/free-diagnostic" className="font-semibold text-[#0f1f26] underline underline-offset-4 hover:opacity-75">
+            <Link
+              href="/free-diagnostic"
+              onClick={() => trackEvent('signup_click', { location: 'pricing' })}
+              className="font-semibold text-[#0f1f26] underline underline-offset-4 hover:opacity-75"
+            >
               3-minute readiness check
             </Link>{' '}
             are free (no card required). Full 3-run Diagnostic packages and monthly Operating Plans are paid below.

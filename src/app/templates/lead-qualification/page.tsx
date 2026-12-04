@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SignupLink } from "@/components/analytics/SignupLink";
 import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/Footer";
 import { JsonLd, absoluteUrl, createBreadcrumbList } from "@/lib/seo";
@@ -133,12 +134,13 @@ export default function LeadQualificationTemplatePage() {
           and drops the vetted lead into your CRM.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
+          <SignupLink
             href="/free-diagnostic"
+            location="template_lead_qualification"
             className="rounded-full bg-[#11110f] px-6 py-3 text-[13px] font-medium text-white transition-opacity hover:opacity-80"
           >
             Start with a Free Analysis
-          </Link>
+          </SignupLink>
           <Link
             href="/contact"
             className="rounded-full border border-black/20 px-6 py-3 text-[13px] font-medium text-[#11110f] transition-opacity hover:opacity-70"

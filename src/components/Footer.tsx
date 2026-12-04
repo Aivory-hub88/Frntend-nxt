@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { GlitchFloraScene } from '@/components/ui/GlitchFloraScene';
+import { trackEvent } from '@/lib/analytics';
 
 const platformLinks = [
   { label: 'Documentation', href: '/product' },
@@ -122,7 +123,15 @@ export default function Footer({ landingAmbient = false }: FooterProps) {
                 <ul className="space-y-3 text-sm">
                   {platformLinks.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href} className="text-white/90 hover:text-white transition-colors">
+                      <Link
+                        href={link.href}
+                        onClick={
+                          link.href === '/free-diagnostic'
+                            ? () => trackEvent('signup_click', { location: 'footer' })
+                            : undefined
+                        }
+                        className="text-white/90 hover:text-white transition-colors"
+                      >
                         {link.label}
                       </Link>
                     </li>

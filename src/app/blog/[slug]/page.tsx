@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { SignupLink } from "@/components/analytics/SignupLink"
 import Image from "next/image"
 import Navbar from "@/components/home/Navbar"
 import Footer from "@/components/Footer"
@@ -440,13 +441,14 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                 Start with Aivory&apos;s free Business Operations Readiness Diagnostic to benchmark your workflows, or explore how we deploy governed AI agents into Slack, HubSpot, and your CRM.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
+                <SignupLink
                   href="/free-diagnostic"
+                  location="blog_post"
                   className="inline-flex items-center gap-2 rounded-full bg-[#11110f] px-5 py-2.5 text-[13px] font-normal text-white transition-opacity hover:opacity-85"
                 >
                   Start Free AI Diagnostic
                   <ArticleArrow />
-                </Link>
+                </SignupLink>
                 <Link
                   href="/ai-workflow-automation"
                   className="inline-flex items-center gap-2 border-b border-black/50 pb-0.5 text-[13px] font-light text-[#11110f] transition-opacity hover:opacity-60"

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '@/lib/analytics';
 
 // Assets pulled from the "Hero Aivory New" Figma file
 // (figma.com/design/mHnodNSQbgAnLeRrZV1M4i, node 1:2) and re-hosted locally
@@ -152,6 +153,11 @@ function CtaCard({
     <div className="absolute" style={{ left, top, width, transform: `rotate(${rotate}deg)` }}>
       <a
         href={href}
+        onClick={
+          href === '/free-diagnostic'
+            ? () => trackEvent('signup_click', { location: 'hero_diagram' })
+            : undefined
+        }
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         className={`group flex items-center justify-between gap-5 rounded-[22px] px-5 py-4 transition-transform duration-300 ease-out hover:-translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3434ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#ededed] ${
           dark ? 'bg-[#11110f] text-white' : 'bg-white text-black'

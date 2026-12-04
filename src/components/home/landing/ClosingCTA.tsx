@@ -17,7 +17,7 @@ export default function ClosingCTA() {
             </p>
           </div>
           <div className={s.row}>
-            <LandingCta href="/free-diagnostic">Check my business</LandingCta>
+            <LandingCta href="/free-diagnostic" signupLocation="closing_cta">Check my business</LandingCta>
             <LandingCta ghost external href="https://book.aivory.uk/book/aivory-call">
               Book a demo
             </LandingCta>

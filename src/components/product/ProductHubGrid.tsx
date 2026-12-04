@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PRODUCT_CATEGORIES, type ProductCategory } from '@/lib/product-catalog';
 import AeGlyph, { type GlyphName } from '@/components/home/landing/AeGlyph';
 import LandingCta from '@/components/home/landing/LandingCta';
+import { SignupLink } from '@/components/analytics/SignupLink';
 
 const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
   strategy: 'plan',
@@ -56,13 +57,24 @@ export function ProductHubGrid() {
                 <ul className="mt-6 flex flex-col gap-2 border-t border-black/[0.07] pt-5 list-none p-0">
                   {category.items.map((item) => (
                     <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="inline-flex items-center gap-2.5 text-[14px] text-[#0f1f26]/80 no-underline hover:text-[#0f1f26] transition-colors"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#3a63ff]/60" />
-                        <span>{item.label}</span>
-                      </Link>
+                      {item.href === '/free-diagnostic' ? (
+                        <SignupLink
+                          href={item.href}
+                          location="product_hub"
+                          className="inline-flex items-center gap-2.5 text-[14px] text-[#0f1f26]/80 no-underline hover:text-[#0f1f26] transition-colors"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#3a63ff]/60" />
+                          <span>{item.label}</span>
+                        </SignupLink>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="inline-flex items-center gap-2.5 text-[14px] text-[#0f1f26]/80 no-underline hover:text-[#0f1f26] transition-colors"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#3a63ff]/60" />
+                          <span>{item.label}</span>
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

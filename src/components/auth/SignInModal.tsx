@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { createPasskeyAfterLogin, login } from '@/lib/auth';
+import { trackEvent } from '@/lib/analytics';
 import { SpotlightButton } from '@/components/ui/SpotlightButton';
 import { CreatePasskeyOption } from './CreatePasskeyOption';
 import { PasskeyButton } from './PasskeyButton';
@@ -209,7 +210,11 @@ export default function SignInModal({ isOpen, onClose }: SignInModalProps) {
         <div className="mt-8 text-center">
           <p className="text-[13px] text-white/60">
             New to Aivory?{' '}
-            <a href="/free-diagnostic" className="text-white hover:text-[#b9b0ff] transition-colors font-medium">
+            <a
+              href="/free-diagnostic"
+              onClick={() => trackEvent('signup_click', { location: 'signin_modal' })}
+              className="text-white hover:text-[#b9b0ff] transition-colors font-medium"
+            >
               Create a free account &rarr;
             </a>
           </p>

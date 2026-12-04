@@ -31,6 +31,7 @@ import { createPortal } from 'react-dom';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { getProductById, isSubscription } from '@/lib/pricing';
 import { getUser, isAuthenticated, login, signup, type User } from '@/lib/auth';
+import { trackEvent } from '@/lib/analytics';
 
 export interface PricingCheckoutModalProps {
   isOpen: boolean;
@@ -256,6 +257,7 @@ export function PricingCheckoutModal({ isOpen, onClose, productId, currency }: P
   const [authError, setAuthError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const beginCheckoutTrackedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -280,6 +282,27 @@ export function PricingCheckoutModal({ isOpen, onClose, productId, currency }: P
       setAuthError(null);
       setAuthLoading(false);
       setCurrentUser(getUser());
+
+      if (productId && beginCheckoutTrackedRef.current !== productId) {
+        const openedProduct = getProductById(productId);
+        if (openedProduct) {
+          beginCheckoutTrackedRef.current = productId;
+          trackEvent('begin_checkout', {
+            currency: 'USD',
+            value: openedProduct.price,
+            items: [
+              {
+                item_id: openedProduct.id,
+                item_name: openedProduct.name,
+                price: openedProduct.price,
+                quantity: 1,
+              },
+            ],
+          });
+        }
+      }
+    } else {
+      beginCheckoutTrackedRef.current = null;
     }
   }, [isOpen, productId]);
 
@@ -350,6 +373,9 @@ export function PricingCheckoutModal({ isOpen, onClose, productId, currency }: P
         authMode === 'signin'
           ? await login(authEmail, authPassword)
           : await signup(authEmail, authPassword, authCompany || undefined);
+      if (authMode === 'signup') {
+        trackEvent('sign_up', { method: 'email', source: 'pricing-checkout-modal' });
+      }
       setCurrentUser(user);
       setStep('method');
     } catch (err) {

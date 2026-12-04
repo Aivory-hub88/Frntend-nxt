@@ -15,7 +15,7 @@ export default function PrivacyPanel() {
             </h2>
             <p>Aivory runs on infrastructure you control. We don&apos;t train on your data and we don&apos;t keep copies.</p>
             <div className={s.row}>
-              <LandingCta href="/free-diagnostic">Start free diagnostic</LandingCta>
+              <LandingCta href="/free-diagnostic" signupLocation="privacy_panel">Start free diagnostic</LandingCta>
               <LandingCta ghost external href="https://book.aivory.uk/book/aivory-call">
                 Talk to sales
               </LandingCta>
