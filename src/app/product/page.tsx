@@ -4,8 +4,7 @@ import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { ProductHubGrid } from '@/components/product/ProductHubGrid';
-import { CTAFooter } from '@/components/product/CTAFooter';
-import { DarkSectionSpotlight } from '@/components/ui/DarkSectionSpotlight';
+import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
   title: 'AI Operations Platform — Product Categories | Aivory',
@@ -33,12 +32,11 @@ export const metadata: Metadata = {
 
 export default function ProductPage() {
   return (
-    <DarkSectionSpotlight className="relative bg-black min-h-screen flex flex-col">
-      <main className="flex-1 flex flex-col relative z-10 w-full h-full">
-        <Navbar />
-
+    <div className="relative min-h-screen flex flex-col bg-[#f5f6f7] text-[#0f1f26]">
+      <Navbar />
+      <main className="flex-1 flex flex-col w-full">
         <HeroSection
-          eyebrow="Aivory Suite / Architecture to Production"
+          eyebrow="Aivory Suite"
           suiteLabel="Product Categories"
           title="AI Operations & Automation Platform"
           subtitle="From diagnostic to deployment — explore each part of the Aivory platform by category."
@@ -48,13 +46,9 @@ export default function ProductPage() {
 
         <ProductHubGrid />
 
-        <CTAFooter
-          title="Work directly with Aivory™"
-          primaryCta={{ label: 'Talk to Us', href: '#contact' }}
-        />
-
-        <Footer />
+        <ProductClosingCTA />
       </main>
-    </DarkSectionSpotlight>
+      <Footer />
+    </div>
   );
 }

@@ -1,17 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
-import {
-  DiagnosticAnimation,
-  BlueprintAnimation,
-  RoadmapAnimation,
-} from '@/components/product/OperationalFrameworkScenes';
-import { CTAFooter } from '@/components/product/CTAFooter';
-import { DarkSectionSpotlight } from '@/components/ui/DarkSectionSpotlight';
+import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
+import ImpactStudiesSection from '@/components/home/landing/ImpactStudiesSection';
+import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
   title: 'Strategy & Diagnostic — Aivory Aether | Aivory',
@@ -22,9 +17,9 @@ export const metadata: Metadata = {
 
 export default function ProductStrategyPage() {
   return (
-    <DarkSectionSpotlight className="relative bg-black min-h-screen flex flex-col">
-      <main className="flex-1 flex flex-col relative z-10 w-full h-full">
-        <Navbar />
+    <div className="relative min-h-screen flex flex-col bg-[#f5f6f7] text-[#0f1f26]">
+      <Navbar />
+      <main className="flex-1 flex flex-col w-full">
 
         <HeroSection
           eyebrow="01 · Aivory Aether"
@@ -35,19 +30,50 @@ export default function ProductStrategyPage() {
 
         <ProductCategoryNav />
 
+        {/* Aivory Aether Lockup & Overview */}
+        <section
+          className="bg-[#f5f6f7] text-[#0f1f26] pt-10 pb-6"
+          style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+        >
+          <div className="mx-auto max-w-[1480px] px-6 md:px-12 lg:px-24">
+            <img
+              src="/landing/aether/aivory-aether-black.svg"
+              alt="Aivory Aether"
+              width={421}
+              height={40}
+              className="h-8 w-auto object-contain"
+            />
+          </div>
+        </section>
+
         <CategoryFeatureBlock
           id="analysis"
           eyebrow="01 · Discover"
           title="Business Operations Analysis"
-          description="Every successful transformation begins with operational clarity. Score your company across Strategy, Data, Process, People, Governance, and Security — and see which leaks cost the most time."
+          description="Aivory Aether learns your business before it asks a single question — scoring Strategy, Data, Process, People, Governance, and Security to surface the leaks costing the most time."
           bullets={[
             '15-checkpoint operational maturity diagnostic',
             'Industry median benchmarking across 6 core dimensions',
-            'Ranked list of bottlenecks with estimated impact',
+            'Ranked list of bottlenecks with estimated time & cost impact',
           ]}
           visual={
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#0b0d0f] p-3 shadow-xl">
-              <DiagnosticAnimation />
+            <div className={`${s.hwCard} ${s.aeA}`} data-ae="teal">
+              <div className={s.hwMock} aria-hidden="true">
+                <div className={s.aeSource}>
+                  <span className={s.aeLive} />
+                  <span>Reading northwind-logistics.com</span>
+                  <span className={s.aeBar}><i /></span>
+                </div>
+                <dl className={s.aeProfile}>
+                  <div><dt>Industry</dt><dd>Freight forwarding</dd></div>
+                  <div><dt>Team</dt><dd>40 people</dd></div>
+                </dl>
+                <div className={s.aeTools}>
+                  <span data-c="violet">Odoo</span>
+                  <span data-c="red">Gmail</span>
+                  <span data-c="green">Sheets</span>
+                </div>
+              </div>
             </div>
           }
         />
@@ -56,16 +82,33 @@ export default function ProductStrategyPage() {
           id="blueprint"
           eyebrow="02 · Design"
           title="Transformation Blueprint"
-          description="Turn diagnostic findings into a target architecture. Prioritise workflows, map data layers, and define exactly which AI agents and human approval gates belong in each process."
+          description="Every next question adapts to your last answer — turning diagnostic insights into a prioritised target architecture with clear KPIs and human approval gates."
           bullets={[
+            'Adaptive questioning tailored to your tools and team size',
             'Prioritised automation backlog ranked by ROI & readiness',
-            '4-layer target architecture: Capture, Enrich, Decide, Act',
             'Clear KPI targets for cycle time and manual effort reduction',
           ]}
           reverse
           visual={
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#0b0d0f] p-3 shadow-xl">
-              <BlueprintAnimation />
+            <div className={`${s.hwCard} ${s.aeB}`} data-ae="peach">
+              <div className={s.hwMock} aria-hidden="true">
+                <ol className={s.aePath}>
+                  <li data-done>Profile</li>
+                  <li data-on>Approvals</li>
+                  <li>Costs</li>
+                  <li>Plan</li>
+                </ol>
+                <div className={s.aeEcho}>Invoices wait about 3 days for approval</div>
+                <div className={s.aeAsk}>
+                  <span className={s.aeOrb} />
+                  Who signs them off today, and in which app?
+                </div>
+                <div className={s.aeChips}>
+                  <span data-sel>✓ Finance lead, by email</span>
+                  <span>Owner, in Odoo</span>
+                  <span>Nobody owns it</span>
+                </div>
+              </div>
             </div>
           }
         />
@@ -74,50 +117,44 @@ export default function ProductStrategyPage() {
           id="roadmap"
           eyebrow="03 · Plan"
           title="Transformation Roadmap"
-          description="Move from strategy to delivery with a phased 9-week implementation plan — from Foundation and Pilot to Scale and Optimise — with documented risk controls at every milestone."
+          description="Leave with a plan you can act on — not a chat log. Review your ranked automations, estimated weekly hours saved, and launch straight into Workflow Builder."
           bullets={[
             'Phased delivery milestones with acceptance criteria',
-            'Risk controls and governance checkpoints built in',
+            'Estimated hours saved and cycle-time targets per workflow',
             'Ready to hand directly into Workflow Builder',
           ]}
           visual={
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#0b0d0f] p-3 shadow-xl">
-              <RoadmapAnimation />
+            <div className={`${s.hwCard} ${s.aeC}`} data-ae="indigo">
+              <div className={s.aePlanWrap} aria-hidden="true">
+                <div className={`${s.hwMock} ${s.aePlanCard}`}>
+                  <div className={s.aePlanHead}>
+                    Your plan<small>Built from 18 answers</small>
+                  </div>
+                  <ol className={s.aePlan}>
+                    <li><b data-c="blue">1</b><span>Match invoices to POs in Odoo</span><em>12 h/week</em></li>
+                    <li><b data-c="orange">2</b><span>Route approvals over $500 to Finance</span><em>3 days → 4 h</em></li>
+                    <li><b data-c="green">3</b><span>Chase late payers automatically</span><em>DSO −9 days</em></li>
+                  </ol>
+                </div>
+                <div className={`${s.hwMock} ${s.aeReady}`}>
+                  <b>Blueprint ready</b>
+                  <small>3 automations, ranked by impact</small>
+                  <span className={s.aeReadyBtn}>Open blueprint</span>
+                </div>
+              </div>
             </div>
           }
         />
 
-        <section
-          className="border-t border-black/10 bg-[#E4E6E8] py-14 text-[#11110f]"
-          style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
-        >
-          <div className="mx-auto flex max-w-[1480px] flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center md:px-12 lg:px-24">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/55">
-                Free Diagnostic
-              </p>
-              <h3 className="mt-2 text-[26px] font-light tracking-[-0.02em]">
-                Run a free diagnostic on your business in 3 minutes
-              </h3>
-            </div>
-            <Link
-              href="/free-diagnostic"
-              className="inline-flex items-center gap-2 rounded-full bg-[#11110f] px-6 py-3 text-[14px] font-medium text-white no-underline transition-opacity hover:opacity-90"
-            >
-              <span>Check My Business</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </section>
+        <div className="bg-[#f5f6f7] text-[#0f1f26] [&>section]:!bg-transparent">
+          <ImpactStudiesSection />
+        </div>
 
-        <CTAFooter
-          title="Work directly with Aivory™"
-          primaryCta={{ label: 'Talk to Us', href: '#contact' }}
+        <ProductClosingCTA
           secondaryCta={{ label: 'Explore Workflow & Console', href: '/product/workflow' }}
         />
-
-        <Footer />
       </main>
-    </DarkSectionSpotlight>
+      <Footer />
+    </div>
   );
 }

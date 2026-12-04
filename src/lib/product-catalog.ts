@@ -75,15 +75,15 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'mail',
     title: 'Aivory Mail',
-    eyebrow: '05 · Agent Inbox',
+    eyebrow: '05 · Private Team Email',
     href: '/product/mail',
     summary:
-      'Dedicated scoped inboxes for AI agents with human ownership, recipient allowlists, rate limits, and a kill switch.',
+      '15 smart, private custom-domain mailboxes for $15/year — with optional $5/month shared AI, open BYOA (MCP), and zero-access encryption.',
     items: [
-      { label: 'Dedicated Agent Inbox', href: '/product/mail#inbox' },
-      { label: 'Recipient Allowlists', href: '/product/mail#permissions' },
-      { label: 'First-Contact Approval', href: '/product/mail#safety' },
-      { label: 'Audit & Kill Switch', href: '/product/mail#transparency' },
+      { label: '15 Mailboxes for $15/yr', href: '/product/mail#pricing' },
+      { label: 'Guided Domain Setup', href: '/product/mail#domain-setup' },
+      { label: 'Shared AI & BYOA (MCP)', href: '/product/mail#ai-agents' },
+      { label: 'Zero-Access Privacy & Passkeys', href: '/product/mail#privacy' },
     ],
   },
   {

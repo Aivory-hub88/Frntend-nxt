@@ -1,10 +1,21 @@
 import Link from 'next/link';
-import { PRODUCT_CATEGORIES } from '@/lib/product-catalog';
+import { PRODUCT_CATEGORIES, type ProductCategory } from '@/lib/product-catalog';
+import AeGlyph, { type GlyphName } from '@/components/home/landing/AeGlyph';
+import LandingCta from '@/components/home/landing/LandingCta';
+
+const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
+  strategy: 'plan',
+  workflow: 'branch',
+  agents: 'cervo',
+  workspace: 'mention',
+  mail: 'mail',
+  'tech-lab': 'spark',
+};
 
 export function ProductHubGrid() {
   return (
     <section
-      className="bg-[#E4E6E8] text-[#11110f] pb-24 pt-12 md:pb-32 md:pt-16"
+      className="bg-[#f5f6f7] text-[#0f1f26] pb-24 pt-10 md:pb-32 md:pt-14"
       style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
     >
       <div className="mx-auto max-w-[1480px] px-6 md:px-12 lg:px-24">
@@ -12,27 +23,44 @@ export function ProductHubGrid() {
           {PRODUCT_CATEGORIES.map((category) => (
             <div
               key={category.id}
-              className="group flex flex-col justify-between rounded-2xl border border-black/10 bg-white/75 p-7 transition-all duration-200 hover:border-black/25 hover:bg-white"
+              className="group flex flex-col justify-between rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-black/15 hover:bg-white hover:shadow-[0_24px_52px_-22px_rgba(15,23,42,0.18)]"
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/55">
-                  {category.eyebrow}
-                </p>
-                <h2 className="mt-3 text-[26px] font-light tracking-[-0.02em] text-[#11110f]">
+                <div className="flex items-center gap-3.5">
+                  {category.id === 'mail' ? (
+                    <img
+                      src="/integrations/icons/aivory-mail.svg"
+                      alt=""
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 shrink-0 object-contain"
+                    />
+                  ) : (
+                    <AeGlyph
+                      name={CATEGORY_GLYPHS[category.id]}
+                      className="!w-11 !h-11 !rounded-[14px] shrink-0"
+                    />
+                  )}
+                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0f1f26]/60">
+                    {category.eyebrow}
+                  </p>
+                </div>
+
+                <h2 className="mt-5 text-[26px] font-light tracking-[-0.025em] text-[#0f1f26]">
                   {category.title}
                 </h2>
-                <p className="mt-3 text-[15px] font-light leading-[1.6] text-black/70">
+                <p className="mt-3 text-[15px] font-light leading-[1.65] text-[#0f1f26]/70">
                   {category.summary}
                 </p>
 
-                <ul className="mt-6 flex flex-col gap-2 border-t border-black/10 pt-5 list-none p-0">
+                <ul className="mt-6 flex flex-col gap-2 border-t border-black/[0.07] pt-5 list-none p-0">
                   {category.items.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="inline-flex items-center gap-2 text-[14px] text-[#11110f]/80 no-underline hover:text-[#11110f] transition-colors"
+                        className="inline-flex items-center gap-2.5 text-[14px] text-[#0f1f26]/80 no-underline hover:text-[#0f1f26] transition-colors"
                       >
-                        <span className="h-1 w-1 rounded-full bg-black/35" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#3a63ff]/60" />
                         <span>{item.label}</span>
                       </Link>
                     </li>
@@ -41,13 +69,9 @@ export function ProductHubGrid() {
               </div>
 
               <div className="mt-8 pt-2">
-                <Link
-                  href={category.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-[13px] font-medium text-[#11110f] no-underline transition-colors group-hover:bg-[#11110f] group-hover:text-white group-hover:border-[#11110f]"
-                >
-                  <span>Explore {category.title}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
+                <LandingCta href={category.href}>
+                  {`Explore ${category.title}`}
+                </LandingCta>
               </div>
             </div>
           ))}

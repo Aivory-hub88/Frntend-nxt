@@ -115,7 +115,13 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   // "Sign in" + solid "Dashboard" on the right. Light pages (home, templates)
   // get dark type and, once scrolled, a frosted white bar; dark pages keep
   // white type over a dark wash.
-  const lightPage = pathname === '/' || pathname === '/enterprise' || pathname === '/pricing' || lightFromTop;
+  const isProductRoute = pathname === '/product' || pathname.startsWith('/product/');
+  const lightPage =
+    pathname === '/' ||
+    pathname === '/enterprise' ||
+    pathname === '/pricing' ||
+    isProductRoute ||
+    lightFromTop;
   const onCard = lightPage; // dark type (kept for the mobile hamburger below)
   const ink = lightPage ? 'text-[#0f1f26]' : 'text-white';
   const navLinkClass = `${ink} px-2.5 py-2 text-[14px] font-normal no-underline opacity-90 hover:opacity-100 transition-opacity duration-200`;
@@ -158,7 +164,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
             height={30}
             fetchPriority="high"
             decoding="sync"
-            className={`h-[20px] w-auto object-contain transition-[filter] duration-300 ${lightPage && (isScrolled || pathname === '/' || pathname === '/enterprise' || pathname === '/pricing') ? 'brightness-0' : ''}`}
+            className={`h-[20px] w-auto object-contain transition-[filter] duration-300 ${lightPage && (isScrolled || pathname === '/' || pathname === '/enterprise' || pathname === '/pricing' || isProductRoute) ? 'brightness-0' : ''}`}
           />
         </Link>
 
@@ -276,33 +282,6 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                               ))}
                             </div>
                           </div>
-
-                          {/* Featured Promo Card */}
-                          <Link
-                            href="/product/workspace"
-                            onClick={() => setIsProductOpen(false)}
-                            className={`mt-4 flex items-start gap-3 rounded-[14px] p-2.5 no-underline transition-colors ${
-                              lightPage
-                                ? 'bg-black/[0.04] hover:bg-black/[0.08]'
-                                : 'bg-white/[0.06] hover:bg-white/[0.12]'
-                            }`}
-                          >
-                            <img
-                              src="/landing/cervo-icon.svg"
-                              alt=""
-                              width={28}
-                              height={28}
-                              className="h-7 w-7 shrink-0 rounded-lg object-contain mt-0.5"
-                            />
-                            <div className="min-w-0">
-                              <div className="text-[12.5px] font-medium leading-snug">
-                                Aivory Workspace
-                              </div>
-                              <div className="text-[11.5px] opacity-65 leading-snug mt-0.5">
-                                People &amp; AI agents in one thread.
-                              </div>
-                            </div>
-                          </Link>
                         </div>
 
                         {/* Right Categorized Grid */}
@@ -312,10 +291,9 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                               <Link
                                 href={cat.href}
                                 onClick={() => setIsProductOpen(false)}
-                                className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] opacity-55 hover:opacity-100 no-underline mb-2 transition-opacity"
+                                className="inline-flex items-center text-[11px] font-bold uppercase tracking-[0.12em] opacity-55 hover:opacity-100 no-underline mb-2 transition-opacity"
                               >
                                 <span>{cat.title}</span>
-                                <span aria-hidden="true">→</span>
                               </Link>
                               <ul className="flex flex-col gap-1 list-none m-0 p-0">
                                 {cat.items.map((sub) => (

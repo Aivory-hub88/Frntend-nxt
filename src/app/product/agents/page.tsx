@@ -4,8 +4,9 @@ import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
-import { CTAFooter } from '@/components/product/CTAFooter';
-import { DarkSectionSpotlight } from '@/components/ui/DarkSectionSpotlight';
+import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
+import GrainBanner, { PALETTES } from '@/components/home/landing/GrainBanner';
+import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
   title: 'Cervo AI Agents — Autonomous Business Teammates | Aivory',
@@ -55,9 +56,9 @@ const ROLES = [
 
 export default function ProductAgentsPage() {
   return (
-    <DarkSectionSpotlight className="relative bg-black min-h-screen flex flex-col">
-      <main className="flex-1 flex flex-col relative z-10 w-full h-full">
-        <Navbar />
+    <div className="relative min-h-screen flex flex-col bg-[#f5f6f7] text-[#0f1f26]">
+      <Navbar />
+      <main className="flex-1 flex flex-col w-full">
 
         <HeroSection
           eyebrow="03 · Aivory Cervo"
@@ -68,26 +69,77 @@ export default function ProductAgentsPage() {
 
         <ProductCategoryNav />
 
-        <CategoryFeatureBlock
+        {/* Composite Cervo Flora Banner */}
+        <section
           id="generalist"
-          eyebrow="Generalist AI Agent"
-          title="One Agent Carrying Every Toolkit"
-          description="Deployed directly inside WhatsApp, Slack, Microsoft Teams, and Email — Cervo triages requests, looks up live records, and updates your CRM 24/7."
-          bullets={[
-            'Multilingual out of the box with zero extra configuration',
-            'Grounded in your connected documents, CRM, and ERP',
-            'Escalates edge cases to human owners with full context',
-          ]}
-          visual={
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-white/80 p-4">
+          className="scroll-mt-36 bg-[#f5f6f7] text-[#0f1f26] pt-8 pb-14 md:pt-12 md:pb-18"
+          style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+        >
+          <div className="mx-auto max-w-[1480px] px-6 md:px-12 lg:px-24">
+            <div
+              className={`${s.fb} ${s.fbCervo} !mt-0`}
+              role="img"
+              aria-label="Aivory Cervo: a team of AI agents, each with its own brain, memory and computer"
+            >
+              <i className={`${s.fbGlow} ${s.g1}`} />
+              <i className={`${s.fbGlow} ${s.g2}`} />
+              <i className={`${s.fbGlow} ${s.g3}`} />
+              <GrainBanner
+                staticOnly
+                palette={PALETTES.ember}
+                lockup="/landing/brand/cervo-lockup.svg"
+                lockupWidth={38.5}
+                lockupRatio={664 / 78}
+                copy={
+                  <>
+                    A team of AI agents,
+                    <br />
+                    each with its own brain,
+                    <br />
+                    memory and computer
+                  </>
+                }
+              />
               <img
-                src="/landing/cervo-team.webp"
+                className={s.fbPeople}
+                src="/landing/cervo-team.webp?v=3"
                 alt="Cervo AI Agent Team"
-                className="w-full rounded-xl object-cover"
+                width={1600}
+                height={739}
               />
             </div>
-          }
-        />
+
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0f1f26]/55">
+                  01 · Generalist AI Agent
+                </p>
+                <p className="mt-2.5 text-[15px] font-light leading-relaxed text-[#0f1f26]/80">
+                  Deployed inside WhatsApp, Slack, Microsoft Teams, and Email — Cervo triages
+                  requests, looks up live records, and updates your CRM 24/7.
+                </p>
+              </div>
+              <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0f1f26]/55">
+                  02 · Multilingual by Default
+                </p>
+                <p className="mt-2.5 text-[15px] font-light leading-relaxed text-[#0f1f26]/80">
+                  Every Cervo agent speaks multiple languages natively with zero extra
+                  configuration.
+                </p>
+              </div>
+              <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0f1f26]/55">
+                  03 · Grounded &amp; Escalatable
+                </p>
+                <p className="mt-2.5 text-[15px] font-light leading-relaxed text-[#0f1f26]/80">
+                  Grounded in your connected documents, CRM, and ERP — escalating edge cases to
+                  human owners with full context.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <CategoryFeatureBlock
           id="ticket-ops"
@@ -100,22 +152,26 @@ export default function ProductAgentsPage() {
           ]}
           reverse
           visual={
-            <div className="rounded-2xl border border-black/10 bg-[#0b0d0f] p-7 text-white">
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-white/50">
+            <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#0f1f26]/55">
                 <span>Active · WhatsApp · Telegram · Email</span>
-                <span className="text-[#4ade80]">Resolved</span>
+                <span className="rounded-full bg-[#17c270]/15 px-2.5 py-0.5 font-semibold text-[#0e6b5e]">
+                  Resolved
+                </span>
               </div>
-              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <p className="text-[13px] text-white/60">WhatsApp · Customer Support</p>
-                <p className="mt-1.5 text-[15px] text-white">
+              <div className="mt-5 rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-4">
+                <p className="text-[12.5px] font-medium text-[#0f1f26]/60">
+                  WhatsApp · Customer Support
+                </p>
+                <p className="mt-1.5 text-[15px] text-[#0f1f26]">
                   &ldquo;Hi, I need help with my order #4821&rdquo;
                 </p>
               </div>
-              <div className="mt-3 rounded-xl border border-[#3a63ff]/40 bg-[#3a63ff]/10 p-4">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#93c5fd]">
+              <div className="mt-3 rounded-2xl border border-[#3a63ff]/20 bg-[#3a63ff]/[0.06] p-4">
+                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#284ec9]">
                   Aivory Agent
                 </p>
-                <p className="mt-1.5 text-[15px] text-white/90">
+                <p className="mt-1.5 text-[15px] text-[#0f1f26]/90">
                   Order #4821 found. Status: shipped. ETA: Tomorrow. Tracking link sent.
                 </p>
               </div>
@@ -133,11 +189,11 @@ export default function ProductAgentsPage() {
             'Automatic CRM tagging and calendar routing for qualified leads',
           ]}
           visual={
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {AGENT_ROSTER.map((agent) => (
                 <div
                   key={agent.name}
-                  className="rounded-2xl border border-black/10 bg-white/80 p-5"
+                  className="rounded-[24px] border border-black/[0.07] bg-white/85 p-5 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]"
                 >
                   <div className="flex items-center gap-3">
                     <img
@@ -148,11 +204,11 @@ export default function ProductAgentsPage() {
                       className="h-11 w-11 rounded-full object-cover"
                     />
                     <div>
-                      <div className="text-[15px] font-medium text-[#11110f]">{agent.name}</div>
-                      <div className="text-[12px] text-black/55">{agent.role}</div>
+                      <div className="text-[15px] font-medium text-[#0f1f26]">{agent.name}</div>
+                      <div className="text-[12px] text-[#0f1f26]/55">{agent.role}</div>
                     </div>
                   </div>
-                  <p className="mt-3 text-[13.5px] font-light leading-relaxed text-black/70">
+                  <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#0f1f26]/70">
                     {agent.summary}
                   </p>
                 </div>
@@ -168,11 +224,11 @@ export default function ProductAgentsPage() {
           description="Deploy specialized agent roles with scoped permissions and pre-configured toolkits — from Finance and Procurement to People and Analytics."
           reverse
           visual={
-            <div className="flex flex-wrap gap-2.5 rounded-2xl border border-black/10 bg-white/80 p-7">
+            <div className="flex flex-wrap gap-2.5 rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
               {ROLES.map((role) => (
                 <span
                   key={role}
-                  className="rounded-full border border-black/15 bg-[#E4E6E8] px-4 py-2 text-[13.5px] font-medium text-[#11110f]"
+                  className="rounded-full border border-black/[0.08] bg-[#f5f6f7] px-4 py-2 text-[13.5px] font-medium text-[#0f1f26]"
                 >
                   {role}
                 </span>
@@ -187,17 +243,21 @@ export default function ProductAgentsPage() {
           title="Model Context Protocol Built In"
           description="Connect Cervo agents to internal APIs, databases, and third-party SaaS using standardized MCP servers with role-scoped credentials and rate limits."
           visual={
-            <div className="flex items-center gap-6 rounded-2xl border border-black/10 bg-[#0b0d0f] p-8 text-white">
-              <img
-                src="/landing/mcp.svg"
-                alt="MCP"
-                width={56}
-                height={56}
-                className="h-14 w-14 shrink-0"
-              />
+            <div className="flex items-center gap-6 rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#0f1f26]">
+                <img
+                  src="/landing/mcp.svg"
+                  alt="MCP"
+                  width={36}
+                  height={36}
+                  className="h-9 w-9"
+                />
+              </div>
               <div>
-                <div className="text-[18px] font-medium">Standardized Tool Access</div>
-                <p className="mt-1.5 text-[14.5px] font-light text-white/70">
+                <div className="text-[18px] font-medium text-[#0f1f26]">
+                  Standardized Tool Access
+                </div>
+                <p className="mt-1.5 text-[14.5px] font-light text-[#0f1f26]/70">
                   Every tool call is authenticated, logged, and gated by workspace role policies.
                 </p>
               </div>
@@ -205,14 +265,11 @@ export default function ProductAgentsPage() {
           }
         />
 
-        <CTAFooter
-          title="Work directly with Aivory™"
-          primaryCta={{ label: 'Talk to Us', href: '#contact' }}
+        <ProductClosingCTA
           secondaryCta={{ label: 'Explore Aivory Workspace', href: '/product/workspace' }}
         />
-
-        <Footer />
       </main>
-    </DarkSectionSpotlight>
+      <Footer />
+    </div>
   );
 }

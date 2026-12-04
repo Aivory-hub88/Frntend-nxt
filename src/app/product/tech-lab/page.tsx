@@ -3,9 +3,8 @@ import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
-import { TechLabSection } from '@/components/product/TechLabSection';
-import { CTAFooter } from '@/components/product/CTAFooter';
-import { DarkSectionSpotlight } from '@/components/ui/DarkSectionSpotlight';
+import { ProductTechLabGrid } from '@/components/product/ProductTechLabGrid';
+import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
   title: 'Aivory Tech Lab — Custom AI Engineering & Advisory | Aivory',
@@ -16,10 +15,9 @@ export const metadata: Metadata = {
 
 export default function ProductTechLabPage() {
   return (
-    <DarkSectionSpotlight className="relative bg-black min-h-screen flex flex-col">
-      <main className="flex-1 flex flex-col relative z-10 w-full h-full">
-        <Navbar />
-
+    <div className="relative min-h-screen flex flex-col bg-[#f5f6f7] text-[#0f1f26]">
+      <Navbar />
+      <main className="flex-1 flex flex-col w-full">
         <HeroSection
           eyebrow="06 · Aivory Tech Lab"
           suiteLabel="Services & Advisory"
@@ -29,16 +27,16 @@ export default function ProductTechLabPage() {
 
         <ProductCategoryNav />
 
-        <TechLabSection />
+        <ProductTechLabGrid />
 
-        <CTAFooter
-          title="Work directly with Aivory™"
-          primaryCta={{ label: 'Talk to Us', href: '#contact' }}
-          secondaryCta={{ label: 'Back to All Products', href: '/product' }}
+        <ProductClosingCTA
+          title="Work directly with Aivory Tech Lab."
+          subtitle="Tell us what you are building and our engineering and advisory team will map out the fastest path to production."
+          primaryCta={{ label: 'Talk to us', href: '#contact' }}
+          secondaryCta={{ label: 'Back to all products', href: '/product' }}
         />
-
-        <Footer />
       </main>
-    </DarkSectionSpotlight>
+      <Footer />
+    </div>
   );
 }
