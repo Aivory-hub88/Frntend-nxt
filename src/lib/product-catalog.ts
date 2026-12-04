@@ -1,0 +1,119 @@
+export interface ProductSubItem {
+  label: string;
+  href: string;
+  description?: string;
+}
+
+export interface ProductCategory {
+  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'tech-lab';
+  title: string;
+  eyebrow: string;
+  href: string;
+  summary: string;
+  items: ProductSubItem[];
+}
+
+export const PRODUCT_CATEGORIES: ProductCategory[] = [
+  {
+    id: 'strategy',
+    title: 'Strategy & Diagnostic',
+    eyebrow: '01 · Aivory Aether',
+    href: '/product/strategy',
+    summary:
+      'Assess operational maturity, surface bottlenecks, and turn findings into an executable AI transformation roadmap.',
+    items: [
+      { label: 'Business Operations Analysis', href: '/product/strategy#analysis' },
+      { label: 'Transformation Blueprint', href: '/product/strategy#blueprint' },
+      { label: 'Transformation Roadmap', href: '/product/strategy#roadmap' },
+      { label: 'Free Diagnostic', href: '/free-diagnostic' },
+    ],
+  },
+  {
+    id: 'workflow',
+    title: 'Workflow & Console',
+    eyebrow: '02 · Automation',
+    href: '/product/workflow',
+    summary:
+      'Build no-code workflows in plain language, deploy to n8n, and monitor every run from one executive console.',
+    items: [
+      { label: 'Operations Console', href: '/product/workflow#console' },
+      { label: 'Workflow Builder', href: '/product/workflow#builder' },
+      { label: 'Template Library', href: '/product/workflow#templates' },
+      { label: 'App Integrations', href: '/product/workflow#integrations' },
+      { label: 'AI Workflow Automation', href: '/ai-workflow-automation' },
+    ],
+  },
+  {
+    id: 'agents',
+    title: 'Cervo AI Agents',
+    eyebrow: '03 · Autonomous Agents',
+    href: '/product/agents',
+    summary:
+      'Role-based AI teammates that triage tickets, qualify leads, and execute approved workflows across your stack.',
+    items: [
+      { label: 'Generalist AI Agent', href: '/product/agents#generalist' },
+      { label: 'Ticket Ops Agent', href: '/product/agents#ticket-ops' },
+      { label: 'Leads Qualifier Agent', href: '/product/agents#leads-qualifier' },
+      { label: 'Role-Based Agents', href: '/product/agents#roles' },
+      { label: 'MCP & Connectors', href: '/product/agents#mcp' },
+    ],
+  },
+  {
+    id: 'workspace',
+    title: 'Aivory Workspace',
+    eyebrow: '04 · Collaboration',
+    href: '/product/workspace',
+    summary:
+      'One room for people and agents. Mention @people or @agents in the same thread, review approvals, and keep one audit record.',
+    items: [
+      { label: 'Unified Team Threads', href: '/product/workspace#threads' },
+      { label: '@mention Assignment', href: '/product/workspace#mentions' },
+      { label: 'Approval Gates', href: '/product/workspace#approvals' },
+      { label: 'Shared Audit Record', href: '/product/workspace#records' },
+    ],
+  },
+  {
+    id: 'mail',
+    title: 'Aivory Mail',
+    eyebrow: '05 · Agent Inbox',
+    href: '/product/mail',
+    summary:
+      'Dedicated scoped inboxes for AI agents with human ownership, recipient allowlists, rate limits, and a kill switch.',
+    items: [
+      { label: 'Dedicated Agent Inbox', href: '/product/mail#inbox' },
+      { label: 'Recipient Allowlists', href: '/product/mail#permissions' },
+      { label: 'First-Contact Approval', href: '/product/mail#safety' },
+      { label: 'Audit & Kill Switch', href: '/product/mail#transparency' },
+    ],
+  },
+  {
+    id: 'tech-lab',
+    title: 'Aivory Tech Lab',
+    eyebrow: '06 · Services & Advisory',
+    href: '/product/tech-lab',
+    summary:
+      'Dedicated engineering, strategy consultation, custom AI development, and corporate training alongside your team.',
+    items: [
+      { label: 'Engineering Studio', href: '/product/tech-lab#engineering' },
+      { label: 'AI Strategy Consultation', href: '/product/tech-lab#strategy' },
+      { label: 'Custom AI Development', href: '/product/tech-lab#custom-dev' },
+      { label: 'Corporate Training', href: '/product/tech-lab#training' },
+      { label: 'Enterprise Advisory', href: '/product/tech-lab#advisory' },
+    ],
+  },
+];
+
+export const NAVBAR_OVERVIEW_SUITES = [
+  { label: 'Product Overview', href: '/product' },
+  { label: 'Strategy & Diagnostic', href: '/product/strategy' },
+  { label: 'Workflow & Console', href: '/product/workflow' },
+  { label: 'Cervo AI Agents', href: '/product/agents' },
+  { label: 'Aivory Tech Lab', href: '/product/tech-lab' },
+];
+
+export const NAVBAR_STANDALONE_PRODUCTS = [
+  { label: 'Aivory Workspace', href: '/product/workspace' },
+  { label: 'Aivory Mail', href: '/product/mail' },
+  { label: 'Bastion Governance', href: '/bastion' },
+  { label: 'Free Diagnostic', href: '/free-diagnostic' },
+];

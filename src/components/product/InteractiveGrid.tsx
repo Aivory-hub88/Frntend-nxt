@@ -662,9 +662,9 @@ const NEW_AGENTS = [
     ],
   },
   {
-    title: 'Office Assistant',
-    description: 'Save 4 hours per week by automatically extracting action items and syncing decisions to your workspace.',
-    status: 'ACTIVE · NOTION · SLACK · SHEETS',
+    title: 'Aivory Workspace',
+    description: 'One room for people and agents. Mention @people or @agents in the same thread, review approvals, and keep one shared record.',
+    status: 'ACTIVE · THREADS · APPROVALS · AUDIT',
     delay: 3000,
     tasks: [
       { source: 'Q3 Planning · 47min', status: 'Synced', message: '"3 decisions, 8 action items."', result: 'Notion updated. #general notified.' },
@@ -829,7 +829,7 @@ function AgentFlowVisual({ title }: { title: string }) {
         </div>
       )}
 
-      {title === 'Office Assistant' && (
+      {title === 'Aivory Workspace' && (
         <div className="flex items-center w-full max-w-[85%]">
            <div className="w-8 h-8 flex items-center justify-center bg-[#111111] border border-white/5 rounded-xl z-10 shrink-0">
               <svg className="w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">

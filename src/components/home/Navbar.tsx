@@ -10,6 +10,11 @@ import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import AccountMenu from '@/components/home/AccountMenu';
 import glass from '@/components/home/AccountMenu.module.css';
 import { ALL_LOCALES, LOCALE_LABELS, localeHref } from '@/lib/localeAlternates';
+import {
+  PRODUCT_CATEGORIES,
+  NAVBAR_OVERVIEW_SUITES,
+  NAVBAR_STANDALONE_PRODUCTS,
+} from '@/lib/product-catalog';
 
 /* ─── Arrow Icon ─── */
 function ArrowIcon({ className = '' }: { className?: string }) {
@@ -33,6 +38,8 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCompanyOpen, setIsCompanyOpen] = useState(false);
   const [isMobileCompanyOpen, setIsMobileCompanyOpen] = useState(false);
+  const [isProductOpen, setIsProductOpen] = useState(false);
+  const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
   const [authed, setAuthed] = useState(false);
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
@@ -158,7 +165,184 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
         {/* Centre: links */}
         <div className="hidden lg:flex flex-1 justify-center items-center gap-1 px-6" style={manrope}>
           {NAV_LINKS.map((l) =>
-            l.href === '/company' ? (
+            l.href === '/product' ? (
+              <div
+                key={l.href}
+                className="relative"
+                onMouseEnter={() => setIsProductOpen(true)}
+                onMouseLeave={() => setIsProductOpen(false)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setIsProductOpen(false);
+                }}
+              >
+                <div className="inline-flex items-center">
+                  <Link
+                    href="/product"
+                    onClick={() => setIsProductOpen(false)}
+                    className={navLinkClass}
+                  >
+                    {l.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Product menu"
+                    aria-expanded={isProductOpen}
+                    onClick={() => setIsProductOpen((v) => !v)}
+                    className={`${ink} -ml-1.5 inline-flex items-center justify-center p-1 opacity-75 hover:opacity-100 transition-opacity bg-transparent border-none cursor-pointer`}
+                  >
+                    <svg
+                      viewBox="0 0 12 12"
+                      className={`h-3 w-3 transition-transform duration-200 ${isProductOpen ? 'rotate-180' : ''}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                {isProductOpen && (
+                  <div className="absolute left-0 top-full z-50 pt-2.5 -translate-x-16">
+                    <div
+                      className={`w-[860px] max-w-[90vw] rounded-[24px] p-5 ${
+                        lightPage ? 'text-[#0f1f26]' : 'text-white'
+                      }`}
+                      style={
+                        lightPage
+                          ? {
+                              background:
+                                'linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45) 45%), rgba(255, 255, 255, 0.72)',
+                              WebkitBackdropFilter: 'blur(28px) saturate(190%)',
+                              backdropFilter: 'blur(28px) saturate(190%)',
+                              boxShadow:
+                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(15, 31, 38, 0.08), 0 28px 56px -20px rgba(15, 31, 38, 0.28)',
+                            }
+                          : {
+                              background:
+                                'linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%), rgba(11, 20, 26, 0.82)',
+                              WebkitBackdropFilter: 'blur(28px) saturate(180%)',
+                              backdropFilter: 'blur(28px) saturate(180%)',
+                              boxShadow:
+                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 28px 56px -20px rgba(0, 0, 0, 0.65)',
+                            }
+                      }
+                    >
+                      <div className="grid grid-cols-12 gap-6">
+                        {/* Left Overview Column */}
+                        <div
+                          className={`col-span-4 flex flex-col justify-between pr-5 border-r ${
+                            lightPage ? 'border-black/10' : 'border-white/10'
+                          }`}
+                        >
+                          <div>
+                            <p className="text-[11px] font-medium uppercase tracking-[0.14em] opacity-50 mb-2.5 px-2">
+                              Overview
+                            </p>
+                            <div className="flex flex-col gap-0.5">
+                              {NAVBAR_OVERVIEW_SUITES.map((item) => (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={() => setIsProductOpen(false)}
+                                  className={`rounded-[10px] px-2.5 py-1.5 text-[13.5px] font-medium no-underline transition-colors ${
+                                    lightPage ? 'hover:bg-black/[0.06]' : 'hover:bg-white/10'
+                                  }`}
+                                >
+                                  {item.label}
+                                </Link>
+                              ))}
+                            </div>
+
+                            <div
+                              className={`my-3 border-t ${
+                                lightPage ? 'border-black/10' : 'border-white/10'
+                              }`}
+                            />
+
+                            <div className="flex flex-col gap-0.5">
+                              {NAVBAR_STANDALONE_PRODUCTS.map((item) => (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={() => setIsProductOpen(false)}
+                                  className={`rounded-[10px] px-2.5 py-1.5 text-[13px] no-underline transition-colors opacity-85 hover:opacity-100 ${
+                                    lightPage ? 'hover:bg-black/[0.06]' : 'hover:bg-white/10'
+                                  }`}
+                                >
+                                  {item.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Featured Promo Card */}
+                          <Link
+                            href="/product/workspace"
+                            onClick={() => setIsProductOpen(false)}
+                            className={`mt-4 flex items-start gap-3 rounded-[14px] p-2.5 no-underline transition-colors ${
+                              lightPage
+                                ? 'bg-black/[0.04] hover:bg-black/[0.08]'
+                                : 'bg-white/[0.06] hover:bg-white/[0.12]'
+                            }`}
+                          >
+                            <img
+                              src="/landing/cervo-icon.svg"
+                              alt=""
+                              width={28}
+                              height={28}
+                              className="h-7 w-7 shrink-0 rounded-lg object-contain mt-0.5"
+                            />
+                            <div className="min-w-0">
+                              <div className="text-[12.5px] font-medium leading-snug">
+                                Aivory Workspace
+                              </div>
+                              <div className="text-[11.5px] opacity-65 leading-snug mt-0.5">
+                                People &amp; AI agents in one thread.
+                              </div>
+                            </div>
+                          </Link>
+                        </div>
+
+                        {/* Right Categorized Grid */}
+                        <div className="col-span-8 grid grid-cols-2 gap-x-6 gap-y-5 content-start py-1">
+                          {PRODUCT_CATEGORIES.map((cat) => (
+                            <div key={cat.id}>
+                              <Link
+                                href={cat.href}
+                                onClick={() => setIsProductOpen(false)}
+                                className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] opacity-55 hover:opacity-100 no-underline mb-2 transition-opacity"
+                              >
+                                <span>{cat.title}</span>
+                                <span aria-hidden="true">→</span>
+                              </Link>
+                              <ul className="flex flex-col gap-1 list-none m-0 p-0">
+                                {cat.items.map((sub) => (
+                                  <li key={sub.href}>
+                                    <Link
+                                      href={sub.href}
+                                      onClick={() => setIsProductOpen(false)}
+                                      className={`block rounded-[8px] px-2 py-1 -mx-2 text-[13px] no-underline transition-colors ${
+                                        lightPage
+                                          ? 'text-[#0f1f26]/85 hover:text-[#0f1f26] hover:bg-black/[0.05]'
+                                          : 'text-white/80 hover:text-white hover:bg-white/10'
+                                      }`}
+                                    >
+                                      {sub.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : l.href === '/company' ? (
               <div
                 key={l.href}
                 className="relative"
@@ -305,15 +489,66 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
         </div>
 
         {/* Navigation Links */}
-        <div className="flex-1 flex flex-col justify-center px-8 gap-8">
-          <Link
-            href="/product"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="text-white text-3xl font-light tracking-tight no-underline hover:text-white/70 transition-colors"
-            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
-          >
-            Product
-          </Link>
+        <div className="flex-1 flex flex-col justify-center px-8 gap-6 overflow-y-auto py-4">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <Link
+                href="/product"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-white text-3xl font-light tracking-tight no-underline hover:text-white/70 transition-colors"
+                style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+              >
+                Product
+              </Link>
+              <button
+                type="button"
+                aria-label="Toggle Product categories"
+                aria-expanded={isMobileProductOpen}
+                onClick={() => setIsMobileProductOpen((v) => !v)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 bg-transparent cursor-pointer"
+              >
+                <svg
+                  viewBox="0 0 12 12"
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${isMobileProductOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+            {isMobileProductOpen && (
+              <div className="grid grid-cols-1 gap-y-2.5 pl-3 pt-1 border-l border-white/15">
+                <Link
+                  href="/product"
+                  onClick={() => {
+                    setIsMobileProductOpen(false);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="text-sm text-white/80 no-underline hover:text-white transition-colors"
+                  style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+                >
+                  All Products Overview
+                </Link>
+                {PRODUCT_CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    href={cat.href}
+                    onClick={() => {
+                      setIsMobileProductOpen(false);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="text-sm text-white/75 no-underline hover:text-white transition-colors"
+                    style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+                  >
+                    {cat.title}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
           <Link
             href="/enterprise"
             onClick={() => setIsMobileMenuOpen(false)}

@@ -13,9 +13,16 @@ const HERO_BACKGROUND =
 interface HeroSectionProps {
   title: string;
   subtitle: string;
+  eyebrow?: string;
+  suiteLabel?: string;
 }
 
-export function HeroSection({ title, subtitle }: HeroSectionProps) {
+export function HeroSection({
+  title,
+  subtitle,
+  eyebrow = "Aivory Suite / Architecture to Production",
+  suiteLabel = "The suite",
+}: HeroSectionProps) {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
 
   return (
@@ -32,7 +39,7 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
     >
       <div className="mx-auto max-w-[1480px] px-6 pb-16 pt-40 md:px-12 lg:px-24 md:pb-24 md:pt-52">
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60">
-          Aivory Suite / Architecture to Production
+          {eyebrow}
         </p>
         <h1 className="mt-5 max-w-[1180px] text-[44px] font-light leading-[1.15] tracking-[-0.02em] text-[#11110f] md:text-[64px] lg:text-[80px]">
           {title}
@@ -43,7 +50,7 @@ export function HeroSection({ title, subtitle }: HeroSectionProps) {
         <div className="grid border-t border-black/25 pt-8 lg:grid-cols-12 lg:gap-12">
           <div className="pb-8 lg:col-span-4 lg:pb-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60">
-              The suite
+              {suiteLabel}
             </p>
           </div>
           <div className="lg:col-span-8">
