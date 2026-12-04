@@ -10,6 +10,7 @@ import {
 } from '@/lib/seo';
 import { LanguageProvider } from '@/components/context/LanguageContext';
 import { HtmlLangSync } from '@/components/locale/HtmlLangSync';
+import AttributionTracker from '@/components/analytics/AttributionTracker';
 import CanaryLink from '@/components/security/CanaryLink';
 
 const manrope = Manrope({
@@ -126,6 +127,7 @@ export default function RootLayout({
         </Script>
         <JsonLd data={buildSiteGraph(AIVORY_UK_URL)} />
         <HtmlLangSync />
+        <AttributionTracker />
         <LanguageProvider initialLanguage="en">
           <CanaryLink />
           {children}

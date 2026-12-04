@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './HeroOrbit.module.css';
 import { useLanguage } from '@/components/context/LanguageContext';
+import { trackEvent } from '@/lib/analytics';
 
 /** The hero's subheadline lives in the prompt and changes: the platform line first, then the
  *  campaign pillars (automate, delegate, transform) and a closing question. They type
@@ -101,6 +102,10 @@ export default function HeroPrompt() {
   const send = (e?: FormEvent) => {
     e?.preventDefault();
     const prompt = value.trim();
+    trackEvent('hero_prompt_submit', {
+      has_prompt: prompt.length > 0,
+      language,
+    });
     if (prompt) {
       try {
         sessionStorage.setItem(HERO_PROMPT_KEY, prompt);

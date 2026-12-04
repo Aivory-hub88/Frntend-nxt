@@ -7,6 +7,7 @@ import HeroPrompt from './hero/HeroPrompt';
 import HeroBlob from './hero/HeroBlob';
 import { CtaCursor } from '@/components/ui/CtaCursor';
 import { useLanguage } from '@/components/context/LanguageContext';
+import { trackEvent } from '@/lib/analytics';
 
 export const WALKTHROUGH_URL = 'https://book.aivory.uk/book/aivory-call';
 
@@ -98,7 +99,12 @@ export default function HeroSection() {
                 >
                   <RollLabel>{copy.primary}</RollLabel>
                 </a>
-                <Link href="/free-diagnostic" data-cta-cursor className={`${styles.btn} ${styles.btnGhost}`}>
+                <Link
+                  href="/free-diagnostic"
+                  onClick={() => trackEvent('signup_click', { location: 'hero' })}
+                  data-cta-cursor
+                  className={`${styles.btn} ${styles.btnGhost}`}
+                >
                   <RollLabel>{copy.secondary}</RollLabel>
                 </Link>
               </div>

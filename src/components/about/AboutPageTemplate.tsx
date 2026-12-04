@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SignupLink } from '@/components/analytics/SignupLink';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
@@ -95,13 +96,14 @@ export function AboutPageTemplate({ content }: { content: AboutContent }) {
                 {content.whatWeDoText}
               </p>
               <div className="mt-10 flex flex-wrap gap-x-10 gap-y-5">
-                <Link
+                <SignupLink
                   href="/free-diagnostic"
+                  location="about"
                   className="inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-55"
                 >
                   {content.startAssessmentCta}
                   <ArrowIcon />
-                </Link>
+                </SignupLink>
                 <Link
                   href={content.companyHref}
                   className="inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-55"
@@ -274,7 +276,7 @@ export function AboutPageTemplate({ content }: { content: AboutContent }) {
             </h2>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <TechnicalFrameButton href="/free-diagnostic">
+            <TechnicalFrameButton href="/free-diagnostic" signupLocation="about">
               <ArrowIcon /> {content.ctaStart}
             </TechnicalFrameButton>
             <TechnicalFrameButton href="/contact">

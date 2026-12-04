@@ -3,6 +3,7 @@
 import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { login, signup, getPostLoginRedirectUrl } from "@/lib/auth";
+import { trackEvent } from "@/lib/analytics";
 import { SpotlightButton } from '@/components/ui/SpotlightButton';
 
 export interface LoginModalProps {
@@ -110,6 +111,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
     try {
       const redirectUrl = await signup(email, password, companyName || undefined);
+      trackEvent("sign_up", { method: "email", source: "login-modal" });
       onClose();
       // Redirect to appropriate location (home for free users, admin dashboard for superadmin)
       window.location.href = getPostLoginRedirectUrl();

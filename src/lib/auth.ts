@@ -14,6 +14,7 @@
 
 import { getServiceUrl } from "./services";
 import { setPasskeyHint } from "./passkeyHint";
+import { getAttribution } from "./attribution";
 
 const STORAGE_KEY = "aivory_auth";
 
@@ -204,10 +205,17 @@ export async function signup(
   turnstile_token?: string
 ): Promise<User> {
   const backendUrl = getServiceUrl("backend");
+  const attribution = getAttribution();
   const res = await fetch(`${backendUrl}/api/v1/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password, company_name, ...(turnstile_token ? { turnstile_token } : {}) }),
+    body: JSON.stringify({
+      email,
+      password,
+      company_name,
+      ...(turnstile_token ? { turnstile_token } : {}),
+      ...(attribution ? { attribution } : {}),
+    }),
   });
 
   if (!res.ok) {

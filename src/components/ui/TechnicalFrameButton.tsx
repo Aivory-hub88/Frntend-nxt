@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import { trackEvent } from '@/lib/analytics';
 
 type TechnicalFrameButtonCommonProps = {
   children: ReactNode;
@@ -11,6 +14,7 @@ type TechnicalFrameButtonCommonProps = {
    * hero card — where a white outline and white type render as nothing.
    */
   tone?: 'light' | 'dark';
+  signupLocation?: string;
 };
 
 type TechnicalFrameLinkProps = TechnicalFrameButtonCommonProps &
@@ -69,12 +73,24 @@ function TechnicalFrameContent({ children, tone = 'light' }: { children: ReactNo
 
 export function TechnicalFrameButton(props: TechnicalFrameButtonProps) {
   if (typeof props.href === 'string') {
-    const { href, children, className = '', size = 'default', tone = 'light', ...linkProps } =
-      props as TechnicalFrameLinkProps;
+    const {
+      href,
+      children,
+      className = '',
+      size = 'default',
+      tone = 'light',
+      signupLocation,
+      onClick,
+      ...linkProps
+    } = props as TechnicalFrameLinkProps;
     return (
       <Link
         href={href}
         {...linkProps}
+        onClick={(e) => {
+          if (signupLocation) trackEvent('signup_click', { location: signupLocation });
+          onClick?.(e);
+        }}
         data-button-style="technical-frame"
         className={`${baseClassName} ${toneClassNames[tone]} ${sizeClassNames[size]} ${className}`.trim()}
       >
@@ -83,11 +99,23 @@ export function TechnicalFrameButton(props: TechnicalFrameButtonProps) {
     );
   }
 
-  const { children, className = '', size = 'default', tone = 'light', type = 'button', ...buttonProps } =
-    props as TechnicalFrameNativeButtonProps;
+  const {
+    children,
+    className = '',
+    size = 'default',
+    tone = 'light',
+    signupLocation,
+    onClick,
+    type = 'button',
+    ...buttonProps
+  } = props as TechnicalFrameNativeButtonProps;
   return (
     <button
       {...buttonProps}
+      onClick={(e) => {
+        if (signupLocation) trackEvent('signup_click', { location: signupLocation });
+        onClick?.(e);
+      }}
       type={type}
       data-button-style="technical-frame"
       className={`${baseClassName} ${toneClassNames[tone]} ${sizeClassNames[size]} ${className}`.trim()}

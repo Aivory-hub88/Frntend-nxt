@@ -102,7 +102,11 @@ export default function AtAnyScaleSection() {
                 </dl>
 
                 <div className="mt-auto pt-6 flex flex-wrap items-center gap-3 min-h-[72px]">
-                  <LandingCta href={item.ctaHref} external={item.external}>
+                  <LandingCta
+                    href={item.ctaHref}
+                    external={item.external}
+                    signupLocation={item.ctaHref === '/free-diagnostic' ? 'at_any_scale' : undefined}
+                  >
                     {item.ctaLabel}
                   </LandingCta>
                   {item.enterprise && (

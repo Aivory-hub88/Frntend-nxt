@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SignupLink } from '@/components/analytics/SignupLink';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
@@ -115,13 +116,14 @@ export default function AboutPage() {
                 Aivory helps organisations understand how work actually moves, design the right transformation architecture, and deploy governed AI systems without false starts.
               </p>
               <div className="mt-10 flex flex-wrap gap-x-10 gap-y-5">
-                <Link
+                <SignupLink
                   href="/free-diagnostic"
+                  location="about"
                   className="inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-55"
                 >
                   Start analysis
                   <ArrowIcon />
-                </Link>
+                </SignupLink>
                 <Link
                   href="/company"
                   className="inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-55"
@@ -302,7 +304,7 @@ export default function AboutPage() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <TechnicalFrameButton href="/free-diagnostic">
+            <TechnicalFrameButton href="/free-diagnostic" signupLocation="about">
               <ArrowIcon /> Start analysis
             </TechnicalFrameButton>
             <TechnicalFrameButton href="/contact">

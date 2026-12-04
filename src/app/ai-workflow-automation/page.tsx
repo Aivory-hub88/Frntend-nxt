@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SignupLink } from "@/components/analytics/SignupLink";
 import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -142,12 +143,13 @@ export default function AIWorkflowAutomationPage() {
           engineering ticket.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
+          <SignupLink
             href="/free-diagnostic"
+            location="ai_workflow_automation"
             className="rounded-full bg-[#11110f] px-6 py-3 text-[13px] font-medium text-white transition-opacity hover:opacity-80"
           >
             Start with a Free Analysis
-          </Link>
+          </SignupLink>
           <Link
             href="/contact"
             className="rounded-full border border-black/20 px-6 py-3 text-[13px] font-medium text-[#11110f] transition-opacity hover:opacity-70"
@@ -235,12 +237,13 @@ export default function AIWorkflowAutomationPage() {
           card that aligns with the framework we use to design every customer's
           first workflow.
         </p>
-        <Link
+        <SignupLink
           href="/free-diagnostic"
+          location="ai_workflow_automation"
           className="group mt-6 inline-flex items-center gap-3 border-b border-black pb-1 text-[13px] font-light text-black transition-opacity hover:opacity-60"
         >
           Take the Free Analysis
-        </Link>
+        </SignupLink>
       </section>
 
       <section className="border-t border-black/10">

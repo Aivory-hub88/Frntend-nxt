@@ -7,6 +7,7 @@ import { createPasskeyAfterLogin, isAuthenticated, login as authLogin, PaymentRe
 import { RollButton } from "@/components/ui/RollButton";
 import { PasskeyButton } from "@/components/auth/PasskeyButton";
 import { CreatePasskeyOption } from "@/components/auth/CreatePasskeyOption";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Login Page Component
@@ -188,7 +189,11 @@ export default function LoginClient() {
         <div className="mt-8 text-center">
           <p className="text-[13px] text-white/60">
             New to Aivory?{" "}
-            <a href="/free-diagnostic" className="text-white hover:text-[#b9b0ff] transition-colors font-medium">
+            <a
+              href="/free-diagnostic"
+              onClick={() => trackEvent("signup_click", { location: "login_page" })}
+              className="text-white hover:text-[#b9b0ff] transition-colors font-medium"
+            >
               Create a free account &rarr;
             </a>
           </p>

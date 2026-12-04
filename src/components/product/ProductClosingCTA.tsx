@@ -41,7 +41,13 @@ export function ProductClosingCTA({
 
     const external = cta.href.startsWith('http');
     return (
-      <LandingCta key={cta.label} href={cta.href} ghost={ghost} external={external}>
+      <LandingCta
+        key={cta.label}
+        href={cta.href}
+        ghost={ghost}
+        external={external}
+        signupLocation={cta.href === '/free-diagnostic' ? 'product_closing_cta' : undefined}
+      >
         {cta.label}
       </LandingCta>
     );

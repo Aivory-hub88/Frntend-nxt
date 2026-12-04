@@ -200,6 +200,7 @@ export default function FreeSignupClient() {
       if (mode === 'signup') {
         await signup(email.trim(), password, company.trim(), turnstileToken ?? undefined);
         trackEvent('free_signup_completed', { source: 'free-diagnostic' });
+        trackEvent('sign_up', { method: 'email', source: 'free-diagnostic' });
       } else {
         await login(email.trim(), password);
       }
