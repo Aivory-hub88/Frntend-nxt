@@ -7,6 +7,8 @@
  * (direct visits never overwrite `last`).
  */
 
+import { getConsent } from './consent';
+
 export const ATTRIBUTION_COOKIE_NAME = 'av_attr';
 export const ATTRIBUTION_MAX_AGE_SECONDS = 90 * 24 * 60 * 60; // 90 days
 export const ATTRIBUTION_MAX_VALUE_LEN = 100;
@@ -34,11 +36,13 @@ const INTERNAL_ROOT_DOMAINS = ['aivory.uk', 'aivory.id'] as const;
 
 /**
  * Single consent gate called before writing the `av_attr` cookie.
- * Wire a consent banner check here later without touching call sites.
  */
 export function canStoreAttribution(): boolean {
-  return true;
+  return getConsent() === 'all';
 }
+
+/** First page view seen before consent, held in memory only */
+let pendingArrival: CaptureInput | null = null;
 
 /** Trim, drop email-like values, and truncate to 100 chars. */
 export function sanitizeValue(raw: unknown): string | undefined {
@@ -233,13 +237,19 @@ export function computeNextAttribution(
 export function captureAttribution(): AttributionData | null {
   if (typeof window === 'undefined' || typeof document === 'undefined') return null;
   try {
-    const existing = getAttribution();
-    const { data, changed } = computeNextAttribution(existing, {
+    const current: CaptureInput = {
       search: window.location.search,
       pathname: window.location.pathname,
       referrer: document.referrer,
-    });
-    if (changed && canStoreAttribution()) {
+    };
+    if (!canStoreAttribution()) {
+      pendingArrival ??= current;
+      return null;
+    }
+    const existing = getAttribution();
+    const { data, changed } = computeNextAttribution(existing, pendingArrival ?? current);
+    pendingArrival = null;
+    if (changed) {
       document.cookie = buildAttributionCookieString(data, {
         hostname: window.location.hostname,
         protocol: window.location.protocol,

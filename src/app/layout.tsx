@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Manrope, Doto, Literata } from 'next/font/google';
 import './globals.css';
 import {
@@ -11,6 +10,8 @@ import {
 import { LanguageProvider } from '@/components/context/LanguageContext';
 import { HtmlLangSync } from '@/components/locale/HtmlLangSync';
 import AttributionTracker from '@/components/analytics/AttributionTracker';
+import ConsentedAnalytics from '@/components/consent/ConsentedAnalytics';
+import CookieConsentBar from '@/components/consent/CookieConsentBar';
 import CanaryLink from '@/components/security/CanaryLink';
 
 const manrope = Manrope({
@@ -113,24 +114,14 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/aivory-wordmark.svg" fetchPriority="high" />
       </head>
       <body className="bg-background text-white font-manrope antialiased overflow-x-hidden w-full" style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-XYJ0EDEYS8"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-XYJ0EDEYS8');
-          `}
-        </Script>
         <JsonLd data={buildSiteGraph(AIVORY_UK_URL)} />
         <HtmlLangSync />
+        <ConsentedAnalytics />
         <AttributionTracker />
         <LanguageProvider initialLanguage="en">
           <CanaryLink />
           {children}
+          <CookieConsentBar />
         </LanguageProvider>
       </body>
     </html>

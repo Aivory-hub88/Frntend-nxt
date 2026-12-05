@@ -208,7 +208,8 @@ describe('attribution', () => {
   });
 
   it('round-trips cookie serialization and exposes consent gate', () => {
-    expect(canStoreAttribution()).toBe(true);
+    // No av_consent cookie means no consent
+    expect(canStoreAttribution()).toBe(false);
     const { data } = computeNextAttribution(null, {
       search: '?utm_source=test&utm_medium=cpc',
       pathname: '/free-diagnostic',
