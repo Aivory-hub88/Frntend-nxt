@@ -46,7 +46,9 @@ export async function POST(request: NextRequest) {
     if (!name || !company || !EMAIL_RE.test(email) || !message) {
       return NextResponse.json({ ok: false, error: 'invalid_fields' }, { status: 400 });
     }
-    payload = { formType, name, company, email, message };
+    // allow-listed: the workflow maps a source to a fixed inbox, never a caller's address
+    const source = body.source === 'institute' ? 'institute' : undefined;
+    payload = { formType, name, company, email, message, source };
   } else if (formType === 'intake') {
     const firstName = str(body.first_name, 100);
     const lastName = str(body.last_name, 100);
