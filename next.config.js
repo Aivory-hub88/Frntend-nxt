@@ -66,6 +66,17 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // Later rules win. A year-long edge copy of robots.txt kept blocking
+        // Gemini for weeks after the route had changed.
+        source: "/robots.txt",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=3600, max-age=60, stale-while-revalidate=300",
+          },
+        ],
+      },
     ];
   },
 };
