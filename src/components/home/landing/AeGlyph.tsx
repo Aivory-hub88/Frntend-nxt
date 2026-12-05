@@ -384,6 +384,27 @@ const GLYPHS = {
       </>
     ),
   },
+  // Chocolate chip cookie: baked rim, lighter dough, dark chips
+  cookie: {
+    tone: 'blue',
+    art: (
+      <>
+        <path d="M22 10a15 15 0 1 0 16 16 6.500 6.500 0 0 1-8-6.500 7 7 0 0 1-8-9.500z" fill="#c98a45" />
+        <path d="M22 10a15 15 0 1 0 16 16 6.500 6.500 0 0 1-8-6.500 7 7 0 0 1-8-9.500z" fill="#e9b56c" transform="translate(2.300 2.500) scale(0.9)" />
+        <g fill="#5b2f1a">
+          <ellipse cx="16.500" cy="20" rx="3.200" ry="2.800" transform="rotate(-20 16.500 20)" />
+          <ellipse cx="18" cy="32.500" rx="3.600" ry="3.100" transform="rotate(15 18 32.500)" />
+          <ellipse cx="28.500" cy="30.500" rx="3" ry="2.600" transform="rotate(-10 28.500 30.500)" />
+          <circle cx="23" cy="25" r="1.700" />
+          <circle cx="12.500" cy="27.500" r="1.500" />
+          <circle cx="25.500" cy="36" r="1.400" />
+        </g>
+        <circle cx="33" cy="12" r="3.200" fill="#e9b56c" />
+        <circle cx="33.500" cy="11.500" r="1.100" fill="#5b2f1a" />
+        <circle cx="39.500" cy="18" r="2" fill="#c98a45" />
+      </>
+    ),
+  },
 } as const;
 
 export type GlyphName = keyof typeof GLYPHS;

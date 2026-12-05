@@ -60,6 +60,9 @@ export default function PrivacyPage() {
         <section className="mx-auto max-w-[1480px] px-6 pb-24 md:px-12 lg:px-24 md:pb-36">
           <div className="max-w-3xl space-y-14">
             <section className="space-y-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60">
+                Last updated: 5 December 2026
+              </p>
               <SectionTitle>The short version</SectionTitle>
               <p className={leadClass}>
                 We collect only what we need to run the platform. We don&apos;t sell your
@@ -107,7 +110,9 @@ export default function PrivacyPage() {
               <p className={leadClass}>
                 We don&apos;t sell it. Ever.
                 <br />
-                We don&apos;t share it with advertisers.
+                We don&apos;t give advertisers your account details or your content. If you
+                accept advertising cookies, Google receives information about your visits
+                to our website.
                 <br />
                 We don&apos;t use it to train AI models — ours or anyone else&apos;s.
                 <br />
@@ -178,13 +183,18 @@ export default function PrivacyPage() {
             <section className="space-y-5">
               <SectionTitle>7. Cookies</SectionTitle>
               <p className={leadClass}>
-                We use cookies to keep you logged in, remember your preferences, and
-                understand how people use Aivory. We don&apos;t use cookies to track you
-                across other websites.
+                We use essential cookies to keep you signed in and to remember your cookie
+                choice. Only if you accept, we also use analytics, advertising and
+                attribution cookies. The advertising cookies let Google show Aivory ads to
+                you on other websites after you visit ours.
               </p>
               <p className={leadClass}>
-                You can control cookies through your browser settings. Turning off certain
-                cookies may affect how some features work.
+                You can change your choice at any time through &quot;Cookie Preferences&quot;
+                in the footer of our website, or use your browser settings. See our{" "}
+                <a href="/cookie-policy" className="text-[#11110f] underline underline-offset-2">
+                  Cookie Policy
+                </a>{" "}
+                for details.
               </p>
             </section>
 

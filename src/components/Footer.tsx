@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { GlitchFloraScene } from '@/components/ui/GlitchFloraScene';
 import { trackEvent } from '@/lib/analytics';
+import { OPEN_PREFERENCES_EVENT } from '@/lib/consent';
 
 const platformLinks = [
   { label: 'Documentation', href: '/product' },
@@ -162,6 +163,15 @@ export default function Footer({ landingAmbient = false }: FooterProps) {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))}
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Cookie Preferences
+                    </button>
+                  </li>
                 </ul>
               </div>
 

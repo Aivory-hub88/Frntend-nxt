@@ -6,7 +6,7 @@ import { JsonLd, createBreadcrumbList, absoluteUrl } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "Cookie Policy for the Aivory AI platform explaining which essential, analytics, and preference cookies we use and how to manage your settings.",
+    "Cookie Policy for the Aivory AI platform explaining which essential, analytics, advertising, and attribution cookies we use and how to manage your settings.",
   alternates: {
     canonical: "/cookie-policy",
   },
@@ -61,21 +61,18 @@ export default function CookiePolicyPage() {
         <section className="mx-auto max-w-[1480px] px-6 pb-24 md:px-12 lg:px-24 md:pb-36">
           <div className="max-w-3xl space-y-14">
             <section className="space-y-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60">
+                Last updated: 5 December 2026
+              </p>
               <p className={leadClass}>
-                We use cookies to keep Aivory™ working properly, understand how people
-                use it, and make it better over time. We don&apos;t use cookies to track
-                you across other websites or sell your data to anyone. You&apos;re in
-                control and you can manage your preferences anytime.
+                We use essential cookies to run Aivory™. With your permission, we also use analytics and advertising cookies to understand how people use our website and to measure and show our ads. Those stay off until you accept them.
               </p>
             </section>
 
             <section className="space-y-5">
               <SectionTitle>1. What are cookies?</SectionTitle>
               <p className={leadClass}>
-                Cookies are small text files stored on your device when you visit a
-                website. They help websites remember who you are, what you&apos;ve done,
-                and what you prefer, so you don&apos;t have to start from scratch every time
-                you come back.
+                Cookies are small text files stored on your device when you visit a website. They help websites remember who you are, what you&apos;ve done, and what you prefer. Some features also use your browser&apos;s local storage, which works in a similar way.
               </p>
             </section>
 
@@ -83,87 +80,67 @@ export default function CookiePolicyPage() {
               <SectionTitle>2. The cookies we use</SectionTitle>
               <div className="space-y-5">
                 <div>
-                  <strong className={`${strongClass} block mb-2`}>Essential cookies</strong>
+                  <strong className={`${strongClass} block mb-2`}>Essential (always on)</strong>
                   <p className={leadClass}>
-                    These keep Aivory™ running. They handle things like keeping you
-                    logged in, remembering your session, and making sure the platform
-                    works the way it should. You can&apos;t turn these off because without
-                    them, Aivory™ simply doesn&apos;t function.
+                    Sign-in cookies (aivory_access_token, aivory_session_token, aivory_user, aivory_refresh_token) keep you signed in. av_consent remembers your cookie choice for 180 days. Cloudflare, which protects and delivers our website, may set security cookies such as cf_clearance. Our app also keeps workspace data and settings in local storage.
                   </p>
                 </div>
                 <div>
-                  <strong className={`${strongClass} block mb-2`}>Preference cookies</strong>
+                  <strong className={`${strongClass} block mb-2`}>Analytics (only if you accept)</strong>
                   <p className={leadClass}>
-                    These remember your settings, like your language preference or how
-                    you&apos;ve configured your workspace. They make your experience feel
-                    consistent every time you return.
+                    Google Analytics sets _ga and _ga_XYJ0EDEYS8, usually for up to 400 days, to tell visits apart and show us which pages and features are used.
                   </p>
                 </div>
                 <div>
-                  <strong className={`${strongClass} block mb-2`}>Analytics cookies</strong>
+                  <strong className={`${strongClass} block mb-2`}>Advertising (only if you accept)</strong>
                   <p className={leadClass}>
-                    These help us understand how people use Aivory™, which features get
-                    used, where people get stuck, and what we should fix or improve. All
-                    data is aggregated and anonymous. We use this to make better product
-                    decisions, not to profile you as an individual.
+                    Google Ads sets cookies such as _gcl_au (90 days), and Google&apos;s DoubleClick service may set its own. They are used to measure whether our ads work and to show Aivory ads to past visitors on other websites.
                   </p>
                 </div>
                 <div>
-                  <strong className={`${strongClass} block mb-2`}>No advertising cookies</strong>
+                  <strong className={`${strongClass} block mb-2`}>Attribution (only if you accept)</strong>
                   <p className={leadClass}>
-                    We don&apos;t run ads. We don&apos;t use ad networks. We don&apos;t place
-                    cookies that track you across other websites. If you see a cookie
-                    from a third party in your browser while using Aivory™, it is only
-                    from a service provider that helps us operate the platform, not an
-                    advertiser.
+                    Our own av_attr cookie (90 days) records how you first and most recently found us: campaign tags, the referring website, and the first page you opened. If you create an account, we may save this with it.
                   </p>
                 </div>
               </div>
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>3. Third-party cookies</SectionTitle>
+              <SectionTitle>3. Third parties</SectionTitle>
               <p className={leadClass}>
-                We work with a small number of trusted service providers who may set
-                their own cookies on your device. This includes:
+                These providers may process data when you use our website:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-black/70 leading-relaxed text-[16px] font-light">
-                <li>Cloud infrastructure providers that help deliver Aivory™ reliably</li>
-                <li>Analytics tools that help us understand platform usage</li>
-                <li>Payment processors that handle transactions securely</li>
+                <li>Google, for analytics and advertising, only if you accept</li>
+                <li>Cloudflare, for delivery, security and cookie-free traffic measurement</li>
+                <li>Payment processors, to handle transactions when you buy</li>
               </ul>
               <p className={leadClass}>
-                These providers only use cookies for the purpose we&apos;ve engaged them
-                for. They are not permitted to use your data for their own marketing.
+                Google handles data under its own terms, described in{" "}
+                <a href="https://policies.google.com/technologies/partner-sites" className={linkClass}>how Google uses information from sites that use its services</a>.
               </p>
             </section>
 
             <section className="space-y-5">
               <SectionTitle>4. Your choices</SectionTitle>
-              <p className={leadClass}>You are in control of your cookies. Here is what you can do:</p>
               <div className="space-y-5">
                 <div>
-                  <strong className={`${strongClass} block mb-2`}>Cookie preferences panel</strong>
+                  <strong className={`${strongClass} block mb-2`}>Cookie banner</strong>
                   <p className={leadClass}>
-                    When you first visit Aivory™, you&apos;ll be asked to accept or decline
-                    non-essential cookies. You can change your preferences anytime by
-                    visiting the cookie settings in your account or clicking &quot;Cookie
-                    Preferences&quot; in the footer.
+                    When you first visit, you can accept all cookies or reject the non-essential ones. Your choice does not affect your ability to use Aivory™.
+                  </p>
+                </div>
+                <div>
+                  <strong className={`${strongClass} block mb-2`}>Change your mind</strong>
+                  <p className={leadClass}>
+                    Select &quot;Cookie Preferences&quot; in the footer of our website at any time. Rejecting removes the analytics, advertising and attribution cookies stored for aivory.uk. Cookies already set on Google&apos;s own domains can be removed in your browser.
                   </p>
                 </div>
                 <div>
                   <strong className={`${strongClass} block mb-2`}>Browser settings</strong>
                   <p className={leadClass}>
-                    You can also control cookies through your browser. Most browsers let
-                    you block, delete, or get notified about cookies. Keep in mind that
-                    turning off essential cookies will affect how Aivory™ works.
-                  </p>
-                </div>
-                <div>
-                  <strong className={`${strongClass} block mb-2`}>Opt out of analytics</strong>
-                  <p className={leadClass}>
-                    If you&apos;d prefer we don&apos;t collect anonymous usage data about your
-                    sessions, you can opt out in your account settings under Privacy.
+                    You can also block or delete cookies in your browser. Turning off essential cookies will affect how Aivory™ works.
                   </p>
                 </div>
               </div>
