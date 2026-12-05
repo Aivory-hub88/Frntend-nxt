@@ -9,7 +9,7 @@ import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 export const metadata: Metadata = {
   title: 'AI Operations Platform — Product Categories | Aivory',
   description:
-    'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, and Aivory Tech Lab.',
+    'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Tech Lab, and Aivory Institute.',
   alternates: {
     canonical: '/product',
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: 'website',
     title: 'AI Operations Platform — Product Categories | Aivory',
     description:
-      'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, and Aivory Tech Lab.',
+      'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Tech Lab, and Aivory Institute.',
     url: '/product',
     images: ['/hero-video-poster.jpg'],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AI Operations Platform — Product Categories | Aivory',
     description:
-      'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, and Aivory Tech Lab.',
+      'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Tech Lab, and Aivory Institute.',
     images: ['/hero-video-poster.jpg'],
   },
 };

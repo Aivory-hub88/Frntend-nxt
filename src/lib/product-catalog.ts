@@ -5,7 +5,7 @@ export interface ProductSubItem {
 }
 
 export interface ProductCategory {
-  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'tech-lab';
+  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'tech-lab' | 'institute';
   title: string;
   eyebrow: string;
   href: string;
@@ -97,8 +97,23 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       { label: 'Engineering Studio', href: '/product/tech-lab#engineering' },
       { label: 'AI Strategy Consultation', href: '/product/tech-lab#strategy' },
       { label: 'Custom AI Development', href: '/product/tech-lab#custom-dev' },
-      { label: 'Corporate Training', href: '/product/tech-lab#training' },
+      { label: 'Corporate Training', href: '/product/institute' },
       { label: 'Enterprise Advisory', href: '/product/tech-lab#advisory' },
+    ],
+  },
+  {
+    id: 'institute',
+    title: 'Aivory Institute',
+    eyebrow: '07 · Corporate Training',
+    href: '/product/institute',
+    summary:
+      'Role-based AI training for company teams, in three levels, with hands-on work and a certificate of completion.',
+    items: [
+      { label: 'Learning Path', href: '/product/institute#levels' },
+      { label: 'Team Programs', href: '/product/institute#programs' },
+      { label: 'Workshops', href: '/product/institute#workshops' },
+      { label: 'Certificate of Completion', href: '/product/institute#certificate' },
+      { label: 'Topic Directory', href: '/product/institute#topics' },
     ],
   },
 ];
@@ -109,6 +124,7 @@ export const NAVBAR_OVERVIEW_SUITES = [
   { label: 'Workflow & Console', href: '/product/workflow' },
   { label: 'Cervo AI Agents', href: '/product/agents' },
   { label: 'Aivory Tech Lab', href: '/product/tech-lab' },
+  { label: 'Aivory Institute', href: '/product/institute' },
 ];
 
 export const NAVBAR_STANDALONE_PRODUCTS = [

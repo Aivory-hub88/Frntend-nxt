@@ -213,7 +213,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                 {isProductOpen && (
                   <div className="absolute left-0 top-full z-50 pt-2.5 -translate-x-16">
                     <div
-                      className={`w-[860px] max-w-[90vw] rounded-[24px] p-5 ${
+                      className={`w-[860px] max-w-[90vw] max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain rounded-[24px] p-5 ${
                         lightPage ? 'text-[#0f1f26]' : 'text-white'
                       }`}
                       style={

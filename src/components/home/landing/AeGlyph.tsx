@@ -405,6 +405,68 @@ const GLYPHS = {
       </>
     ),
   },
+  // Aivory Institute: three levels, then workshop topics
+  foundation: {
+    tone: 'blue',
+    art: (
+      <>
+        <rect x="14" y="8" width="20" height="14" rx="3" fill="#ffc83d" />
+        <path d="M8 16c6-2.500 11.500-1.500 15 1.500V40c-3.500-3-9-4-15-1.500z" fill={W} />
+        <path d="M40 16c-6-2.500-11.500-1.500-15 1.500V40c3.500-3 9-4 15-1.500z" fill={W} fillOpacity=".72" />
+      </>
+    ),
+  },
+  practitioner: {
+    tone: 'amber',
+    art: (
+      <>
+        <circle cx="22" cy="26" r="15" fill={W} fillOpacity=".55" />
+        <circle cx="22" cy="26" r="9" fill={W} />
+        <circle cx="22" cy="26" r="3.500" fill="#f0a21c" />
+        <path d="M22 26L36 12" fill="none" stroke="#2f6bf5" strokeWidth="3.500" strokeLinecap="round" />
+        <path d="M33 8l1 6 6 1 3-5-4 .5-.5-4z" fill="#2f6bf5" />
+      </>
+    ),
+  },
+  builder: {
+    tone: 'violet',
+    art: (
+      <>
+        <rect x="17" y="8" width="14" height="14" rx="3.500" fill="#ffc83d" />
+        <rect x="8.500" y="24" width="15" height="15" rx="3.500" fill={W} />
+        <rect x="24.500" y="24" width="15" height="15" rx="3.500" fill={W} fillOpacity=".68" />
+      </>
+    ),
+  },
+  leadership: {
+    tone: 'ink',
+    art: (
+      <>
+        <circle cx="24" cy="24" r="16" fill={W} fillOpacity=".94" />
+        <path d="M31.500 16.500L27 27l-6-6z" fill="#ff5a4f" />
+        <path d="M16.500 31.500L21 21l6 6z" fill="#9aa3b2" />
+      </>
+    ),
+  },
+  code: {
+    tone: 'teal',
+    art: (
+      <>
+        <rect x="7" y="10" width="34" height="28" rx="5" fill={W} fillOpacity=".94" />
+        <path d="M19 19l-6 5.500 6 5.500M29 19l6 5.500-6 5.500" fill="none" stroke="#1f9d8b" strokeWidth="3.500" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  media: {
+    tone: 'violet',
+    art: (
+      <>
+        <rect x="13" y="8" width="26" height="22" rx="4.500" fill="#ffc83d" />
+        <rect x="8" y="16" width="28" height="23" rx="4.500" fill={W} fillOpacity=".92" />
+        <path d="M18.500 22v11l9.500-5.500z" fill="#6f55e0" />
+      </>
+    ),
+  },
 } as const;
 
 export type GlyphName = keyof typeof GLYPHS;
