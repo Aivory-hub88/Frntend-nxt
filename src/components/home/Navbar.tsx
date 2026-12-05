@@ -211,9 +211,9 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                 </div>
 
                 {isProductOpen && (
-                  <div className="absolute left-0 top-full z-50 pt-2.5 -translate-x-16">
+                  <div className="absolute left-0 top-full z-50 pt-2.5 -translate-x-48">
                     <div
-                      className={`w-[860px] max-w-[90vw] max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain rounded-[24px] p-5 ${
+                      className={`w-[1020px] max-w-[calc(100vw-48px)] max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain rounded-[24px] p-5 ${
                         lightPage ? 'text-[#0f1f26]' : 'text-white'
                       }`}
                       style={
@@ -239,7 +239,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                       <div className="grid grid-cols-12 gap-6">
                         {/* Left Overview Column */}
                         <div
-                          className={`col-span-4 flex flex-col justify-between pr-5 border-r ${
+                          className={`col-span-3 flex flex-col justify-between pr-5 border-r ${
                             lightPage ? 'border-black/10' : 'border-white/10'
                           }`}
                         >
@@ -286,9 +286,17 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                         </div>
 
                         {/* Right Categorized Grid */}
-                        <div className="col-span-8 grid grid-cols-2 gap-x-6 gap-y-5 content-start py-1">
-                          {PRODUCT_CATEGORIES.map((cat) => (
-                            <div key={cat.id}>
+                        <div className="col-span-9 grid grid-cols-3 gap-x-6 gap-y-5 content-start py-1">
+                          {PRODUCT_CATEGORIES.map((cat, i) => (
+                            // Institute sits in its own third column; the rest fill the first two
+                            <div
+                              key={cat.id}
+                              className={
+                                cat.id === 'institute'
+                                  ? 'col-start-3 row-start-1'
+                                  : i % 2 === 0 ? 'col-start-1' : 'col-start-2'
+                              }
+                            >
                               <Link
                                 href={cat.href}
                                 onClick={() => setIsProductOpen(false)}
