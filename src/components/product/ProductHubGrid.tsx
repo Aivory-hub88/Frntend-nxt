@@ -11,6 +11,7 @@ const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
   workspace: 'mention',
   mail: 'mail',
   'tech-lab': 'spark',
+  institute: 'people',
 };
 
 export function ProductHubGrid() {
@@ -24,7 +25,7 @@ export function ProductHubGrid() {
           {PRODUCT_CATEGORIES.map((category) => (
             <div
               key={category.id}
-              className="group flex flex-col justify-between rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-black/15 hover:bg-white hover:shadow-[0_24px_52px_-22px_rgba(15,23,42,0.18)]"
+              className="group flex flex-col justify-between last:lg:col-span-3 rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-black/15 hover:bg-white hover:shadow-[0_24px_52px_-22px_rgba(15,23,42,0.18)]"
             >
               <div>
                 <div className="flex items-center gap-3.5">

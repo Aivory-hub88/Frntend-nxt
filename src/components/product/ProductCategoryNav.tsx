@@ -24,7 +24,7 @@ export function ProductCategoryNav() {
       <div className="mx-auto max-w-[1480px] px-6 md:px-12 lg:px-24">
         <nav
           aria-label="Product categories"
-          className="inline-flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-black/[0.07] bg-white/85 p-1.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)] no-scrollbar"
+          className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/[0.07] bg-white/85 p-1.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)] no-scrollbar"
         >
           {items.map((item) => {
             const active = pathname === item.href;
@@ -32,7 +32,7 @@ export function ProductCategoryNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-medium no-underline transition-all duration-200 ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] 2xl:px-4 font-medium no-underline transition-all duration-200 ${
                   active
                     ? 'bg-[#0f1f26] text-white shadow-sm'
                     : 'text-[#0f1f26]/70 hover:bg-black/[0.05] hover:text-[#0f1f26]'
