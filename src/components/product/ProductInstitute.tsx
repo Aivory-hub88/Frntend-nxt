@@ -108,7 +108,7 @@ const WORKSHOPS: { glyph: GlyphName; title: string; text: string; who: string }[
 const TOPICS = [
   'Vibe coding', 'Agentic AI', 'AI automation', 'Prompting & context', 'Connectors & MCP',
   'Image, video & audio generation', 'Data analysis with AI', 'AI governance & data protection',
-  'Security awareness', 'AI for security operations', 'AI application security',
+  'Security awareness', 'AI for security operations', 'AI application security', 'Design engineering',
 ];
 
 const STEPS: { glyph: GlyphName; title: string; text: string }[] = [
