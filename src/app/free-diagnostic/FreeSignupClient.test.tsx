@@ -125,3 +125,30 @@ describe('password visibility', () => {
     expect(input.type).toBe('password');
   });
 });
+
+describe('coming from Aivory Mail', () => {
+  const visit = (search: string) => { (window.location as { search: string }).search = search; };
+
+  it('shows the Mail wording and returns to the Mail page after signup', async () => {
+    visit('?next=%2Fdashboard%2Fmail');
+    signupMock.mockResolvedValue({});
+    render(<FreeSignupClient />);
+    expect(screen.getByRole('heading', { name: 'Create your account for Aivory Mail' })).toBeTruthy();
+    fill();
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/dashboard/mail'));
+  });
+
+  it('sends a signed-in buyer straight to the Mail page', () => {
+    visit('?next=%2Fdashboard%2Fmail');
+    authedMock.mockReturnValue(true);
+    render(<FreeSignupClient />);
+    expect(replace).toHaveBeenCalledWith('/dashboard/mail');
+  });
+
+  it('ignores any other destination', () => {
+    visit('?next=https%3A%2F%2Fevil.example');
+    authedMock.mockReturnValue(true);
+    render(<FreeSignupClient />);
+    expect(replace).toHaveBeenCalledWith('/dashboard/diagnostics');
+  });
+});
