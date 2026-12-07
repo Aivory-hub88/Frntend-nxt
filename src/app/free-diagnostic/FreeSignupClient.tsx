@@ -24,6 +24,15 @@ import TurnstileWidget from '@/components/payment/TurnstileWidget';
 import { HERO_PROMPT_KEY } from '@/components/home/hero/HeroPrompt';
 
 export const DASHBOARD_DIAGNOSTICS = '/dashboard/diagnostics';
+/** mail.aivory.uk sends buyers here with `?next=` set to this. */
+export const DASHBOARD_MAIL = '/dashboard/mail';
+
+/** Only the paths listed here can be a destination, so `?next=` cannot send anyone elsewhere. */
+function destination(): string {
+  return new URLSearchParams(window.location.search).get('next') === DASHBOARD_MAIL
+    ? DASHBOARD_MAIL
+    : DASHBOARD_DIAGNOSTICS;
+}
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 /** Must match EXPECTED_ACTION in avry-backend app/services/turnstile.py. */
@@ -123,6 +132,42 @@ const COPY = {
 } as const;
 
 type Lang = keyof typeof COPY;
+
+/** Replaces the analysis wording when the visitor came to buy Aivory Mail. */
+const MAIL_COPY = {
+  en: {
+    signupTitle: 'Create your account for Aivory Mail',
+    subtitle: 'Step 1 of 2',
+    subtitleStrong: 'payment comes next',
+    submitSignup: 'Create account and continue',
+    panelTitle: 'Aivory Mail',
+    panelNote: 'Billed yearly',
+    itemName: '15 mailboxes',
+    itemKind: 'Aivory Mail',
+    itemPrice: '$15/yr',
+    itemDescription: 'Pick your name@aivorymail.com after payment',
+    features: ['15 mailboxes included', 'Your own domain, any time', 'Old address keeps working as an alias'],
+    total: 'Due on the next step',
+    totalValue: '$15',
+    after: 'Creating the account is free. You pay for Aivory Mail on the next screen, then choose your address',
+  },
+  id: {
+    signupTitle: 'Buat akun untuk Aivory Mail',
+    subtitle: 'Langkah 1 dari 2',
+    subtitleStrong: 'pembayaran di langkah berikutnya',
+    submitSignup: 'Buat akun dan lanjutkan',
+    panelTitle: 'Aivory Mail',
+    panelNote: 'Ditagih tahunan',
+    itemName: '15 mailbox',
+    itemKind: 'Aivory Mail',
+    itemPrice: '$15/thn',
+    itemDescription: 'Pilih nama@aivorymail.com setelah membayar',
+    features: ['Termasuk 15 mailbox', 'Domain sendiri, kapan saja', 'Alamat lama tetap jalan sebagai alias'],
+    total: 'Dibayar di langkah berikutnya',
+    totalValue: '$15',
+    after: 'Membuat akun gratis. Aivory Mail dibayar di layar berikutnya, lalu kamu pilih alamat',
+  },
+} as const;
 type Mode = 'signup' | 'signin';
 type FieldKey = 'errCompany' | 'errEmail' | 'errPassword' | 'errPasswordEmpty' | 'errConfirm';
 type FormKey = 'errExists' | 'errSignin' | 'errGeneric' | 'errVerify' | 'errVerifyFailed';
@@ -140,7 +185,10 @@ const WORDMARK_MASK = 'url(/aivory-wordmark.svg) center / contain no-repeat';
 export default function FreeSignupClient() {
   const { language } = useLanguage();
   const lang: Lang = language === 'id' ? 'id' : 'en';
-  const t = COPY[lang];
+  // Read after mount: the server render has no query string.
+  const [forMail, setForMail] = useState(false);
+  useEffect(() => setForMail(destination() === DASHBOARD_MAIL), []);
+  const t = forMail ? { ...COPY[lang], ...MAIL_COPY[lang] } : COPY[lang];
 
   const [mode, setMode] = useState<Mode>('signup');
   const [email, setEmail] = useState('');
@@ -165,11 +213,11 @@ export default function FreeSignupClient() {
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileReset, setTurnstileReset] = useState(0);
 
-  // Signed in already: the analysis is in the dashboard.
+  // Signed in already: straight to the dashboard page they came for.
   useEffect(() => {
     if (isAuthenticated()) {
       setRedirecting(true);
-      window.location.replace(DASHBOARD_DIAGNOSTICS);
+      window.location.replace(destination());
     }
   }, []);
 
@@ -205,7 +253,7 @@ export default function FreeSignupClient() {
         await login(email.trim(), password);
       }
       setRedirecting(true);
-      window.location.assign(DASHBOARD_DIAGNOSTICS);
+      window.location.assign(destination());
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (mode === 'signup' && turnstileEnabled) {
