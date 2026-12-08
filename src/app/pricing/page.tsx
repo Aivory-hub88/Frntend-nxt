@@ -9,6 +9,7 @@ import {
   createBreadcrumbList,
   AIVORY_UK_URL,
   absoluteUrl,
+  DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -19,9 +20,17 @@ export const metadata: Metadata = {
     canonical: '/pricing',
   },
   openGraph: {
+    type: 'website',
     title: 'Pricing | Aivory',
     description: 'Simple, transparent pricing for AI infrastructure and business transformation.',
     url: '/pricing',
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Pricing | Aivory',
+    description: 'Simple, transparent pricing for AI infrastructure and business transformation.',
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
