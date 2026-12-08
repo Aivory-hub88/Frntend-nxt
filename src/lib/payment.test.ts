@@ -36,19 +36,25 @@ describe("PAYMENT_CONFIG sourced from pricing.ts", () => {
     expect(PAYMENT_CONFIG.blueprintPrice).toBe(getProductPrice(PRODUCT_IDS.BLUEPRINT));
   });
 
-  it("adds the Full Stack product ($299, full_stack) from pricing.ts (Req 8.4)", () => {
+  it("adds the Full Stack product ($99, full_stack) from pricing.ts (Req 8.4)", () => {
     expect(PAYMENT_CONFIG.products.FULL_STACK).toBe("full_stack");
-    expect(PAYMENT_CONFIG.fullStackPrice).toBe(299);
+    expect(PAYMENT_CONFIG.fullStackPrice).toBe(99);
     expect(PAYMENT_CONFIG.fullStackPrice).toBe(getProductPrice(PRODUCT_IDS.FULL_STACK));
   });
 
   it("resolves the Full Stack payment amount via getPaymentAmount", () => {
-    expect(getPaymentAmount(PAYMENT_CONFIG.products.FULL_STACK)).toBe(299);
+    expect(getPaymentAmount(PAYMENT_CONFIG.products.FULL_STACK)).toBe(99);
   });
 
   it("derives credit prices from the pricing.ts credit packs", () => {
     expect(PAYMENT_CONFIG.creditPrices[3500]).toBe(getProductPrice("credits_3500"));
     expect(PAYMENT_CONFIG.creditPrices[1000]).toBe(getProductPrice("credits_1000"));
+  });
+
+  it("sources the Starter package ($79, ai_starter) from pricing.ts", () => {
+    expect(PAYMENT_CONFIG.products.STARTER).toBe("ai_starter");
+    expect(PAYMENT_CONFIG.starterPrice).toBe(79);
+    expect(getPaymentAmount(PAYMENT_CONFIG.products.STARTER)).toBe(79);
   });
 });
 
