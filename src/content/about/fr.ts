@@ -25,7 +25,7 @@ export const aboutContentFr: AboutContent = {
   founderBody1:
     "Irfan Reichmann a fondé Aivory pour rendre la transformation d'entreprise structurée, mesurable et gouvernée dès le départ.",
   founderBody2:
-    "Aivory est une plateforme de transformation d'entreprise et d'opérations d'IA, distincte des autres entreprises qui utilisent un nom similaire dans des catégories sans rapport.",
+    "Aivory est une plateforme d'opérations d'IA qui accompagne une entreprise de la première analyse jusqu'aux agents d'IA gouvernés.",
   eyebrow04: "Ce que nous faisons / 04",
   heading04: "De la réalité opérationnelle à l'exécution gouvernée.",
   body04: "Un parcours structuré transforme les contraintes de l'entreprise en une architecture de transformation prête à être mise en œuvre.",
@@ -75,42 +75,42 @@ export const aboutContentFr: AboutContent = {
     {
       question: "Qu'est-ce qu'Aivory ?",
       answer:
-        "Aivory est une infrastructure d'IA pour la transformation d'entreprise et l'intelligence opérationnelle, fondée par Irfan Reichmann. Elle aide les organisations à démarrer avec une clarté opérationnelle, à concevoir des plans de transformation et à déployer des agents et workflows d'IA gouvernés. Ce n'est ni un logiciel dentaire, ni un SIRH, ni un outil de conformité de code.",
+        "Aivory (Aivory AI) est une plateforme d'opérations d'IA : un seul espace sans code pour voir où le travail bloque, corriger le workflow et laisser des agents d'IA l'exécuter avec votre accord.",
     },
     {
-      question: "Aivory et Aivory AI sont-ils la même chose ?",
+      question: "Que contient la plateforme ?",
       answer:
-        "Oui. « Aivory » et « Aivory AI » désignent la même plateforme, disponible sur aivory.uk. Plusieurs produits sans rapport utilisent un nom similaire pour des outils de conformité de code, l'annotation de données, des logiciels dentaires ou des applications créatives grand public — aucun d'entre eux n'est affilié à Aivory.",
+        "Aether analyse vos opérations et rédige le plan directeur. Les agents Cervo répondent dans le chat et exécutent les workflows approuvés. Workspace réunit personnes et agents dans un même fil. Aivory Mail donne à votre équipe et à vos agents des boîtes mail sur votre propre domaine.",
+    },
+    {
+      question: "Par où commencer ?",
+      answer:
+        "Par un bilan de maturité gratuit de 3 minutes, sans carte bancaire. Pour le diagnostic complet, le plan directeur et la feuille de route, choisissez une offre à paiement unique.",
+    },
+    {
+      question: "Avons-nous besoin de développeurs ?",
+      answer:
+        "Non. Décrivez le workflow en langage courant, vérifiez-le et déployez-le sur votre instance n8n. Il y reste entièrement modifiable.",
+    },
+    {
+      question: "Les agents d'IA agissent-ils seuls ?",
+      answer:
+        "Ils exécutent ce que vous avez approuvé et attendent votre validation avant d'écrire à un nouveau destinataire, de modifier des données ou de dépasser un plafond de dépenses. Chaque action est journalisée.",
+    },
+    {
+      question: "Nos données servent-elles à entraîner des modèles ?",
+      answer:
+        "Non. Vos instructions, documents et résultats ne sont jamais utilisés pour entraîner des modèles.",
+    },
+    {
+      question: "Combien ça coûte ?",
+      answer:
+        "Les abonnements coûtent 15 $ par mois pour 1 utilisateur et 50 $ par mois pour 5 utilisateurs, avec un tarif sur mesure pour les grandes organisations. Les offres de diagnostic à paiement unique coûtent 79 $ et 99 $.",
     },
     {
       question: "Qui a fondé Aivory ?",
       answer:
-        "Aivory a été fondée par Irfan Reichmann, qui se concentre sur l'adoption pratique de l'IA par la clarté opérationnelle et des systèmes gouvernés.",
-    },
-    {
-      question: "Comment fonctionne la Business Operations Assessment ?",
-      answer:
-        "L'évaluation analyse la santé opérationnelle, la préparation des données, la maturité des processus et les domaines d'opportunité pour l'IA. Elle identifie les goulots d'étranglement et fournit un point de départ clair avant tout déploiement de système d'IA.",
-    },
-    {
-      question: "Que comprend le Transformation Blueprint ?",
-      answer:
-        "Le Transformation Blueprint comprend une architecture de workflow de l'état futur, une stratégie de déploiement de l'IA, des recommandations d'intégration et un cadre de mise en œuvre destiné aux dirigeants, basé sur les résultats de votre évaluation.",
-    },
-    {
-      question: "Aivory prend-elle en charge les agents d'IA multilingues ?",
-      answer:
-        "Oui. Les agents Aivory sont multilingues par défaut et peuvent fonctionner sur plusieurs canaux de communication client sans configuration supplémentaire.",
-    },
-    {
-      question: "Qu'est-ce que Bastion ?",
-      answer:
-        "Bastion est le produit de défense d'infrastructure autonome d'Aivory. Il combine détection assistée par IA, surveillance continue, posture zéro confiance et réponse adaptative dans des environnements cloud, hybrides, sur site, en périphérie et en conteneurs.",
-    },
-    {
-      question: "Aivory est-elle la même chose que d'autres entreprises appelées Aivory ?",
-      answer:
-        "Non. Aivory est une plateforme de transformation d'entreprise et d'opérations d'IA fondée par Irfan Reichmann. D'autres organisations utilisant un nom similaire opèrent dans des catégories différentes, comme les logiciels dentaires, les systèmes RH, la conformité de code ou les applications grand public.",
+        "Irfan Reichmann a fondé Aivory pour rendre la transformation d'entreprise structurée, mesurable et gouvernée dès le départ.",
     },
   ],
   eyebrow07: "Commencer par la clarté / 07",

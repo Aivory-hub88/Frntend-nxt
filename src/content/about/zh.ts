@@ -25,7 +25,7 @@ export const aboutContentZh: AboutContent = {
   founderBody1:
     "Irfan Reichmann 创立 Aivory，旨在让企业转型从一开始就实现结构化、可衡量并具备治理能力。",
   founderBody2:
-    "Aivory 是一家业务转型与 AI 运营平台，与其他在不相关领域使用类似名称的公司没有任何关联。",
+    "Aivory 是一个 AI 运营平台，带领企业从首次分析走向受治理的 AI 智能体。",
   eyebrow04: "我们的工作 / 04",
   heading04: "从运营现实到受治理的落地执行。",
   body04: "一套结构化的路径，将业务约束转化为可实施的转型架构。",
@@ -73,42 +73,44 @@ export const aboutContentZh: AboutContent = {
   heading06: "关于 Aivory 的清晰解答。",
   faq: [
     {
-      question: "Aivory 是什么？",
+      question: "什么是 Aivory？",
       answer:
-        "Aivory 是由 Irfan Reichmann 创立的业务转型与运营智能 AI 基础设施。它帮助企业从运营清晰度出发，设计转型蓝图，并部署具备治理能力的 AI 智能体与工作流。它不是牙科软件、人力资源管理系统或代码合规工具。",
+        "Aivory（Aivory AI）是一个 AI 运营平台：在一个无代码平台上看清工作卡在哪里、修复流程，并在您批准后让 AI 智能体执行。",
     },
     {
-      question: "Aivory 与 Aivory AI 是同一个平台吗？",
+      question: "平台包含什么？",
       answer:
-        "是的。“Aivory” 与 “Aivory AI” 指的是同一个平台，提供于 aivory.uk。市面上还有一些不相关的产品在代码合规工具、数据标注、牙科软件或消费类创意应用等领域使用类似名称——它们均与 Aivory 无关。",
+        "Aether 分析您的运营并起草蓝图。Cervo 智能体在聊天中回复，并运行已批准的工作流。Workspace 让团队成员和智能体在同一对话中协作。Aivory Mail 为您的团队和智能体提供自有域名邮箱。",
     },
     {
-      question: "Aivory 的创始人是谁？",
-      answer: "Aivory 由 Irfan Reichmann 创立，他专注于通过运营清晰度与治理型系统实现务实的 AI 落地。",
-    },
-    {
-      question: "Business Operations Assessment 是如何运作的？",
+      question: "从哪里开始？",
       answer:
-        "该评估会评估运营健康度、数据就绪度、流程成熟度以及 AI 机会领域。它能识别瓶颈，并在部署任何 AI 系统之前提供清晰的起点。",
+        "从免费的 3 分钟就绪度检查开始，无需银行卡。如需完整的诊断、蓝图和路线图，可选择一次性付费套餐。",
     },
     {
-      question: "Transformation Blueprint 包含哪些内容？",
+      question: "需要开发人员吗？",
       answer:
-        "Transformation Blueprint 包括基于评估结果的未来状态工作流架构、AI 部署策略、集成建议，以及面向管理层的实施框架。",
+        "不需要。用日常语言描述工作流，审核后部署到您的 n8n 实例，部署后仍可在 n8n 中自由编辑。",
     },
     {
-      question: "Aivory 支持多语言 AI 智能体吗？",
-      answer: "是的。Aivory 的智能体默认支持多语言，无需额外配置即可跨多个客户沟通渠道运行。",
-    },
-    {
-      question: "Bastion 是什么？",
+      question: "AI 智能体会自行行动吗？",
       answer:
-        "Bastion 是 Aivory 的自主基础设施防御产品。它将 AI 驱动的检测、持续监控、零信任态势，以及跨云端、混合、本地、边缘和容器环境的自适应响应结合在一起。",
+        "它们只执行您批准的内容；在给新收件人发邮件、修改记录或超出支出限额之前，会停下来等待您确认。每个操作都会记录。",
     },
     {
-      question: "Aivory 与其他使用相同名称的公司是同一家吗？",
+      question: "我们的数据会用于训练模型吗？",
       answer:
-        "不是。Aivory 是由 Irfan Reichmann 创立的业务转型与 AI 运营平台。其他使用类似名称的机构分属不同领域，如牙科软件、人力资源系统、代码合规或消费类应用。",
+        "不会。您的提示、文档和输出绝不会用于训练模型。",
+    },
+    {
+      question: "费用是多少？",
+      answer:
+        "订阅套餐为 1 个席位每月 15 美元，5 个席位每月 50 美元；大型组织可定制报价。一次性诊断套餐为 79 美元和 99 美元。",
+    },
+    {
+      question: "Aivory 由谁创立？",
+      answer:
+        "Irfan Reichmann 创立 Aivory，旨在让企业转型从一开始就实现结构化、可衡量并具备治理能力。",
     },
   ],
   eyebrow07: "从清晰开始 / 07",

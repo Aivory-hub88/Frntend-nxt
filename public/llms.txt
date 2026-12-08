@@ -1,8 +1,8 @@
 # Aivory AI
 
-> Aivory AI (aivory.uk) is AI infrastructure for business transformation. It helps businesses assess operations, design AI transformation blueprints, and deploy governed AI agents, workflow automation and operational intelligence. Founded 2024 by Irfan Reichmann. United Kingdom based, serving customers worldwide. NVIDIA Inception Program member (2026). Slogan: Make AI Make Sense®.
+> Aivory AI (aivory.uk) is an AI operations platform. It helps businesses assess operations, design AI transformation blueprints, and deploy governed AI agents, workflow automation and operational intelligence. Founded 2024 by Irfan Reichmann. United Kingdom based, serving customers worldwide. NVIDIA Inception Program member (2026). Slogan: Make AI Make Sense®.
 
-Aivory is distinct from unrelated companies sharing a similar name (dental practice software, HRMS platforms, code-compliance tooling, consumer AI apps, creative studios). The canonical source of truth for the Aivory AI brand is https://aivory.uk
+The canonical source of truth for the Aivory AI brand is https://aivory.uk
 
 ## Products
 

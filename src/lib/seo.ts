@@ -17,13 +17,13 @@ export const SITE_NAME = 'Aivory';
 export const DEFAULT_OG_IMAGE = '/hero-video-poster.jpg';
 
 const ORGANIZATION_DESCRIPTION =
-  'Aivory (also known as Aivory AI) is AI infrastructure for business transformation and operational intelligence, helping organisations move from operational clarity to governed AI agents and autonomous workflows.';
+  'Aivory (also known as Aivory AI) is an AI operations platform that takes a business from first analysis to governed AI agents and workflow automation.';
 const ORGANIZATION_DISAMBIGUATION =
-  'Business transformation and AI operations platform serving the United Kingdom, Europe, the Middle East (UAE), Asia-Pacific (Singapore, Indonesia, Malaysia, Japan, South Korea), Australia & New Zealand, and North America, founded by Irfan Reichmann and canonically published at aivory.uk. Distinct from dental practice software, HRMS platforms, code-compliance tooling, consumer AI apps, or creative studios that share a similar name — none of those are affiliated with this organisation.';
+  'AI operations platform serving the United Kingdom, Europe, the Middle East (UAE), Asia-Pacific (Singapore, Indonesia, Malaysia, Japan, South Korea), Australia & New Zealand, and North America, founded by Irfan Reichmann and canonically published at aivory.uk.';
 const WEBSITE_DESCRIPTION =
-  'AI infrastructure for business transformation — from operational analysis to autonomous AI agents.';
+  'AI operations platform — from operational analysis to governed AI agents.';
 const HOMEPAGE_DESCRIPTION =
-  'AI infrastructure for business transformation, operational intelligence, governed AI agents, and workflow automation. Assess operations, design your blueprint, and deploy with confidence.';
+  'Aivory is an AI operations platform: see where work gets stuck, fix the workflow, and let governed AI agents do it with your approval.';
 const PLATFORM_DESCRIPTION =
   'Aivory is the agentic AI operations platform that guides organisations from business operations analysis to autonomous AI agent orchestration, no-code workflow automation, and operational intelligence.';
 const BASTION_DESCRIPTION =
@@ -340,35 +340,35 @@ function createTransformationService(siteUrl: PublicSiteUrl) {
 export const FAQ_ENTITIES = [
   {
     question: 'What is Aivory?',
-    answer: 'Aivory is AI infrastructure for business transformation and operational intelligence, founded by Irfan Reichmann. It helps organisations start with operational clarity, design transformation blueprints, and deploy governed AI agents and workflows. It is not dental software, HRMS, or code-compliance tooling.',
+    answer: 'Aivory (Aivory AI) is an AI operations platform: one no-code place to see where work gets stuck, fix the workflow, and let AI agents do it with your approval.',
   },
   {
-    question: 'Is Aivory the same as Aivory AI?',
-    answer: 'Yes. "Aivory" and "Aivory AI" refer to the same platform, available at aivory.uk. Several unrelated products use a similar name for code-compliance tooling, data annotation, dental software, or consumer creative apps -- none of those are affiliated with Aivory.',
+    question: 'What is in the platform?',
+    answer: 'Aether analyses your operations and drafts the blueprint. Cervo agents answer in chat and run approved workflows. Workspace keeps people and agents in one thread. Aivory Mail gives your team and agents mailboxes on your own domain.',
+  },
+  {
+    question: 'Where do we start?',
+    answer: 'With a free 3-minute readiness check, no card needed. For the full diagnostic, blueprint and roadmap, take a one-time package.',
+  },
+  {
+    question: 'Do we need developers?',
+    answer: 'No. Describe the workflow in plain language, review it, and deploy it to your n8n instance. It stays fully editable there.',
+  },
+  {
+    question: 'Do AI agents act on their own?',
+    answer: 'They run what you have approved, and stop for sign-off before emailing a new recipient, changing records or crossing a spend limit. Every action is logged.',
+  },
+  {
+    question: 'Is our data used to train models?',
+    answer: 'No. Your prompts, documents and outputs are never used to train models.',
+  },
+  {
+    question: 'What does it cost?',
+    answer: 'Plans are $15 a month for 1 seat and $50 a month for 5 seats, with custom pricing for large organisations. One-time diagnostic packages are $79 and $99.',
   },
   {
     question: 'Who founded Aivory?',
-    answer: 'Aivory was founded by Irfan Reichmann, who focuses on practical AI adoption through operational clarity and governed systems.',
-  },
-  {
-    question: 'How does the Business Operations Analysis work?',
-    answer: 'The analysis evaluates operational health, data readiness, process maturity, and AI opportunity areas. It identifies bottlenecks and produces a clear starting point before any AI system is deployed.',
-  },
-  {
-    question: 'What is included in the Transformation Blueprint?',
-    answer: 'The Transformation Blueprint includes a future-state workflow architecture, AI deployment strategy, integration recommendations, and an executive implementation framework based on your analysis results.',
-  },
-  {
-    question: 'Does Aivory support multilingual AI agents?',
-    answer: 'Yes. Aivory agents are multilingual by default and can operate across customer communication channels without additional configuration.',
-  },
-  {
-    question: 'What is Bastion?',
-    answer: 'Bastion is Aivory’s autonomous infrastructure defence product. It combines AI-powered detection, continuous monitoring, zero-trust posture, and adaptive response across cloud, hybrid, on-premises, edge, and container environments.',
-  },
-  {
-    question: 'Is Aivory the same as other companies named Aivory?',
-    answer: 'No. Aivory is a business transformation and AI operations platform founded by Irfan Reichmann. Other organisations using a similar name operate in different categories such as dental software, HR systems, code compliance, or consumer apps.',
+    answer: 'Irfan Reichmann founded Aivory to make business transformation structured, measurable and governed from the start.',
   },
 ] as const;
 
@@ -398,70 +398,70 @@ export function createFaqPage(siteUrl: PublicSiteUrl) {
 export const FAQ_ENTITIES_AR = [
   {
     question: 'ما هي Aivory؟',
-    answer: 'Aivory هي بنية تحتية للذكاء الاصطناعي مخصصة للتحول المؤسسي والذكاء التشغيلي، أسسها إرفان رايشمان. تساعد المؤسسات على البدء بوضوح تشغيلي، وتصميم مخططات التحول، ونشر وكلاء وسير عمل ذكاء اصطناعي خاضعة للحوكمة. وهي ليست برنامج عيادات أسنان أو نظام موارد بشرية أو أداة امتثال للأكواد.',
+    answer: 'Aivory (Aivory AI) منصة لعمليات الذكاء الاصطناعي: مكان واحد بدون برمجة لمعرفة أين يتعثر العمل، وإصلاح سير العمل، وترك وكلاء الذكاء الاصطناعي ينفذونه بموافقتك.',
   },
   {
-    question: 'هل Aivory هي نفسها Aivory AI؟',
-    answer: 'نعم. "Aivory" و"Aivory AI" يشيران إلى نفس المنصة، المتاحة على aivory.uk. هناك منتجات أخرى غير مرتبطة تستخدم اسمًا مشابهًا لأدوات امتثال الأكواد، أو توسيم البيانات، أو برامج طب الأسنان، أو تطبيقات إبداعية للمستهلكين — لا علاقة لأي منها بـ Aivory.',
+    question: 'ماذا تتضمن المنصة؟',
+    answer: 'يحلل Aether عملياتك ويضع المخطط. يرد وكلاء Cervo في المحادثة وينفذون سير العمل المعتمد. يجمع Workspace الأشخاص والوكلاء في محادثة واحدة. ويمنح Aivory Mail فريقك ووكلاءك صناديق بريد على نطاقك الخاص.',
+  },
+  {
+    question: 'من أين نبدأ؟',
+    answer: 'بفحص جاهزية مجاني مدته 3 دقائق، دون الحاجة إلى بطاقة. وللحصول على التشخيص الكامل والمخطط وخارطة الطريق، اختر إحدى الباقات التي تُدفع مرة واحدة.',
+  },
+  {
+    question: 'هل نحتاج إلى مطورين؟',
+    answer: 'لا. صف سير العمل بلغة عادية، وراجعه، ثم انشره على نسخة n8n الخاصة بك. ويبقى قابلاً للتعديل بالكامل هناك.',
+  },
+  {
+    question: 'هل يتصرف وكلاء الذكاء الاصطناعي من تلقاء أنفسهم؟',
+    answer: 'ينفذون ما وافقت عليه، ويتوقفون لطلب موافقتك قبل مراسلة مستلم جديد أو تعديل السجلات أو تجاوز حد الإنفاق. وكل إجراء يُسجَّل.',
+  },
+  {
+    question: 'هل تُستخدم بياناتنا لتدريب النماذج؟',
+    answer: 'لا. لا تُستخدم طلباتك ومستنداتك ومخرجاتك أبداً لتدريب النماذج.',
+  },
+  {
+    question: 'ما هي التكلفة؟',
+    answer: 'الخطط بسعر 15 دولاراً شهرياً لمستخدم واحد و50 دولاراً شهرياً لخمسة مستخدمين، مع تسعير مخصص للمؤسسات الكبيرة. وباقات التشخيص التي تُدفع مرة واحدة بسعر 79 و99 دولاراً.',
   },
   {
     question: 'من أسس Aivory؟',
-    answer: 'أسس Aivory إرفان رايشمان، الذي يركز على التبني العملي للذكاء الاصطناعي من خلال الوضوح التشغيلي والأنظمة الخاضعة للحوكمة.',
-  },
-  {
-    question: 'كيف يعمل تقييم العمليات التجارية؟',
-    answer: 'يقيّم التقييم الصحة التشغيلية، وجاهزية البيانات، ونضج العمليات، ومجالات فرص الذكاء الاصطناعي. يحدد نقاط الاختناق وينتج نقطة انطلاق واضحة قبل نشر أي نظام ذكاء اصطناعي.',
-  },
-  {
-    question: 'ماذا يتضمن مخطط التحول؟',
-    answer: 'يتضمن مخطط التحول بنية سير عمل للحالة المستقبلية، واستراتيجية نشر الذكاء الاصطناعي، وتوصيات التكامل، وإطار عمل تنفيذي للإدارة العليا بناءً على نتائج التقييم الخاص بك.',
-  },
-  {
-    question: 'هل تدعم Aivory وكلاء الذكاء الاصطناعي متعددي اللغات؟',
-    answer: 'نعم. وكلاء Aivory متعددو اللغات بشكل افتراضي ويمكنهم العمل عبر قنوات التواصل مع العملاء دون الحاجة إلى إعدادات إضافية.',
-  },
-  {
-    question: 'ما هو Bastion؟',
-    answer: 'Bastion هو منتج الدفاع الذاتي عن البنية التحتية من Aivory. يجمع بين الكشف المدعوم بالذكاء الاصطناعي، والمراقبة المستمرة، ووضعية الثقة الصفرية، والاستجابة التكيفية عبر البيئات السحابية والهجينة والمحلية والحافة والحاويات.',
-  },
-  {
-    question: 'هل Aivory هي نفسها شركات أخرى تحمل اسم Aivory؟',
-    answer: 'لا. Aivory هي منصة تحول مؤسسي وعمليات ذكاء اصطناعي أسسها إرفان رايشمان. المؤسسات الأخرى التي تستخدم اسمًا مشابهًا تعمل في فئات مختلفة مثل برامج طب الأسنان، أو أنظمة الموارد البشرية، أو الامتثال للأكواد، أو تطبيقات المستهلكين.',
+    answer: 'أسس إرفان رايشمان Aivory ليكون التحول المؤسسي منظماً وقابلاً للقياس وخاضعاً للحوكمة منذ البداية.',
   },
 ] as const;
 
 export const FAQ_ENTITIES_JA = [
   {
     question: 'Aivoryとは何ですか?',
-    answer: 'AivoryはIrfan Reichmannが設立した、ビジネストランスフォーメーションとオペレーショナル・インテリジェンスのためのAIインフラです。組織が業務の明確な把握から始め、変革のブループリントを設計し、ガバナンスの効いたAIエージェントとワークフローを展開できるよう支援します。歯科ソフトウェアやHRMS、コード準拠ツールとは異なります。',
+    answer: 'Aivory(Aivory AI)はAIオペレーション・プラットフォームです。仕事がどこで滞っているかを把握し、ワークフローを直し、承認のうえでAIエージェントに任せる。そのすべてをノーコードで一か所で行えます。',
   },
   {
-    question: 'AivoryとAivory AIは同じものですか?',
-    answer: 'はい。「Aivory」と「Aivory AI」はaivory.ukで提供される同じプラットフォームを指します。コード準拠ツール、データアノテーション、歯科ソフトウェア、コンシューマー向けクリエイティブアプリなどで類似名称を使用する無関係な製品がいくつか存在しますが、いずれもAivoryとは提携していません。',
+    question: 'プラットフォームには何が含まれますか?',
+    answer: 'Aetherが業務を分析してブループリントを作成します。Cervoエージェントはチャットで応答し、承認済みのワークフローを実行します。Workspaceは人とエージェントを一つのスレッドにまとめます。Aivory Mailは、チームとエージェントに独自ドメインのメールボックスを提供します。',
+  },
+  {
+    question: '何から始めればよいですか?',
+    answer: '無料の3分間の準備状況チェックから始められます。カードは不要です。完全な診断、ブループリント、ロードマップが必要な場合は、買い切りのパッケージをお選びください。',
+  },
+  {
+    question: '開発者は必要ですか?',
+    answer: 'いいえ。ワークフローを普段の言葉で説明し、内容を確認して、お使いのn8nインスタンスにデプロイします。デプロイ後もn8nで自由に編集できます。',
+  },
+  {
+    question: 'AIエージェントは勝手に動きますか?',
+    answer: '承認された内容を実行します。新しい宛先へのメール送信、レコードの変更、支出上限の超過の前には、必ず承認を待ちます。すべての操作は記録されます。',
+  },
+  {
+    question: 'データはモデルの学習に使われますか?',
+    answer: 'いいえ。プロンプト、文書、出力がモデルの学習に使われることはありません。',
+  },
+  {
+    question: '料金はいくらですか?',
+    answer: 'プランは1席で月額15ドル、5席で月額50ドルです。大規模な組織には個別の料金をご用意しています。買い切りの診断パッケージは79ドルと99ドルです。',
   },
   {
     question: 'Aivoryの創業者は誰ですか?',
-    answer: 'AivoryはIrfan Reichmannによって設立されました。同氏は業務の明確な把握とガバナンスの効いたシステムを通じた実践的なAI導入に注力しています。',
-  },
-  {
-    question: 'Business Operations Assessmentはどのように機能しますか?',
-    answer: 'この評価では、業務の健全性、データの準備状況、プロセスの成熟度、AI活用の機会領域を評価します。ボトルネックを特定し、AIシステムを導入する前の明確な出発点を導き出します。',
-  },
-  {
-    question: 'Transformation Blueprintには何が含まれますか?',
-    answer: 'Transformation Blueprintには、評価結果に基づいた将来像のワークフロー設計、AI導入戦略、統合に関する提案、そして経営層向けの実行フレームワークが含まれます。',
-  },
-  {
-    question: 'Aivoryは多言語AIエージェントに対応していますか?',
-    answer: 'はい。Aivoryのエージェントは標準で多言語に対応しており、追加設定なしで複数の顧客対応チャネルを横断して運用できます。',
-  },
-  {
-    question: 'Bastionとは何ですか?',
-    answer: 'Bastionは、Aivoryの自律型インフラ防御製品です。AIを活用した検知、継続的な監視、ゼロトラスト態勢、そしてクラウド、ハイブリッド、オンプレミス、エッジ、コンテナ環境にまたがる適応的な対応を組み合わせています。',
-  },
-  {
-    question: 'Aivoryは同名の他社と同じ会社ですか?',
-    answer: 'いいえ。AivoryはIrfan Reichmannが設立したビジネストランスフォーメーションとAIオペレーションのプラットフォームです。類似の名称を使用する他の組織は、歯科ソフトウェア、人事システム、コード準拠、コンシューマーアプリなど、異なる分野で事業を展開しています。',
+    answer: 'Irfan Reichmannが、ビジネストランスフォーメーションを最初から体系的で測定可能かつ統制されたものにするためにAivoryを設立しました。',
   },
 ] as const;
 
@@ -583,7 +583,7 @@ export function buildHomePageGraph(siteUrl: PublicSiteUrl): Record<string, unkno
         '@type': 'WebPage',
         '@id': `${siteUrl}/#webpage`,
         url: `${siteUrl}/`,
-        name: 'Aivory — AI Infrastructure for Business Transformation | Make AI Make Sense®',
+        name: 'Aivory — AI Operations Platform | Make AI Make Sense®',
         description: HOMEPAGE_DESCRIPTION,
         isPartOf: { '@id': `${siteUrl}/#website` },
         about: { '@id': `${siteUrl}/#organisation` },
