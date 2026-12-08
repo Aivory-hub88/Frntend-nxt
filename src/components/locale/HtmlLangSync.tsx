@@ -10,11 +10,8 @@ import { ALL_LOCALES } from "@/lib/localeAlternates";
  * reading headers() in the root layout, which would force every page in
  * the app into dynamic rendering just to fix this one attribute (see
  * lib/seo.ts's own note on why that trade was rejected for siteUrl
- * resolution). This syncs <html lang>/<html dir> client-side instead:
- * zero rendering-strategy cost, at the price of only taking effect after
- * hydration rather than being present in the raw HTML Googlebot fetches.
- * The hreflang tags each locale page already emits are the real signal
- * Google uses for language targeting; this fixes the secondary one.
+ * resolution). The raw HTML of the translated pages is corrected after the
+ * build by scripts/set-html-lang.mjs; this covers client-side navigation.
  */
 export function HtmlLangSync() {
   const pathname = usePathname();
