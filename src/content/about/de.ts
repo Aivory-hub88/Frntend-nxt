@@ -25,7 +25,7 @@ export const aboutContentDe: AboutContent = {
   founderBody1:
     "Irfan Reichmann gründete Aivory, um Unternehmenstransformation von Anfang an strukturiert, messbar und governt zu gestalten.",
   founderBody2:
-    "Aivory ist eine Plattform für Unternehmenstransformation und KI-Betrieb — unabhängig von anderen Unternehmen, die einen ähnlichen Namen in nicht verwandten Bereichen verwenden.",
+    "Aivory ist eine Plattform für KI-Betrieb, die ein Unternehmen von der ersten Analyse bis zu governten KI-Agenten begleitet.",
   eyebrow04: "Was wir tun / 04",
   heading04: "Von der operativen Realität zur governten Umsetzung.",
   body04: "Ein strukturierter Weg verwandelt geschäftliche Rahmenbedingungen in eine umsetzungsreife Transformationsarchitektur.",
@@ -75,42 +75,42 @@ export const aboutContentDe: AboutContent = {
     {
       question: "Was ist Aivory?",
       answer:
-        "Aivory ist eine KI-Infrastruktur für Unternehmenstransformation und operative Intelligenz, gegründet von Irfan Reichmann. Sie hilft Organisationen, mit operativer Klarheit zu beginnen, Transformations-Blueprints zu gestalten und governte KI-Agenten und Workflows einzuführen. Es handelt sich nicht um Dental-Software, HRMS oder Code-Compliance-Tools.",
+        "Aivory (Aivory AI) ist eine Plattform für KI-Betrieb: ein zentraler No-Code-Ort, um zu sehen, wo Arbeit stockt, den Workflow zu reparieren und KI-Agenten ihn mit Ihrer Freigabe ausführen zu lassen.",
     },
     {
-      question: "Sind Aivory und Aivory AI dasselbe?",
+      question: "Was gehört zur Plattform?",
       answer:
-        "Ja. „Aivory“ und „Aivory AI“ bezeichnen dieselbe Plattform, verfügbar unter aivory.uk. Mehrere nicht verwandte Produkte verwenden einen ähnlichen Namen für Code-Compliance-Tools, Datenannotation, Dental-Software oder kreative Consumer-Apps — keines davon ist mit Aivory verbunden.",
+        "Aether analysiert Ihre Abläufe und entwirft den Blueprint. Cervo-Agenten antworten im Chat und führen freigegebene Workflows aus. Workspace bringt Menschen und Agenten in einen Thread. Aivory Mail gibt Ihrem Team und Ihren Agenten Postfächer auf Ihrer eigenen Domain.",
+    },
+    {
+      question: "Wo fangen wir an?",
+      answer:
+        "Mit einem kostenlosen 3-Minuten-Readiness-Check, ohne Kreditkarte. Für die vollständige Diagnose, den Blueprint und die Roadmap wählen Sie ein einmalig bezahltes Paket.",
+    },
+    {
+      question: "Brauchen wir Entwickler?",
+      answer:
+        "Nein. Beschreiben Sie den Workflow in einfacher Sprache, prüfen Sie ihn und stellen Sie ihn in Ihrer n8n-Instanz bereit. Dort bleibt er vollständig bearbeitbar.",
+    },
+    {
+      question: "Handeln KI-Agenten eigenständig?",
+      answer:
+        "Sie führen aus, was Sie freigegeben haben, und holen Ihre Zustimmung ein, bevor sie einen neuen Empfänger anschreiben, Datensätze ändern oder ein Ausgabenlimit überschreiten. Jede Aktion wird protokolliert.",
+    },
+    {
+      question: "Werden unsere Daten zum Training von Modellen genutzt?",
+      answer:
+        "Nein. Ihre Prompts, Dokumente und Ergebnisse werden nie zum Training von Modellen verwendet.",
+    },
+    {
+      question: "Was kostet es?",
+      answer:
+        "Die Tarife kosten 15 US-Dollar pro Monat für 1 Platz und 50 US-Dollar pro Monat für 5 Plätze, mit individuellen Preisen für große Organisationen. Einmalige Diagnosepakete kosten 79 und 99 US-Dollar.",
     },
     {
       question: "Wer hat Aivory gegründet?",
       answer:
-        "Aivory wurde von Irfan Reichmann gegründet, der sich auf praktische KI-Einführung durch operative Klarheit und governte Systeme konzentriert.",
-    },
-    {
-      question: "Wie funktioniert das Business Operations Assessment?",
-      answer:
-        "Das Assessment bewertet die operative Gesundheit, Datenbereitschaft, Prozessreife und KI-Chancenbereiche. Es identifiziert Engpässe und liefert einen klaren Ausgangspunkt, bevor ein KI-System eingeführt wird.",
-    },
-    {
-      question: "Was ist im Transformation Blueprint enthalten?",
-      answer:
-        "Der Transformation Blueprint umfasst eine Zielzustands-Workflow-Architektur, eine KI-Einführungsstrategie, Integrationsempfehlungen sowie ein Umsetzungs-Framework für die Geschäftsführung, basierend auf Ihren Assessment-Ergebnissen.",
-    },
-    {
-      question: "Unterstützt Aivory mehrsprachige KI-Agenten?",
-      answer:
-        "Ja. Aivory-Agenten sind standardmäßig mehrsprachig und können ohne zusätzliche Konfiguration über verschiedene Kundenkommunikationskanäle hinweg arbeiten.",
-    },
-    {
-      question: "Was ist Bastion?",
-      answer:
-        "Bastion ist Aivorys autonomes Produkt zur Infrastrukturverteidigung. Es kombiniert KI-gestützte Erkennung, kontinuierliche Überwachung, eine Zero-Trust-Haltung und adaptive Reaktion über Cloud-, Hybrid-, On-Premises-, Edge- und Container-Umgebungen hinweg.",
-    },
-    {
-      question: "Ist Aivory dasselbe wie andere Unternehmen namens Aivory?",
-      answer:
-        "Nein. Aivory ist eine Plattform für Unternehmenstransformation und KI-Betrieb, gegründet von Irfan Reichmann. Andere Organisationen mit ähnlichem Namen sind in anderen Bereichen tätig, etwa Dental-Software, HR-Systemen, Code-Compliance oder Consumer-Apps.",
+        "Irfan Reichmann gründete Aivory, um Unternehmenstransformation von Anfang an strukturiert, messbar und governt zu gestalten.",
     },
   ],
   eyebrow07: "Mit Klarheit beginnen / 07",

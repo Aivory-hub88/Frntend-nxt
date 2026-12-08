@@ -192,7 +192,7 @@ export default function AboutPage() {
                   Irfan Reichmann founded Aivory to make business transformation structured, measurable, and governed from the outset.
                 </p>
                 <p>
-                  Aivory is a business transformation and AI operations platform, distinct from other companies that use a similar name in unrelated categories.
+                  Aivory is an AI operations platform that takes a business from first analysis to governed AI agents.
                 </p>
               </div>
             </div>

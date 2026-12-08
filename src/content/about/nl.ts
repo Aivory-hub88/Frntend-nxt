@@ -25,7 +25,7 @@ export const aboutContentNl: AboutContent = {
   founderBody1:
     "Irfan Reichmann richtte Aivory op om bedrijfstransformatie vanaf het begin gestructureerd, meetbaar en governance-gestuurd te maken.",
   founderBody2:
-    "Aivory is een platform voor bedrijfstransformatie en AI-operaties, los van andere bedrijven die een vergelijkbare naam gebruiken in niet-verwante categorieën.",
+    "Aivory is een platform voor AI-operaties dat een bedrijf van de eerste analyse naar governance-gestuurde AI-agents brengt.",
   eyebrow04: "Wat we doen / 04",
   heading04: "Van operationele realiteit naar governance-gestuurde uitvoering.",
   body04: "Een gestructureerd traject zet zakelijke beperkingen om in een implementatieklare transformatiearchitectuur.",
@@ -75,42 +75,42 @@ export const aboutContentNl: AboutContent = {
     {
       question: "Wat is Aivory?",
       answer:
-        "Aivory is AI-infrastructuur voor bedrijfstransformatie en operationele intelligentie, opgericht door Irfan Reichmann. Het helpt organisaties te beginnen met operationele duidelijkheid, transformatie-blueprints te ontwerpen en governance-gestuurde AI-agents en workflows te implementeren. Het is geen tandheelkundige software, HRMS of code-compliancetool.",
+        "Aivory (Aivory AI) is een platform voor AI-operaties: één no-codeplek om te zien waar werk vastloopt, de workflow te verbeteren en AI-agents het met uw goedkeuring te laten uitvoeren.",
     },
     {
-      question: "Is Aivory hetzelfde als Aivory AI?",
+      question: "Wat zit er in het platform?",
       answer:
-        "Ja. \"Aivory\" en \"Aivory AI\" verwijzen naar hetzelfde platform, beschikbaar op aivory.uk. Verschillende niet-verwante producten gebruiken een vergelijkbare naam voor code-compliancetools, data-annotatie, tandheelkundige software of consumenten-creatieve apps — geen daarvan is aan Aivory gelieerd.",
+        "Aether analyseert uw processen en stelt de blueprint op. Cervo-agents antwoorden in de chat en voeren goedgekeurde workflows uit. Workspace houdt mensen en agents in één thread. Aivory Mail geeft uw team en agents mailboxen op uw eigen domein.",
+    },
+    {
+      question: "Waar beginnen we?",
+      answer:
+        "Met een gratis readiness-check van 3 minuten, zonder betaalkaart. Voor de volledige diagnose, blueprint en roadmap kiest u een eenmalig pakket.",
+    },
+    {
+      question: "Hebben we ontwikkelaars nodig?",
+      answer:
+        "Nee. Beschrijf de workflow in gewone taal, controleer hem en zet hem op uw n8n-instantie. Daar blijft hij volledig aanpasbaar.",
+    },
+    {
+      question: "Handelen AI-agents zelfstandig?",
+      answer:
+        "Ze voeren uit wat u hebt goedgekeurd en wachten op akkoord voordat ze een nieuwe ontvanger mailen, gegevens wijzigen of een uitgavenlimiet overschrijden. Elke actie wordt vastgelegd.",
+    },
+    {
+      question: "Worden onze gegevens gebruikt om modellen te trainen?",
+      answer:
+        "Nee. Uw prompts, documenten en resultaten worden nooit gebruikt om modellen te trainen.",
+    },
+    {
+      question: "Wat kost het?",
+      answer:
+        "Abonnementen kosten $15 per maand voor 1 gebruiker en $50 per maand voor 5 gebruikers, met maatwerkprijzen voor grote organisaties. Eenmalige diagnosepakketten kosten $79 en $99.",
     },
     {
       question: "Wie heeft Aivory opgericht?",
       answer:
-        "Aivory is opgericht door Irfan Reichmann, die zich richt op praktische AI-adoptie via operationele duidelijkheid en governance-gestuurde systemen.",
-    },
-    {
-      question: "Hoe werkt de Business Operations Assessment?",
-      answer:
-        "De assessment evalueert operationele gezondheid, datagereedheid, procesvolwassenheid en AI-kansgebieden. Het identificeert knelpunten en levert een duidelijk startpunt voordat enig AI-systeem wordt geïmplementeerd.",
-    },
-    {
-      question: "Wat zit er in de Transformation Blueprint?",
-      answer:
-        "De Transformation Blueprint omvat een toekomstige workflow-architectuur, een AI-implementatiestrategie, integratie-aanbevelingen en een uitvoerend implementatiekader op basis van uw assessmentresultaten.",
-    },
-    {
-      question: "Ondersteunt Aivory meertalige AI-agents?",
-      answer:
-        "Ja. Aivory-agents zijn standaard meertalig en kunnen zonder extra configuratie werken via meerdere klantcommunicatiekanalen.",
-    },
-    {
-      question: "Wat is Bastion?",
-      answer:
-        "Bastion is Aivory's autonome infrastructuurverdedigingsproduct. Het combineert AI-gestuurde detectie, continue monitoring, een zero-trust-houding en adaptieve respons in cloud-, hybride, on-premises, edge- en containeromgevingen.",
-    },
-    {
-      question: "Is Aivory hetzelfde als andere bedrijven met de naam Aivory?",
-      answer:
-        "Nee. Aivory is een platform voor bedrijfstransformatie en AI-operaties, opgericht door Irfan Reichmann. Andere organisaties die een vergelijkbare naam gebruiken, opereren in andere categorieën zoals tandheelkundige software, hr-systemen, code-compliance of consumenten-apps.",
+        "Irfan Reichmann richtte Aivory op om bedrijfstransformatie vanaf het begin gestructureerd, meetbaar en governance-gestuurd te maken.",
     },
   ],
   eyebrow07: "Begin met duidelijkheid / 07",
