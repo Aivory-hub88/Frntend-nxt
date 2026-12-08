@@ -56,6 +56,7 @@ export const PAYMENT_CONFIG: PaymentConfig = {
   snapshotPrice: requirePrice(PRODUCT_IDS.DEEP_DIAGNOSTIC),
   blueprintPrice: requirePrice(PRODUCT_IDS.BLUEPRINT),
   fullStackPrice: requirePrice(PRODUCT_IDS.FULL_STACK),
+  starterPrice: requirePrice(PRODUCT_IDS.STARTER),
   // Subscription prices — sourced from pricing.ts
   operationalPrice: requirePrice(PRODUCT_IDS.OPERATIONAL),
   businessPrice: requirePrice(PRODUCT_IDS.BUSINESS),
@@ -208,6 +209,7 @@ function getPaymentCatalogDefinitions(): CatalogProductDefinition[] {
     { id: PAYMENT_CONFIG.products.SNAPSHOT, price: PAYMENT_CONFIG.snapshotPrice },
     { id: PAYMENT_CONFIG.products.BLUEPRINT, price: PAYMENT_CONFIG.blueprintPrice },
     { id: PAYMENT_CONFIG.products.FULL_STACK, price: PAYMENT_CONFIG.fullStackPrice },
+    { id: PAYMENT_CONFIG.products.STARTER, price: PAYMENT_CONFIG.starterPrice },
     { id: PAYMENT_CONFIG.products.OPERATIONAL, price: PAYMENT_CONFIG.operationalPrice },
     { id: PAYMENT_CONFIG.products.BUSINESS, price: PAYMENT_CONFIG.businessPrice },
     { id: PAYMENT_CONFIG.products.OPERATIONAL_ANNUAL, price: PAYMENT_CONFIG.operationalAnnualPrice },
@@ -1073,7 +1075,7 @@ export async function openPaymentModal(product: string | number): Promise<void> 
   } else if (product === PAYMENT_CONFIG.products.FULL_STACK) {
     currentPaymentAmount = PAYMENT_CONFIG.fullStackPrice;
   } else if (product === PAYMENT_CONFIG.products.STARTER) {
-    currentPaymentAmount = getProductPrice(PRODUCT_IDS.STARTER) as number;
+    currentPaymentAmount = PAYMENT_CONFIG.starterPrice;
   } else if (product === PAYMENT_CONFIG.products.OPERATIONAL) {
     currentPaymentAmount = PAYMENT_CONFIG.operationalPrice;
   } else if (product === PAYMENT_CONFIG.products.BUSINESS) {
