@@ -9,7 +9,7 @@ import GrainBanner, { PALETTES } from '@/components/home/landing/GrainBanner';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Aivory Workspace — One Room for People & AI Agents | Aivory',
+  title: 'Aivory Workspace — One Room for People & AI Agents',
   description:
     'A shared operational workspace where people and AI agents collaborate in the same thread. Mention @people or @agents, approve actions, and keep one audit record.',
   alternates: { canonical: '/product/workspace' },

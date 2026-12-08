@@ -10,7 +10,7 @@ import WorkflowBuilderDemo from '@/components/home/landing/WorkflowBuilderDemo';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Workflow & Console — No-Code Automation | Aivory',
+  title: 'Workflow & Console — No-Code Automation',
   description:
     'Describe workflows in plain language, deploy to n8n, connect 100+ business apps, and monitor governed AI runs from the Operations Console.',
   alternates: { canonical: '/product/workflow' },

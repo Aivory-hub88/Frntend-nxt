@@ -7,7 +7,7 @@ import { ProductHubGrid } from '@/components/product/ProductHubGrid';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
-  title: 'AI Operations Platform — Product Categories | Aivory',
+  title: 'AI Operations Platform — Product Categories',
   description:
     'Explore the Aivory suite by category: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Tech Lab, and Aivory Institute.',
   alternates: {
