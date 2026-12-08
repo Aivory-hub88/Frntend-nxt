@@ -8,7 +8,7 @@ import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import LandingCta from '@/components/home/landing/LandingCta';
 
 export const metadata: Metadata = {
-  title: 'Aivory Mail — Private Team Email Without the Per-Seat Tax | Aivory',
+  title: 'Aivory Mail — Private Team Email Without the Per-Seat Tax',
   description:
     '15 smart, private business mailboxes on your own domain for $15 a year — with guided domain setup, optional $5/month shared AI assistant, open BYOA (MCP), and zero-access encryption.',
   alternates: { canonical: '/product/mail' },

@@ -7,7 +7,7 @@ import { ProductTechLabGrid } from '@/components/product/ProductTechLabGrid';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
-  title: 'Aivory Tech Lab — Custom AI Engineering & Advisory | Aivory',
+  title: 'Aivory Tech Lab — Custom AI Engineering & Advisory',
   description:
     'Engineering Studio, AI Strategy Consultation, Custom AI Development, Corporate Training, and Enterprise Advisory built alongside your team.',
   alternates: { canonical: '/product/tech-lab' },

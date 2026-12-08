@@ -9,7 +9,7 @@ import ImpactStudiesSection from '@/components/home/landing/ImpactStudiesSection
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Strategy & Diagnostic — Aivory Aether | Aivory',
+  title: 'Strategy & Diagnostic — Aivory Aether',
   description:
     'Assess operational maturity across 6 dimensions, rank bottlenecks, and turn insights into an executable AI transformation blueprint and roadmap.',
   alternates: { canonical: '/product/strategy' },

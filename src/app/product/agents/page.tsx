@@ -9,7 +9,7 @@ import GrainBanner, { PALETTES } from '@/components/home/landing/GrainBanner';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Cervo AI Agents — Autonomous Business Teammates | Aivory',
+  title: 'Cervo AI Agents — Autonomous Business Teammates',
   description:
     'Deploy governed AI agents across WhatsApp, Slack, Email, and your CRM. Generalist, Ticket Ops, Leads Qualifier, and role-based agents.',
   alternates: { canonical: '/product/agents' },
