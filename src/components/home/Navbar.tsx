@@ -116,7 +116,11 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   // "Sign in" + solid "Dashboard" on the right. Light pages (home, templates)
   // get dark type and, once scrolled, a frosted white bar; dark pages keep
   // white type over a dark wash.
-  const isProductRoute = pathname === '/product' || pathname.startsWith('/product/');
+  // /samples shares the product pages' light hero, so it gets the same dark-type navbar.
+  const isProductRoute =
+    pathname === '/product' ||
+    pathname.startsWith('/product/') ||
+    pathname === '/samples';
   const lightPage =
     pathname === '/' ||
     pathname === '/enterprise' ||
