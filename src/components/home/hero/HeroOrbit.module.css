@@ -21,10 +21,10 @@
      with a soft top mist so the dark navbar and headline stay crisp. */
   background:
     linear-gradient(180deg,
-      rgba(255, 255, 255, 0.48) 0%,
-      rgba(255, 255, 255, 0.34) 60%,
-      rgba(255, 255, 255, 0.18) 100%),
-    url('/landing/hero-landscape-final.jpg?v=4') center 70% / cover no-repeat,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.14) 55%,
+      rgba(255, 255, 255, 0.06) 100%),
+    url('/landing/hero-landscape-nb3.webp') center center / cover no-repeat,
     #fff;
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65);
 }
