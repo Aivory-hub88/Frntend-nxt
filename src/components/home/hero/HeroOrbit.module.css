@@ -23,9 +23,11 @@
     linear-gradient(180deg,
       rgba(255, 255, 255, 0.88) 0%,
       rgba(255, 255, 255, 0.72) 10%,
-      rgba(255, 255, 255, 0.32) 26%,
-      rgba(255, 255, 255, 0.08) 55%,
-      rgba(255, 255, 255, 0.04) 100%),
+      rgba(255, 255, 255, 0.28) 26%,
+      rgba(255, 255, 255, 0.14) 42%,
+      rgba(246, 244, 255, 0.44) 60%,
+      rgba(250, 248, 255, 0.34) 78%,
+      rgba(255, 255, 255, 0.18) 100%),
     url('/landing/hero-landscape-nb3.webp') center center / cover no-repeat,
     #fff;
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65);
