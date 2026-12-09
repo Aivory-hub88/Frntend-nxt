@@ -166,53 +166,52 @@ export default function SampleViewer({ report }: { report: SampleReport }) {
       </header>
 
       <div className={s.doc}>
-        {/* 1. Cover */}
-        <section className={`${s.page} ${s.coverBg}`} aria-label="Cover" data-page="1">
-          <div className={s.in}>
-            <div className={s.coverTop}>
-              <span>www.aivory.uk</span>
-              <span className={s.coverTag}>
-                <i aria-hidden="true">&rarr;</i>Make AI make sense&reg;
-              </span>
-            </div>
-            <div className={s.coverMid}>
-              <h1 className={s.coverTitle}>BUSINESS OPERATION ASSESSMENT REPORT</h1>
-              <div className={s.coverRule} />
-              <div className={s.coverCompany}>{report.company}</div>
-              <div className={s.coverDate}>{report.date}</div>
-              <div className={s.coverSample}>Sample &middot; Illustrative data</div>
-            </div>
-            <img className={s.coverMark} src="/aivory-wordmark.svg" alt="Aivory" width={140} height={24} />
+        {/* 1. Cover: real assets and positions from the report generator */}
+        <section className={`${s.page} ${s.noMark}`} aria-label="Cover" data-page="1">
+          <div className={`${s.mm} ${s.coverFront}`}>
+            <span className={s.cvWww}>www.aivory.uk</span>
+            <img className={s.cvRights} src="/samples/report/cover-strip-rights.png" alt="" />
+            <svg className={s.cvArrow} viewBox="0 0 5.8 5.8" fill="none" stroke="#fff" strokeWidth="0.22" aria-hidden="true">
+              <circle cx="2.9" cy="2.9" r="2.9" />
+              <path d="M1.6 2.9H4.2M2.95 1.95L4.2 2.9L2.95 3.85" />
+            </svg>
+            <span className={s.cvTag}>Make AI make sense&reg;</span>
+            <h1 className={s.cvTitle}>{'BUSINESS OPERATION\nASSESSMENT\nREPORT'}</h1>
+            <div className={s.cvRule} />
+            <span className={s.cvCompany}>{report.company}</span>
+            <span className={s.cvDate}>{report.date}</span>
+            <img className={s.cvWordmark} src="/samples/report/cover-wordmark.png" alt="Aivory" />
+            <img className={s.cvLabs} src="/samples/report/cover-strip-labs.png" alt="" />
           </div>
         </section>
 
-        {/* 2. Note from Aivory */}
+        {/* 2. Note from Aivory (editorialSpread) */}
         <section className={`${s.page} ${s.noteBg}`} aria-label="A note from Aivory" data-page="2">
-          <div className={s.in}>
-            <div className={s.noteEyebrow}>A note from Aivory</div>
-            <h2 className={s.noteH}>Dear {report.company},</h2>
-            <p className={s.noteP}>
-              Thank you for completing the Business Operations Analysis. What follows is a diagnostic of where{' '}
-              {report.company} stands today: not a generic scorecard, but a reading of your own answers, your goals,
-              your constraints, and the gap between where you are and where you&rsquo;re aiming to be.
-            </p>
-            <p className={s.noteP}>
-              The findings point to a clear starting point: {report.firstMove}, alongside the financial case and a
-              sequenced plan to act on it. Every number that follows traces back to what you told us.
-            </p>
-            <div className={s.noteSign}>Warmly, The Aivory Team</div>
-            <img className={s.noteMark} src="/aivory-wordmark.svg" alt="Aivory" width={100} height={14} />
-            <div className={s.notePowered}>Powered by Aivory Aether</div>
-            <div className={s.noteScore}>
-              <div>
-                <small>Composite operational health score</small>
-                <b>{score}</b>
-              </div>
-              <div>
-                <small>Maturity level</small>
-                <b>{band.name}</b>
+          <div className={s.mm}>
+            <span className={s.ntEyebrow}>A note from Aivory</span>
+            <span className={s.ntHello}>Dear {report.company},</span>
+            <div className={s.ntBody}>
+              <p>
+                Thank you for completing the Business Operations Analysis. What follows is a diagnostic of where{' '}
+                {report.company} stands today: not a generic scorecard, but a reading of your own answers, your goals,
+                your constraints, and the gap between where you are and where you&rsquo;re aiming to be.
+              </p>
+              <p>
+                The findings point to a clear starting point: {report.firstMove}, alongside the financial case and a
+                sequenced plan to act on it. Every number that follows traces back to what you told us.
+              </p>
+              <div className={s.ntSign}>Warmly, The Aivory Team</div>
+              <img className={s.ntSig} src="/samples/report/signature-white.png" alt="Aivory" />
+              <div className={s.ntPowered}>
+                <span>POWERED BY</span>
+                <img src="/samples/report/aether-white.png" alt="Aivory Aether" />
               </div>
             </div>
+            <div className={s.ntLine} />
+            <span className={s.ntLbl} style={{ left: 'calc(var(--mm) * 18)' }}>Composite operational health score</span>
+            <span className={s.ntVal} style={{ left: 'calc(var(--mm) * 18)' }}>{score}</span>
+            <span className={s.ntLblR}>Maturity level</span>
+            <span className={s.ntValR}>{band.name}</span>
           </div>
         </section>
 
@@ -445,17 +444,22 @@ export default function SampleViewer({ report }: { report: SampleReport }) {
               None of this requires a leap of faith. The next step is simply to turn this diagnostic into a deployment
               plan and begin reclaiming the manual hours this analysis identified.
             </p>
-            <div className={s.noteSign} style={{ color: '#5e9a6a' }}>
+            <div className={s.keyline} style={{ color: '#5e9a6a', marginTop: '3cqw' }}>
               Warmly, The Aivory Team
+            </div>
+            <img className={s.endSig} src="/samples/report/signature-dark.png" alt="Aivory" />
+            <div className={s.endPowered}>
+              <span>POWERED BY</span>
+              <img src="/samples/report/aether-dark.png" alt="Aivory Aether" />
             </div>
             <Foot />
           </div>
         </section>
 
         {/* 15. Back cover */}
-        <section className={`${s.page} ${s.coverBg}`} aria-label="Back cover" data-page="15">
-          <div className={s.in}>
-            <img className={s.backMark} src="/aivory-wordmark.svg" alt="Aivory" width={160} height={26} />
+        <section className={`${s.page} ${s.noMark}`} aria-label="Back cover" data-page="15">
+          <div className={`${s.mm} ${s.coverBack}`}>
+            <img className={s.cvLockup} src="/samples/report/cover-back-lockup.png" alt="Aivory Tech Lab" />
           </div>
         </section>
       </div>
