@@ -10,6 +10,7 @@ import {
   weakest,
   type SampleReport,
 } from '@/lib/sampleReports';
+import AeGlyph from '@/components/home/landing/AeGlyph';
 import ProtectedDocument from './ProtectedDocument';
 import s from './samples.module.css';
 
@@ -78,7 +79,7 @@ function LockedPage({
   shape: 'list' | 'kpis' | 'table' | 'cards';
 }) {
   return (
-    <section className={s.page} aria-label={`${title} (locked in the sample)`} data-page={page} id={`p-${id}`}>
+    <section className={s.page} aria-label={`${title} (locked in this example)`} data-page={page} id={`p-${id}`}>
       <div className={s.in}>
         <div className={s.sec}>{title}</div>
         {/* Skeleton only: no real copy for locked pages is ever sent to the browser. */}
@@ -158,7 +159,11 @@ export default function SampleViewer({ report }: { report: SampleReport }) {
           <Link href="/" aria-label="Aivory home">
             <img className={s.wordmark} src="/aivory-wordmark.svg" alt="Aivory" width={92} height={16} />
           </Link>
-          <span className={s.badge}>Sample &middot; Illustrative data</span>
+          <span className={s.sectorChip}>
+            <AeGlyph name={report.glyph} className={s.sectorIconSm} />
+            {report.sector}
+          </span>
+          <span className={s.badge}>Use case example</span>
         </div>
         <Link className={s.barCta} href={CTA_HREF}>
           Check my business
@@ -465,7 +470,7 @@ export default function SampleViewer({ report }: { report: SampleReport }) {
       </div>
 
       <div className={s.float}>
-        <span className={s.floatText}>This is a sample. Get the full report for your business.</span>
+        <span className={s.floatText}>This is a use case example. Get the full report for your business.</span>
         <Link className={s.floatCta} href={CTA_HREF}>
           Check my business
         </Link>

@@ -1,5 +1,5 @@
 /**
- * Fixture data for the public sample reports (/samples).
+ * Fixture data for the public use case examples (/samples).
  *
  * The structure mirrors the real "Business Operation Assessment Report" that
  * the Diagnostic produces (cover, note, contents, executive summary,
@@ -45,6 +45,8 @@ export interface SampleReport {
   slug: string;
   company: string;
   sector: 'Logistics' | 'Finance' | 'Mining';
+  /** AeGlyph name for the category icon. */
+  glyph: 'logistics' | 'finance' | 'mining';
   tagline: string;
   team: string;
   /** Cover date, dd mm yy like the real report. */
@@ -92,6 +94,7 @@ export const SAMPLE_REPORTS: SampleReport[] = [
     slug: 'tidewater-freight-ltd',
     company: 'Tidewater Freight Ltd',
     sector: 'Logistics',
+    glyph: 'logistics',
     tagline: 'Regional freight forwarder with a 45-person operations team.',
     team: '45-person operations team',
     date: '09 12 26',
@@ -167,6 +170,7 @@ export const SAMPLE_REPORTS: SampleReport[] = [
     slug: 'clearbridge-finance-llc',
     company: 'Clearbridge Finance LLC',
     sector: 'Finance',
+    glyph: 'finance',
     tagline: 'Mid-market lender with a 60-person back office.',
     team: '60-person back-office team',
     date: '09 12 26',
@@ -242,6 +246,7 @@ export const SAMPLE_REPORTS: SampleReport[] = [
     slug: 'redstone-ridge-mining-ltd',
     company: 'Redstone Ridge Mining Ltd',
     sector: 'Mining',
+    glyph: 'mining',
     tagline: 'Open-pit operator with 120 people across site and head office.',
     team: '120-person site and head-office team',
     date: '09 12 26',
