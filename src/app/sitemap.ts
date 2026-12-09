@@ -31,6 +31,7 @@ const STATIC_ROUTES: Array<{
   { path: "/product/institute", changeFrequency: "monthly", priority: 0.8 },
   { path: "/careers", changeFrequency: "daily", priority: 0.8 },
   { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/why-aivory", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/bastion", changeFrequency: "monthly", priority: 0.7 },
   { path: "/company", changeFrequency: "monthly", priority: 0.6 },
