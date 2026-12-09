@@ -8,6 +8,7 @@ import { OPEN_PREFERENCES_EVENT } from '@/lib/consent';
 
 const platformLinks = [
   { label: 'Documentation', href: '/product' },
+  { label: 'Why Aivory', href: '/why-aivory' },
   { label: 'Security', href: '/enterprise#governance' },
   { label: 'Impact Studies', href: '/#sample-report' },
   { label: 'Enterprise', href: '/enterprise' },

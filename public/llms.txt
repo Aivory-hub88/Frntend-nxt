@@ -18,6 +18,7 @@ The canonical source of truth for the Aivory AI brand is https://aivory.uk
 
 ## Company
 
+- [Why Aivory](https://aivory.uk/why-aivory): Why businesses choose Aivory — operations-first assessment, governed workflows, zero lock-in on n8n.
 - [About](https://aivory.uk/about): Company background, mission and founder Irfan Reichmann.
 - [Company](https://aivory.uk/company): Corporate information.
 - [Careers](https://aivory.uk/careers): Open positions.

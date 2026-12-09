@@ -96,9 +96,14 @@ export default function InvestorRelationsPage() {
             <section className="space-y-5">
               <SectionTitle>For legitimate investor inquiries</SectionTitle>
               <p className={leadClass}>
-                If you are an institutional investor or fund and wish to open a
-                conversation about Aivory&apos;s future, we are open to hearing from the
-                right partners at the right time.
+                If you are an institutional investor, a fund or a strategic partner
+                and wish to open a conversation about Aivory&apos;s future, we are open to
+                hearing from the right partners at the right time. To see what we build
+                and why customers choose us, read{" "}
+                <a href="/why-aivory" className={linkClass}>
+                  Why Aivory
+                </a>
+                .
               </p>
               <p className={leadClass}>
                 Reach us at{" "}
