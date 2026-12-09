@@ -127,6 +127,23 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
   const ink = lightPage ? 'text-[#0f1f26]' : 'text-white';
   const navLinkClass = `${ink} px-2.5 py-2 text-[14px] font-normal no-underline opacity-90 hover:opacity-100 transition-opacity duration-200`;
   const outlineBtn = `${lightPage ? 'border-[#0f1f26] text-[#0f1f26] hover:bg-[#0f1f26]/[0.06]' : 'border-white/80 text-white hover:bg-white/10'} inline-flex items-center h-9 rounded-full border px-[18px] text-[14px] font-medium transition-colors duration-200 cursor-pointer bg-transparent`;
+  const dropdownGlassStyle = lightPage
+    ? {
+        background:
+          'linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%), linear-gradient(315deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 38%), rgba(255, 255, 255, 0.42)',
+        WebkitBackdropFilter: 'blur(26px) saturate(190%)',
+        backdropFilter: 'blur(26px) saturate(190%)',
+        boxShadow:
+          'inset 0 1px 0.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(255, 255, 255, 0.4), inset 1px 0 1px rgba(255, 255, 255, 0.35), inset -1px 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(15, 31, 38, 0.07), 0 24px 48px -20px rgba(15, 31, 38, 0.32), 0 8px 16px -10px rgba(15, 31, 38, 0.18)',
+      }
+    : {
+        background:
+          'linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%), rgba(11, 20, 26, 0.58)',
+        WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+        backdropFilter: 'blur(26px) saturate(180%)',
+        boxShadow:
+          'inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 48px -20px rgba(0, 0, 0, 0.55)',
+      };
   const manrope = { fontFamily: "var(--font-manrope), 'Manrope', sans-serif" };
 
   const NAV_LINKS = [
@@ -216,25 +233,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                       className={`w-[1020px] max-w-[calc(100vw-48px)] max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain rounded-[24px] p-5 ${
                         lightPage ? 'text-[#0f1f26]' : 'text-white'
                       }`}
-                      style={
-                        lightPage
-                          ? {
-                              background:
-                                'linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45) 45%), rgba(255, 255, 255, 0.72)',
-                              WebkitBackdropFilter: 'blur(28px) saturate(190%)',
-                              backdropFilter: 'blur(28px) saturate(190%)',
-                              boxShadow:
-                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(15, 31, 38, 0.08), 0 28px 56px -20px rgba(15, 31, 38, 0.28)',
-                            }
-                          : {
-                              background:
-                                'linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%), rgba(11, 20, 26, 0.82)',
-                              WebkitBackdropFilter: 'blur(28px) saturate(180%)',
-                              backdropFilter: 'blur(28px) saturate(180%)',
-                              boxShadow:
-                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 28px 56px -20px rgba(0, 0, 0, 0.65)',
-                            }
-                      }
+                      style={dropdownGlassStyle}
                     >
                       <div className="grid grid-cols-12 gap-6">
                         {/* Left Overview Column */}
@@ -373,25 +372,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                       className={`w-[252px] rounded-[20px] p-1.5 ${
                         lightPage ? 'text-[#0f1f26]' : 'text-white'
                       }`}
-                      style={
-                        lightPage
-                          ? {
-                              background:
-                                'linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%), linear-gradient(315deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 38%), rgba(255, 255, 255, 0.42)',
-                              WebkitBackdropFilter: 'blur(26px) saturate(190%)',
-                              backdropFilter: 'blur(26px) saturate(190%)',
-                              boxShadow:
-                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(255, 255, 255, 0.4), inset 1px 0 1px rgba(255, 255, 255, 0.35), inset -1px 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(15, 31, 38, 0.07), 0 24px 48px -20px rgba(15, 31, 38, 0.32), 0 8px 16px -10px rgba(15, 31, 38, 0.18)',
-                            }
-                          : {
-                              background:
-                                'linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%), rgba(11, 20, 26, 0.58)',
-                              WebkitBackdropFilter: 'blur(26px) saturate(180%)',
-                              backdropFilter: 'blur(26px) saturate(180%)',
-                              boxShadow:
-                                'inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 48px -20px rgba(0, 0, 0, 0.55)',
-                            }
-                      }
+                      style={dropdownGlassStyle}
                     >
                       {ALL_LOCALES.map((loc) => (
                         <Link
