@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const report = getSampleReport(slug);
   if (!report) return {};
-  const title = `Sample Business Operation Assessment Report: ${report.company} (${report.sector})`;
-  const description = `A sample Business Operation Assessment Report for a ${report.sector.toLowerCase()} company. Illustrative data.`;
+  const title = `${report.company}: Business Operation Assessment Report (Use Case Example)`;
+  const description = `A use case example of the Aivory Business Operation Assessment Report for a ${report.sector.toLowerCase()} company.`;
   return {
     title,
     description,

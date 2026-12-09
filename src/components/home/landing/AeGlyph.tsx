@@ -467,6 +467,30 @@ const GLYPHS = {
       </>
     ),
   },
+  // Use-case category icons (samples): logistics truck, mining ridge with a gem.
+  logistics: {
+    tone: 'blue',
+    art: (
+      <>
+        <rect x="6" y="13" width="23" height="19" rx="3.500" fill="#ffc83d" />
+        <path d="M27 19h8.500l6 6.500V32a2.500 2.500 0 0 1-2.500 2.500H27z" fill={W} fillOpacity=".95" />
+        <circle cx="16" cy="35" r="4.800" fill="#1e2a44" />
+        <circle cx="16" cy="35" r="1.700" fill={W} />
+        <circle cx="35" cy="35" r="4.800" fill="#1e2a44" />
+        <circle cx="35" cy="35" r="1.700" fill={W} />
+      </>
+    ),
+  },
+  mining: {
+    tone: 'ink',
+    art: (
+      <>
+        <path d="M22 39L33.500 17 45 39z" fill="#ffc83d" />
+        <path d="M3 39L18 11l15 28z" fill={W} fillOpacity=".94" />
+        <path d="M34 27.500l4.500 4.500-4.500 6.500-4.500-6.500z" fill="#6cc4ff" />
+      </>
+    ),
+  },
 } as const;
 
 export type GlyphName = keyof typeof GLYPHS;
