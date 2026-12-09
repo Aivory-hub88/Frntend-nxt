@@ -2753,6 +2753,77 @@
   align-items: center;
 }
 
+.wiImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* "Officially integrated with n8n" badge, links to the n8n.io listing (backlink). */
+.n8nBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 8px 20px -8px rgba(20, 30, 60, 0.14);
+  color: var(--ios-label);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.n8nBadge:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 12px 24px -8px rgba(20, 30, 60, 0.2);
+}
+
+.n8nBadge:focus-visible {
+  outline: 2px solid #ea4b71;
+  outline-offset: 2px;
+}
+
+.n8nBadgeCheck {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.n8nBadgeCheck circle {
+  fill: #17c270;
+}
+
+.n8nBadgeCheck path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.n8nLogo {
+  flex: none;
+  height: 14px;
+  width: auto;
+  color: #ea4b71;
+}
+
+@media (max-width: 480px) {
+  .n8nBadge {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+}
+
 .wn {
   width: min(300px, 100%);
   min-height: 58px;
