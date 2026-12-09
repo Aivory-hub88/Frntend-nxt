@@ -194,7 +194,7 @@ export default function ImpactStudiesSection() {
 
               <div className={s.row}>
                 <LandingCta href="/free-diagnostic" signupLocation="impact_studies">Check my business</LandingCta>
-                <LandingCta ghost external href="https://book.aivory.uk/book/aivory-call">
+                <LandingCta ghost external href="/samples">
                   Walk through a live sample
                 </LandingCta>
               </div>
