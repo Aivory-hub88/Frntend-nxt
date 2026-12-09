@@ -160,6 +160,8 @@ export function createOrganization(siteUrl: PublicSiteUrl) {
       'Operational Clarity',
     ],
     sameAs: [
+      'https://aivorymail.com',
+      'https://mail.aivory.uk',
       'https://www.linkedin.com/company/aivoryai/',
       'https://www.producthunt.com/products/aivory-ai',
       'https://www.saashub.com/aivory',

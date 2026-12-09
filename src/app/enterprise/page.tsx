@@ -4,7 +4,7 @@ import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const TITLE = 'Enterprise AI Operations';
 const DESCRIPTION =
-  'AI operations for the enterprise: governed AI agents, approval gates, role-based permissions, audit trails, MCP and A2A integrations, and n8n workflow deployment.';
+  'AI operations for the enterprise: governed AI agents, approval gates, role-based access, audit trails, MCP/A2A integrations, and n8n automation.';
 
 export const metadata: Metadata = {
   title: TITLE,

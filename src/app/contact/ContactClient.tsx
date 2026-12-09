@@ -157,6 +157,39 @@ export default function ContactClient() {
               )}
             </div>
           </div>
+
+          <div className="mt-20 grid gap-10 border-t border-black/25 pt-12 md:grid-cols-3">
+            <div>
+              <p className={eyebrow}>Global Coverage</p>
+              <h2 className="mt-4 text-[20px] font-light tracking-[-0.02em] text-[#11110f]">
+                Serving teams worldwide
+              </h2>
+              <p className={`${body} mt-3`}>
+                Aivory works with leadership and operations teams across the United Kingdom, Europe, the United States,
+                the Middle East (UAE), Singapore, Indonesia, Japan, and Australia &amp; New Zealand.
+              </p>
+            </div>
+            <div>
+              <p className={eyebrow}>What we help with</p>
+              <h2 className="mt-4 text-[20px] font-light tracking-[-0.02em] text-[#11110f]">
+                From diagnostic to governed AI
+              </h2>
+              <p className={`${body} mt-3`}>
+                Ask us about AI readiness diagnostics, Transformation Blueprints, Cervo AI agents, workflow automation
+                with approval gates, Bastion infrastructure defence, or Aivory Mail for your domain.
+              </p>
+            </div>
+            <div>
+              <p className={eyebrow}>Direct channels</p>
+              <h2 className="mt-4 text-[20px] font-light tracking-[-0.02em] text-[#11110f]">
+                Fastest ways to reach Aivory
+              </h2>
+              <p className={`${body} mt-3`}>
+                Email <span className="font-normal text-[#11110f]">hello@aivory.uk</span> for partnerships and enterprise
+                architecture reviews, or start with a free diagnostic before booking a call with our team.
+              </p>
+            </div>
+          </div>
         </section>
       </main>
 
