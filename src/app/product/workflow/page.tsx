@@ -116,7 +116,16 @@ export default function ProductWorkflowPage() {
               </h2>
               <p className="mt-4 text-[16px] font-light leading-[1.7] text-[#0f1f26]/70">
                 Say it, and it builds. Describe a trigger, AI reasoning step, and human approval
-                gate in plain English — then deploy straight to your n8n instance with zero lock-in.
+                gate in plain English — then deploy straight to your n8n instance with zero lock-in. Aivory is also a{' '}
+                <a
+                  href="https://n8n.io/integrations/aivory/"
+                  target="_blank"
+                  rel="noopener"
+                  className="underline decoration-[#0f1f26]/30 underline-offset-4 hover:decoration-[#0f1f26]"
+                >
+                  verified node on n8n
+                </a>
+                .
               </p>
             </div>
             <WorkflowBuilderDemo />

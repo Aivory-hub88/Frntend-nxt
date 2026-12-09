@@ -137,6 +137,16 @@ export default function Footer({ landingAmbient = false }: FooterProps) {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <a
+                      href="https://n8n.io/integrations/aivory/"
+                      target="_blank"
+                      rel="noopener"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      n8n Integration
+                    </a>
+                  </li>
                 </ul>
               </div>
 
