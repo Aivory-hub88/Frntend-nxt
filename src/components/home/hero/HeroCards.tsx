@@ -150,18 +150,9 @@ const UiApproval = () => (
   </div>
 );
 
-/** Aivory Mail: app mark over a pure SVG geometric lattice (no stray hex text in the DOM). */
+/** Aivory Mail: app mark on the light glass card surface. */
 const UiMail = () => (
   <div className={styles.mail} aria-hidden="true">
-    <svg viewBox="0 0 196 196" width="196" height="196" className="absolute inset-0 opacity-25">
-      <defs>
-        <pattern id="mail-grid" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1" fill="#ffffff" />
-          <rect x="6" y="1.5" width="5" height="1" rx="0.5" fill="#ffffff" opacity="0.55" />
-        </pattern>
-      </defs>
-      <rect width="196" height="196" fill="url(#mail-grid)" />
-    </svg>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src="/integrations/icons/aivory-mail.svg?v=2" alt="" width={92} height={92} loading="lazy" decoding="async" />
   </div>
@@ -306,13 +297,13 @@ export const HERO_CARDS: CardDef[] = [
   {
     id: 'mail',
     href: '#cervo-inbox',
-    title: 'Every agent, its own inbox',
+    title: 'Private Business Email',
     support: 'Use your mailbox, or give each agent its own with Aivory Mail.',
-    classes: ['ui'],
+    classes: ['ui', 'uiLight'],
     body: () => (
       <>
         <UiMail />
-        {uiCap('Every agent, its own inbox')}
+        {uiCap('Private Business Email')}
       </>
     ),
   },
