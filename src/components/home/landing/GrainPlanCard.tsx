@@ -212,7 +212,7 @@ export function GrainPlanCard({
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-10 -z-20 scale-110 bg-cover bg-center blur-[80px] saturate-[1.35] brightness-[1.32]"
-          style={{ backgroundImage: "url('/images/hero-new/hero-surreal-bg-v2.webp')" }}
+          style={{ backgroundImage: "url('/images/hero-new/card-glass-bg-v3.jpg')" }}
         />
         <div
           aria-hidden="true"

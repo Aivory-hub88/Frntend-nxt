@@ -340,7 +340,7 @@
   inset: -96px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 48% / cover no-repeat;
+  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 48% / cover no-repeat;
   filter: blur(90px) saturate(1.35) brightness(1.34);
   transform: scale(1.12);
 }
@@ -1522,7 +1522,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 45% / cover no-repeat;
+  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 45% / cover no-repeat;
   filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
@@ -1772,7 +1772,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
+  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 50% / cover no-repeat;
   filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
@@ -2288,7 +2288,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
+  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 50% / cover no-repeat;
   filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
@@ -2968,7 +2968,7 @@
   content: '';
   position: absolute;
   inset: -72px;
-  background-image: url('/images/hero-new/hero-surreal-bg-v2.webp');
+  background-image: url('/images/hero-new/card-glass-bg-v3.jpg');
   background-size: cover;
   background-position: 50% 42%;
   filter: blur(52px) saturate(1.4) brightness(1.27);
