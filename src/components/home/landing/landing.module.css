@@ -337,18 +337,13 @@
 .hwCard::before {
   content: '';
   position: absolute;
-  inset: -72px;
+  inset: -96px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 48% / cover no-repeat;
-  filter: blur(54px) saturate(1.95) contrast(1.06) brightness(0.96);
+  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 48% / cover no-repeat;
+  filter: blur(80px) saturate(0.45) brightness(1.18);
   transform: scale(1.12);
 }
-
-.hwCard[data-ae='teal']::before { background-position: 15% 30%; }
-.hwCard[data-ae='peach']::before { background-position: 85% 35%; }
-.hwCard[data-ae='mint']::before { background-position: 25% 75%; }
-.hwCard[data-ae='indigo']::before { background-position: 80% 70%; }
 
 .hwCard::after {
   content: '';
@@ -357,7 +352,7 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.22));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.36));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78);
 }
 
@@ -1527,7 +1522,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 45% / cover no-repeat;
+  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 45% / cover no-repeat;
   filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
@@ -1777,7 +1772,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 50% / cover no-repeat;
+  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
   filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
@@ -2293,7 +2288,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/card-glass-bg-v3.jpg') 50% 50% / cover no-repeat;
+  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
   filter: blur(80px) saturate(1.35) brightness(1.32);
   transform: scale(1.06);
 }
@@ -2973,7 +2968,7 @@
   content: '';
   position: absolute;
   inset: -72px;
-  background-image: url('/images/hero-new/card-glass-bg-v3.jpg');
+  background-image: url('/images/hero-new/hero-surreal-bg-v2.webp');
   background-size: cover;
   background-position: 50% 42%;
   filter: blur(52px) saturate(1.4) brightness(1.27);
