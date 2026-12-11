@@ -106,8 +106,6 @@ const THREAD_PILLS: { name: string; src: string; agent?: boolean }[] = [
 ];
 const UiWorkspaceThread = () => (
   <div className={styles.uiThread} aria-hidden="true">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className={styles.uiThreadBg} src="/landing/flora/banner-workspace-bloom.webp" alt="" loading="lazy" decoding="async" />
     <div className={styles.uiThreadGrid}>
       {THREAD_PILLS.map((p) => (
         <span key={p.name} className={p.agent ? `${styles.uiThreadPill} ${styles.uiThreadPillAgent}` : styles.uiThreadPill}>
@@ -116,6 +114,38 @@ const UiWorkspaceThread = () => (
           <img src={p.src} alt="" loading="lazy" decoding="async" />
         </span>
       ))}
+    </div>
+  </div>
+);
+
+/** Clean mini workflow-node chain on translucent glass (replaces loud floral/glitch image). */
+const UiWorkflow = () => (
+  <div className={styles.uiMiniStack} aria-hidden="true">
+    <div className={styles.uiMiniRow}>
+      <span className={styles.uiDotBlue} />
+      <b>Inbound trigger</b>
+      <em>Live</em>
+    </div>
+    <div className={styles.uiMiniConnector} />
+    <div className={styles.uiMiniRow}>
+      <span className={styles.uiDotEmerald} />
+      <b>Deploy to n8n</b>
+      <em>Ready</em>
+    </div>
+  </div>
+);
+
+/** Clean approval-gate micro UI on translucent glass (replaces loud floral/glitch image). */
+const UiApproval = () => (
+  <div className={styles.uiMiniStack} aria-hidden="true">
+    <div className={styles.uiMiniRow}>
+      <span className={styles.uiDotAmber} />
+      <b>Send invoice #412</b>
+      <em>Owner</em>
+    </div>
+    <div className={styles.uiMiniActions}>
+      <span className={styles.uiChipApprove}>Approve</span>
+      <span className={styles.uiChipMuted}>Audit log</span>
     </div>
   </div>
 );
@@ -219,11 +249,11 @@ export const HERO_CARDS: CardDef[] = [
     href: '#aether-builder',
     title: 'Describe a workflow. Deploy it to n8n.',
     support: 'Review it, test it, approve it. Edit it in n8n anytime.',
-    classes: ['shot'],
+    classes: ['ui', 'uiLight'],
     body: () => (
       <>
-        <Render name="automation" />
-        {glassCap('Describe a workflow. Deploy it to n8n.')}
+        <UiWorkflow />
+        {uiCap('Describe a workflow. Deploy it to n8n.')}
       </>
     ),
   },
@@ -265,11 +295,11 @@ export const HERO_CARDS: CardDef[] = [
     href: '#privacy-section',
     title: 'Approval before anything changes',
     support: 'Every action has an owner and an audit trail.',
-    classes: ['shot'],
+    classes: ['ui', 'uiLight'],
     body: () => (
       <>
-        <Render name="audit" />
-        {glassCap('Approval before anything changes')}
+        <UiApproval />
+        {uiCap('Approval before anything changes')}
       </>
     ),
   },
