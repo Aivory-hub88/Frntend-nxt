@@ -1189,9 +1189,11 @@
 .row {
   position: relative;
   z-index: 1;
+  width: min(1040px, 100%);
+  margin: 0 auto;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
 }
 
 /* Only the top half of the lower rail shows, melting away towards the cut, so
@@ -1200,10 +1202,10 @@
   height: calc(var(--slot) * 0.5);
   -webkit-mask-image:
     linear-gradient(180deg, #000 18%, rgba(0, 0, 0, 0.5) 58%, transparent 100%),
-    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
   mask-image:
     linear-gradient(180deg, #000 18%, rgba(0, 0, 0, 0.5) 58%, transparent 100%),
-    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
   /* Muted, faint and softly out of focus (blur at 40%), so the eye stays on the upper rail. */
