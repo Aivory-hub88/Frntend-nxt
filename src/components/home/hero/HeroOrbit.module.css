@@ -1676,8 +1676,8 @@
   }
 
   .promptAppChip {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
   }
 
   .promptAppsLabel {
@@ -1844,24 +1844,24 @@
   color: #ffffff;
 }
 
-/* ------------------------------------------------------------------ prompt bar app chips & white label */
+/* ------------------------------------------------------------------ prompt bar app icons & white label */
 .promptAppIcons {
   display: inline-flex;
   align-items: center;
+  gap: 9px;
 }
 
 .promptAppChip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 1px 4px rgba(12, 16, 22, 0.14);
-  padding: 3px;
-  margin-left: -4px;
+  width: 17px;
+  height: 17px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-left: 0;
   flex-shrink: 0;
 }
 
