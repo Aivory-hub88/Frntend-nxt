@@ -3,6 +3,7 @@ import s from './landing.module.css';
 import WorkflowBuilderDemo from './WorkflowBuilderDemo';
 import GrainBanner, { PALETTES } from './GrainBanner';
 import AeGlyph, { type GlyphName } from './AeGlyph';
+import Tabs from './Tabs';
 
 const PRODUCTS: Array<{
   title: string;
@@ -20,7 +21,7 @@ const PRODUCTS: Array<{
       tone: 'teal',
       pain: 'Teams know AI should help, but cannot say which process to automate first.',
       how: 'Maps your operations, ranks bottlenecks by impact, and drafts the workflows to fix them.',
-      output: 'AI readiness report, blueprint and roadmap',
+      output: 'Business Operations Analysis, blueprint and roadmap',
     },
     {
       title: 'Cervo',
@@ -71,43 +72,30 @@ export default function PlatformArchitectureSection() {
     <section id="features" className={`${s.band} ${s.light}`}>
       <div className={s.wrap}>
         <div className={s.head}>
-          <span className={s.eyebrow}>platform architecture &middot; 3 products, 1 governance layer</span>
+          <span className={s.eyebrow}>The platform</span>
           <h2 className={s.h2}>
-            Aether, Cervo and Workspace act on your systems
+            Three products, one rule
             <br />
-            <span className={s.dim}>only through the governance layer.</span>
+            <span className={s.dim}>Nothing changes without your approval</span>
           </h2>
         </div>
 
         {/* 3 Product Frosted Bento Cards */}
         <div className={s.bentoGrid3}>
           {PRODUCTS.map((p) => (
-            <article key={p.title} className={s.hwCard} data-ae={p.tone}>
+            <article key={p.title} className={`${s.hwCard} ${s.calm}`} data-ae={p.tone}>
               <div className={s.hwCopy}>
                 <AeGlyph name={p.icon} className={s.aeIcon} />
                 <h3>
                   {p.title} <span>{p.subtitle}</span>
                 </h3>
               </div>
-
-              <div className={s.hwMock}>
-                <div className={s.hwMockInner}>
-                  <div className={s.hwMockRow}>
-                    <small>Pain point</small>
-                  </div>
-                  <p className="text-[13px] leading-[1.5] text-[#6e6e73]">{p.pain}</p>
-
-                  <div className={s.hwMockRow}>
-                    <small>How it solves it</small>
-                  </div>
-                  <p className="text-[13.5px] leading-[1.5] text-[#1c1c1e]">{p.how}</p>
-
-                  <div className={s.hwMockRow}>
-                    <small>Output</small>
-                  </div>
-                  <p className="text-[13.5px] font-semibold leading-[1.45] text-[#1c1c1e]">{p.output}</p>
-                </div>
-              </div>
+              <p className="text-[15px] leading-[1.55] text-[#1c1c1e]">{p.how}</p>
+              <details className={`${s.fold} mt-auto`}>
+                <summary>Problem and output</summary>
+                <p>{p.pain}</p>
+                <p><b>{p.output}</b></p>
+              </details>
             </article>
           ))}
         </div>
@@ -163,8 +151,14 @@ export default function PlatformArchitectureSection() {
           </div>
         </article>
 
-        {/* Aether highlight: no-code automation builder inside frosted bento card */}
-        <article id="aether-builder" className={`${s.hwCard} ${s.hwCardTight} mt-10`} data-ae="mint">
+        <Tabs
+          label="Product highlights"
+          items={[
+          {
+            id: 'aether-builder',
+            tab: 'Workflow builder',
+            panel: (
+              <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="mint">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <AeGlyph name="flow" className={s.aeIcon} />
@@ -209,9 +203,13 @@ export default function PlatformArchitectureSection() {
             </div>
           </div>
         </article>
-
-        {/* Cervo highlight: its own inbox inside frosted bento card */}
-        <article id="cervo-inbox" className={`${s.hwCard} ${s.hwCardTight} mt-6`} data-ae="teal">
+            ),
+          },
+          {
+            id: 'cervo-inbox',
+            tab: 'Agent mailbox',
+            panel: (
+              <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
           <div className={s.inboxSplit}>
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
@@ -286,9 +284,13 @@ export default function PlatformArchitectureSection() {
             </div>
           </div>
         </article>
-
-        {/* Workspace stage: shared thread inside frosted bento card */}
-        <article id="workspace-stage" className={`${s.hwCard} ${s.hwCardTight} mt-6`} data-ae="peach">
+            ),
+          },
+          {
+            id: 'workspace-stage',
+            tab: 'Workspace',
+            panel: (
+              <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="peach">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <AeGlyph name="review" className={s.aeIcon} />
@@ -355,6 +357,10 @@ export default function PlatformArchitectureSection() {
             </div>
           </div>
         </article>
+            ),
+          },
+          ]}
+        />
       </div>
     </section>
   );

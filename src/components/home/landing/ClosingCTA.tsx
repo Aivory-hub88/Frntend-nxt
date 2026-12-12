@@ -10,7 +10,7 @@ export default function ClosingCTA() {
         <div className={s.cta}>
           <div>
             <h2 className={s.h2} style={{ maxWidth: '22ch' }}>
-              See where AI fits in your operations.
+              See what is slowing your operations down
             </h2>
             <p className={s.lede} style={{ marginTop: '12px' }}>
               Start with a diagnostic, or talk to us about a deployment.

@@ -11,7 +11,7 @@ import s from './landing.module.css';
 
 // Section 8 — Pricing: keeps currency toggle (IDR / USD), resolves free vs paid diagnostic,
 // defines "3 uses", and provides a worked Intelligence Credits example.
-export default function LandingPricing({ headingAs: Heading = 'h2' }: { headingAs?: 'h1' | 'h2' } = {}) {
+export default function LandingPricing({ headingAs: Heading = 'h2', compact = false }: { headingAs?: 'h1' | 'h2'; compact?: boolean } = {}) {
   const { language } = useLanguage();
   const [currency, setCurrency] = useState<'IDR' | 'USD' | null>(null);
 
@@ -71,7 +71,7 @@ export default function LandingPricing({ headingAs: Heading = 'h2' }: { headingA
         </div>
       </div>
       <PricingStepOne currency={activeCurrency} variant="landing" />
-      <PricingStepTwo currency={activeCurrency} variant="landing" />
+      <PricingStepTwo currency={activeCurrency} variant="landing" compact={compact} />
     </section>
   );
 }

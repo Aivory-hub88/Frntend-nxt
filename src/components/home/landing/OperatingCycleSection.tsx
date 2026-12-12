@@ -1,6 +1,8 @@
 import s from './landing.module.css';
 import LandingCta from './LandingCta';
 import AeGlyph, { type GlyphName } from './AeGlyph';
+import Tabs from './Tabs';
+import { SampleReportCard } from './ImpactStudiesSection';
 
 const STEPS: Array<{
   num: string;
@@ -60,34 +62,7 @@ const STEPS: Array<{
 ];
 
 function StepPreview({ kind }: { kind: 'understand' | 'transform' | 'execute' | 'operate' }) {
-  if (kind === 'understand') {
-    return (
-      <div className="grid gap-2.5">
-        <div className={s.aeSource} style={{ paddingBottom: '10px' }}>
-          <span className={s.aeLive} />
-          <span>Diagnostic scan &middot; 15 checkpoints</span>
-          <span className={s.aeBar}><i /></span>
-        </div>
-        <ol className={s.aePlan}>
-        <li className="!py-2 text-[13px]">
-          <b data-c="orange">!</b>
-          <span>Overdue invoices chased by hand</span>
-          <em>Biggest leak</em>
-        </li>
-        <li className="!py-2 text-[13px]">
-          <b data-c="muted" />
-          <span>Approvals waiting in chat</span>
-          <em></em>
-        </li>
-        <li className="!py-2 text-[13px]">
-          <b data-c="muted" />
-          <span>Reports rebuilt every week</span>
-          <em></em>
-        </li>
-        </ol>
-      </div>
-    );
-  }
+  if (kind === 'understand') return null; // step 01 renders the sample report instead
   if (kind === 'transform') {
     return (
       <ol className={s.aePlan}>
@@ -161,20 +136,37 @@ export default function OperatingCycleSection() {
     <section id="operating-cycle" className={`${s.band} ${s.light}`}>
       <div className={s.wrap}>
         <div className={s.head}>
-          <span className={s.eyebrow}>Operating cycle</span>
+          <span className={s.eyebrow}>How it works</span>
           <h2 className={s.h2}>
-            Not sure where AI fits?
+            Identify the bottlenecks
             <br />
-            <span className={s.dim}>Start with one leak.</span>
+            <span className={s.dim}>before you scale</span>
           </h2>
           <p className={s.lede}>
-            Follow one overdue invoice through four steps. Each one leaves something your team can inspect and approve.
+            We start with your business, not the technology. In sales, operations or finance, every bottleneck goes through the same four steps
           </p>
         </div>
 
-        <div className={s.bentoGrid2}>
-          {STEPS.map((item) => (
-            <article key={item.step} className={s.hwCard} data-ae={item.tone}>
+        <Tabs
+          label="The four steps"
+          items={STEPS.map((item) => ({
+            // `#sample-report` links (hero cards, footer, step 02) open step 01.
+            id: item.preview === 'understand' ? 'sample-report' : `step-${item.preview}`,
+            tab: `${item.num} ${item.step}`,
+            panel: item.preview === 'understand' ? (
+              <div className="grid gap-5">
+                <div className="text-center">
+                  <h3 className="text-[21px] font-semibold tracking-[-0.02em] text-[#1c1c1e]">
+                    {item.step} <span className="font-normal text-[#6e6e73]">{item.line}</span>
+                  </h3>
+                  <p className="mt-2 text-[14px] text-[#6e6e73]">
+                    {item.output}. Sample report with illustrative data; impact studies are published after client sign-off
+                  </p>
+                </div>
+                <SampleReportCard />
+              </div>
+            ) : (
+            <article className={`${s.hwCard} ${s.stepPanel}`} data-ae={item.tone}>
               <div className={s.hwCopy}>
                 <div className="flex items-center justify-between gap-3">
                   <AeGlyph name={item.icon} className={s.aeIcon} />
@@ -190,7 +182,7 @@ export default function OperatingCycleSection() {
               <div className={s.hwMock}>
                 <div className={s.hwMockInner}>
                   <div className={s.hwMockRow}>
-                    <small>Overdue invoice</small>
+                    <small>Example: overdue invoice</small>
                   </div>
                   <p className="text-[14.5px] font-semibold leading-[1.45] text-[#1c1c1e]">
                     {item.output}
@@ -207,11 +199,11 @@ export default function OperatingCycleSection() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
+            ),
+          }))}
+        />
 
         <div className={`${s.row} ${s.aeCta}`}>
-          <LandingCta href="#sample-report">See a sample report</LandingCta>
           <LandingCta ghost href="#product-film">
             Watch 90s walkthrough
           </LandingCta>

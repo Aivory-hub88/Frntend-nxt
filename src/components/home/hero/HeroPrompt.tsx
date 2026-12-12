@@ -6,21 +6,20 @@ import styles from './HeroOrbit.module.css';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { trackEvent } from '@/lib/analytics';
 
-/** The hero's subheadline lives in the prompt and changes: the platform line first, then the
- *  campaign pillars (automate, delegate, transform) and a closing question. They type
- *  themselves into the empty field. No full stops, no "now" or "today". */
+/** Examples that follow the headline: find the bottleneck in any team, then fix it with approval.
+ *  They type themselves into the empty field. No full stops, no "now" or "today". */
 const EXAMPLES = {
   en: [
-    'Send a reminder to clients whose invoice is 7 days overdue',
-    'Map where finance approvals stall across Gmail and Odoo',
-    'Summarize HubSpot deal changes and ask Sales for sign-off in Slack',
-    'Draft replies in our shared mailbox with approval before first contact',
+    'Find where our sales pipeline is slowing down',
+    'Show what is delaying approvals across finance and operations',
+    'Identify the bottleneck in our customer onboarding',
+    'Turn the fix into a workflow and ask me to approve it',
   ],
   id: [
-    'Send a reminder to clients whose invoice is 7 days overdue',
-    'Map where finance approvals stall across Gmail and Odoo',
-    'Summarize HubSpot deal changes and ask Sales for sign-off in Slack',
-    'Draft replies in our shared mailbox with approval before first contact',
+    'Find where our sales pipeline is slowing down',
+    'Show what is delaying approvals across finance and operations',
+    'Identify the bottleneck in our customer onboarding',
+    'Turn the fix into a workflow and ask me to approve it',
   ],
 };
 
