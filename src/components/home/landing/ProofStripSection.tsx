@@ -11,6 +11,15 @@ export default function ProofStripSection() {
         <div className="flex flex-col items-center gap-6 text-center">
           <div className="flex w-full flex-col items-center gap-1">
             <span className={s.eyebrow}>Trusted by teams at</span>
+            {/* One row of all the logos, twice over, sliding left to right; the loop restarts unseen. */}
+            <div className={`${s.logoMarquee} motion-reduce:hidden`}>
+              <div className={s.logoTrack}>
+                {['Client teams using Aivory', ''].map((alt) => (
+                  <img key={alt} src="/images/badges/client-logos-row.svg" alt={alt} width={2139} height={61} decoding="async" />
+                ))}
+              </div>
+            </div>
+            {/* Reduced motion: every logo at once, standing still. */}
             <img
               src="/images/badges/client-logos.svg?v=2"
               alt="Client teams using Aivory"
@@ -18,7 +27,7 @@ export default function ProofStripSection() {
               height={293}
               loading="lazy"
               decoding="async"
-              className="-mt-2 h-auto w-full max-w-[1120px] opacity-85"
+              className="hidden h-auto w-full max-w-[1120px] opacity-85 motion-reduce:block"
             />
           </div>
 
