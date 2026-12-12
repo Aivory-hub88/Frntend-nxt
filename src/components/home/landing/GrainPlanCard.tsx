@@ -4,6 +4,10 @@ import type { CSSProperties, ReactNode } from 'react';
 import { BokehGradient, type BokehScene, type LeafFigure } from '@/components/ui/BokehGradient';
 import { RollButton } from '@/components/ui/RollButton';
 import { GlitchAscii } from './GlitchAscii';
+
+/** White frost with the hero's baby blue rising from the bottom, as on the other landing cards. */
+const CARD_MIST =
+  'linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(to bottom right, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7))';
 import FloraDataLayer from './FloraDataLayer';
 
 /* One "tri" scene per card (see BokehGradient): three colours in 60/30/10 —
@@ -216,7 +220,8 @@ export function GrainPlanCard({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-white/62 to-white/40 backdrop-blur-[56px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.78)]"
+          className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-[56px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.78)]"
+          style={{ background: CARD_MIST }}
         />
         <div className="relative z-10 h-[270px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}

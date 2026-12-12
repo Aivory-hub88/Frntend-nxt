@@ -352,7 +352,7 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.36));
+  background: linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78);
 }
 
@@ -1534,7 +1534,7 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.28));
+  background: linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7));
 }
 
 .cap {
@@ -1784,7 +1784,7 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.34));
+  background: linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
 }
 
@@ -2300,7 +2300,7 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.34));
+  background: linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
 }
 
@@ -2980,7 +2980,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.44));
+  background: linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(155deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7));
   -webkit-backdrop-filter: saturate(180%) blur(24px);
   backdrop-filter: saturate(180%) blur(24px);
   z-index: 1;
