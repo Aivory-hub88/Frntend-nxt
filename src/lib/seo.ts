@@ -350,7 +350,7 @@ export const FAQ_ENTITIES = [
   },
   {
     question: 'Where do we start?',
-    answer: 'With a free 3-minute readiness check, no card needed. For the full diagnostic, blueprint and roadmap, take a one-time package.',
+    answer: 'With a free 3-minute business check, no card needed. For the full diagnostic, blueprint and roadmap, take a one-time package.',
   },
   {
     question: 'Do we need developers?',
