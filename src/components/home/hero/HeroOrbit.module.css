@@ -28,8 +28,8 @@
       rgba(56, 82, 134, 0.24) 62%,
       rgba(255, 255, 255, 0.20) 84%,
       rgba(255, 255, 255, 0.88) 100%),
-    radial-gradient(ellipse 46% 18% at 50% 42%, rgba(255, 178, 86, 0.56), rgba(246, 152, 76, 0.34) 48%, transparent 82%),
-    radial-gradient(ellipse 68% 26% at 50% 44%, rgba(255, 204, 136, 0.32), transparent 76%),
+    radial-gradient(ellipse 50% 20% at 50% 42%, rgba(255, 170, 74, 0.68), rgba(248, 142, 70, 0.43) 48%, transparent 83%),
+    radial-gradient(ellipse 72% 28% at 50% 44%, rgba(255, 196, 118, 0.42), transparent 77%),
     radial-gradient(ellipse 78% 42% at 50% 52%, rgba(92, 134, 214, 0.22), transparent 72%),
     radial-gradient(ellipse 54% 30% at 24% 56%, rgba(132, 118, 212, 0.16), transparent 70%),
     radial-gradient(ellipse 50% 28% at 78% 44%, rgba(86, 168, 208, 0.16), transparent 70%),
@@ -384,7 +384,7 @@
   display: block;
   width: 100%;
   min-height: 62px;
-  padding: 20px 22px 0;
+  padding: 32px 22px 0;
   overflow: hidden;
   border: 0;
   outline: 0;
@@ -412,6 +412,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  /* Pulled up by what the text gained on top, so the card keeps its height. */
+  margin-top: -12px;
   padding: 0 10px 9px 12px;
 }
 
