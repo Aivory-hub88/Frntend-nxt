@@ -69,7 +69,7 @@ const avatar = (slug: string) => `/landing/avatars/${slug}.webp`;
 // rendered with Aivory's frosted-glass iOS bento cards + AeGlyph icons.
 export default function PlatformArchitectureSection() {
   return (
-    <section id="features" className={`${s.band} ${s.light}`}>
+    <section id="features" className={`${s.band} ${s.light} ${s.paleCards}`}>
       <div className={s.wrap}>
         <div className={s.head}>
           <span className={s.eyebrow}>The platform</span>

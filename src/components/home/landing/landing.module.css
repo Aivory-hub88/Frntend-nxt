@@ -4487,3 +4487,8 @@
   .logoTrack { animation-duration: 32s; }
   .logoTrack img { height: 44px; }
 }
+
+/* "Three products" section: paler cards, only a breath of blue at the foot */
+.paleCards .hwCard::after {
+  background: linear-gradient(185deg, rgba(164, 210, 255, 0) 30%, rgba(164, 210, 255, 0.3) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.86));
+}
