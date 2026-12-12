@@ -70,16 +70,16 @@ const UiReport = () => (
           cy="32"
           r={RING_R}
           className={styles.uiRingArc}
-          strokeDasharray={`${(RING_C * 0.72).toFixed(1)} ${RING_C.toFixed(1)}`}
+          strokeDasharray={`${(RING_C * 0.68).toFixed(1)} ${RING_C.toFixed(1)}`}
           transform="rotate(-90 32 32)"
         />
         <text x="32" y="33.5" className={styles.uiRingNum}>
-          72
+          68
         </text>
       </svg>
       <span>
         <b>Sample report</b>
-        <em>AI readiness</em>
+        <em>Operational health</em>
       </span>
     </div>
     <dl className={styles.uiMetrics}>

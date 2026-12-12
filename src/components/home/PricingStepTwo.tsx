@@ -134,7 +134,7 @@ const plans: Plan[] = [
   },
 ];
 
-export default function PricingStepTwo({ currency, variant = 'default' }: { currency?: 'IDR' | 'USD'; variant?: 'default' | 'landing' }) {
+export default function PricingStepTwo({ currency, variant = 'default', compact = false }: { currency?: 'IDR' | 'USD'; variant?: 'default' | 'landing'; compact?: boolean }) {
   // 'landing' = the homepage band: same content and checkout, lighter card treatment.
   const landing = variant === 'landing';
   const { ref, isVisible } = useScrollAnimation();
@@ -314,6 +314,20 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
         </div>
 
         {/* IC Explanation + Worked Example */}
+        {compact ? (
+          <details className="mx-auto mt-4 max-w-3xl text-[14px] leading-[1.65]">
+            <summary className="cursor-pointer text-center font-semibold">How Intelligence Credits work</summary>
+        <div className="mx-auto mt-6 max-w-5xl border-t-2 border-[#6f7473] pt-8 space-y-3">
+          <p className="text-[16px] md:text-[17px] font-bold leading-[1.65] text-[#494949]">
+            Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 17,250 AI tokens at peak hours and 26,700 off-peak, billed only for the tokens your team uses.
+          </p>
+          <p className="text-[15px] md:text-[16px] font-normal leading-[1.65] text-[#494949]">
+            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (6,500 IC/month) covers roughly 270–800 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
+          </p>
+        </div>
+
+          </details>
+        ) : (
         <div className="mx-auto mt-20 max-w-5xl border-t-2 border-[#6f7473] pt-8 space-y-3">
           <p className="text-[16px] md:text-[17px] font-bold leading-[1.65] text-[#494949]">
             Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 17,250 AI tokens at peak hours and 26,700 off-peak, billed only for the tokens your team uses.
@@ -322,6 +336,7 @@ export default function PricingStepTwo({ currency, variant = 'default' }: { curr
             <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (6,500 IC/month) covers roughly 270–800 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
           </p>
         </div>
+        )}
 
         {/* Bottom note */}
         <div className="mt-12 text-center">

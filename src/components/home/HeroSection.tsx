@@ -21,17 +21,19 @@ const HERO_NOTE_ICONS = [
 
 const COPY = {
   en: {
-    title: 'The simpler way to run your business with AI',
+    eyebrow: 'Make AI make sense',
+    title: 'One intelligence to grow your whole business',
     subhead:
-      'One no-code platform to see where work gets stuck, fix the workflow, and let AI agents do it with your approval',
+      'Aivory finds the bottleneck holding you back and turns the fix into a no-code workflow you approve',
     primary: 'Book a demo',
     secondary: 'Check my business',
     note: 'Connects to 100+ apps',
   },
   id: {
-    title: 'The simpler way to run your business with AI',
+    eyebrow: 'Make AI make sense',
+    title: 'One intelligence to grow your whole business',
     subhead:
-      'One no-code platform to see where work gets stuck, fix the workflow, and let AI agents do it with your approval',
+      'Aivory finds the bottleneck holding you back and turns the fix into a no-code workflow you approve',
     primary: 'Book a demo',
     secondary: 'Check my business',
     note: 'Connects to 100+ apps',
@@ -77,6 +79,7 @@ export default function HeroSection() {
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
+            <p className={styles.eyebrow}>{copy.eyebrow}</p>
             <h1 className={styles.h}>
               <span className="sr-only">Aivory is </span>
               {copy.title}

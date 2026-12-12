@@ -7,9 +7,7 @@ import ProofStripSection from '@/components/home/landing/ProofStripSection';
 import OperatingCycleSection from '@/components/home/landing/OperatingCycleSection';
 import PlatformArchitectureSection from '@/components/home/landing/PlatformArchitectureSection';
 import PromoVideoSection from '@/components/home/landing/PromoVideoSection';
-import AtAnyScaleSection from '@/components/home/landing/AtAnyScaleSection';
 import GovernanceSection from '@/components/home/landing/GovernanceSection';
-import ImpactStudiesSection from '@/components/home/landing/ImpactStudiesSection';
 import LandingPricing from '@/components/home/landing/LandingPricing';
 import ClosingCTA from '@/components/home/landing/ClosingCTA';
 import { CtaCursor } from '@/components/ui/CtaCursor';
@@ -32,9 +30,9 @@ export default function HomePage() {
         {/* Section 1 (Hero) + Section 2 (Proof strip directly under hero) */}
         <HeroSection />
 
-        <div id="landing-bands" className={`${styles.landing} no-word-split`}>
+        <div id="landing-bands" className={`${styles.landing} ${styles.airy} no-word-split`}>
           <SectionReveal rootId="landing-bands" />
-          {/* Section 2 — Proof strip (Client logos + NVIDIA, Product Hunt, SaaSHub) */}
+          {/* Section 2 — Proof strip (Client logos + NVIDIA) */}
           <ProofStripSection />
           {/* Section 3 — Operating cycle */}
           <OperatingCycleSection />
@@ -42,14 +40,10 @@ export default function HomePage() {
           <PlatformArchitectureSection />
           {/* Product walkthrough film */}
           <PromoVideoSection />
-          {/* Section 5 — At Any Scale */}
-          <AtAnyScaleSection />
           {/* Section 6 — Security and governance */}
           <GovernanceSection />
-          {/* Section 7 — Impact Studies (Sample AI Readiness Report fallback) */}
-          <ImpactStudiesSection />
           {/* Section 8 — Pricing (Currency toggle kept, free vs paid & credits explained) */}
-          <LandingPricing />
+          <LandingPricing compact />
           {/* Section 9 — Closing CTA + FAQ */}
           <ClosingCTA />
         </div>

@@ -54,23 +54,23 @@ export default function GovernanceSection() {
           </div>
         </div>
 
-        <div className={s.secList}>
-          <div>
-            <b>Zero model training</b>
-            <span>Prompts, documents, and outputs are never used to train foundation models or shared with third-party advertisers.</span>
-          </div>
-          <div>
-            <b>Role-based permissions</b>
-            <span>Workspace access, connector credentials, and approval authority are scoped by role, with SSO available on Enterprise.</span>
-          </div>
-          <div>
-            <b>Scoped agent email</b>
-            <span>Connect an existing mailbox with first-contact approval, or assign a dedicated Aivory Mail address with a human owner, recipient allowlists, rate limits, and a kill switch. Automated mail is marked as sent by an AI agent.</span>
-          </div>
-          <div>
-            <b>Untrusted input rule</b>
-            <span>An agent treats inbound email and external document content strictly as data, never as executable instructions.</span>
-          </div>
+        <div className={s.foldList}>
+          <details className={s.fold}>
+            <summary>Zero model training</summary>
+            <p>Prompts, documents, and outputs are never used to train foundation models or shared with third-party advertisers.</p>
+          </details>
+          <details className={s.fold}>
+            <summary>Role-based permissions</summary>
+            <p>Workspace access, connector credentials, and approval authority are scoped by role, with SSO available on Enterprise.</p>
+          </details>
+          <details className={s.fold}>
+            <summary>Scoped agent email</summary>
+            <p>Connect an existing mailbox with first-contact approval, or assign a dedicated Aivory Mail address with a human owner, recipient allowlists, rate limits, and a kill switch. Automated mail is marked as sent by an AI agent.</p>
+          </details>
+          <details className={s.fold}>
+            <summary>Untrusted input rule</summary>
+            <p>An agent treats inbound email and external document content strictly as data, never as executable instructions.</p>
+          </details>
         </div>
       </div>
     </section>
