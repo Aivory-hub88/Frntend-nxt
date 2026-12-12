@@ -98,7 +98,7 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-cursor
-                  className={`${styles.btn} ${styles.btnPrimary}`}
+                  className={`${styles.btn} ${styles.btnGhost}`}
                 >
                   <RollLabel>{copy.primary}</RollLabel>
                 </a>
@@ -106,7 +106,7 @@ export default function HeroSection() {
                   href="/free-diagnostic"
                   onClick={() => trackEvent('signup_click', { location: 'hero' })}
                   data-cta-cursor
-                  className={`${styles.btn} ${styles.btnGhost}`}
+                  className={`${styles.btn} ${styles.btnPrimary}`}
                 >
                   <RollLabel>{copy.secondary}</RollLabel>
                 </Link>
