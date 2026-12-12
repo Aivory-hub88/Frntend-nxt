@@ -29,20 +29,20 @@ export default function LandingPricing({ headingAs: Heading = 'h2', compact = fa
           <Heading className={s.h2}>
             Transparent pricing for diagnostics
             <br />
-            <span className={s.dim}>and ongoing AI operations.</span>
+            <span className={s.dim}>and ongoing AI operations</span>
           </Heading>
 
           {/* Free vs. paid clarity — clean editorial lede, no boxed banner */}
           <p className={s.lede}>
-            Your account and{' '}
+            Start free with a{' '}
             <Link
               href="/free-diagnostic"
               onClick={() => trackEvent('signup_click', { location: 'pricing' })}
               className="font-semibold text-[#0f1f26] underline underline-offset-4 hover:opacity-75"
             >
-              3-minute readiness check
-            </Link>{' '}
-            are free (no card required). Full 3-run Diagnostic packages and monthly Operating Plans are paid below.
+              3-minute business check
+            </Link>
+            , no card needed. Pay only when you want the full diagnostic or a monthly plan
           </p>
 
           {/* Currency toggle — kept visible per directive */}
