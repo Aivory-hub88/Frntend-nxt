@@ -51,7 +51,7 @@ export default function ProductMailPage() {
           description="Every business starts with 15 private mailboxes on your own domain, billed once a year ($1.00 per account per year) — saving up to 98% compared to typical per-seat email suites."
           bullets={[
             'Base bundle: 15 custom-domain mailboxes for $15/year',
-            'Simple annual seat blocks: +1 ($0.50/yr), +5 ($2.00/yr), or +10 ($5.00/yr)',
+            'Simple annual seat blocks: +1 ($1/yr), +5 ($5/yr), or +10 ($10/yr)',
             'Optional $5/month Aivory Mail Assistant shared across your entire team',
           ]}
           visual={
