@@ -61,7 +61,7 @@ export default function PrivacyPage() {
           <div className="max-w-3xl space-y-14">
             <section className="space-y-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60">
-                Last updated: 5 December 2026
+                Last updated: 13 December 2026
               </p>
               <SectionTitle>The short version</SectionTitle>
               <p className={leadClass}>
@@ -134,8 +134,53 @@ export default function PrivacyPage() {
               </p>
             </section>
 
+            <section id="google-calendar" className="space-y-5 scroll-mt-32">
+              <SectionTitle>4. Google Calendar in Aivory Mail</SectionTitle>
+              <p className={leadClass}>
+                Connecting Google Calendar is optional. If you connect it, we ask Google for
+                your account&apos;s email address and for access to calendar events.
+              </p>
+              <p className={leadClass}>
+                <strong className={strongClass}>What we read and write</strong>
+                <br />
+                We read events in your primary Google calendar (title, description, time and
+                location) and keep a copy so they appear in your Aivory Mail calendar. Events
+                you add, change or delete in Aivory Mail are sent to your Google calendar.
+                We use this only to show, sync and remind you of your events.
+              </p>
+              <p className={leadClass}>
+                <strong className={strongClass}>AI assistant and agents</strong>
+                <br />
+                If you use the Aivory Mail AI assistant, or connect your own agent, it can
+                read your calendar events, including those from Google, to do what you ask.
+                The AI provider receives only what that request needs. We don&apos;t use Google
+                data to train AI models.
+              </p>
+              <p className={leadClass}>
+                <strong className={strongClass}>Storage and removal</strong>
+                <br />
+                The keys Google gives us are stored encrypted. When you disconnect in Aivory
+                Mail&apos;s settings, we ask Google to revoke our access and delete the keys and
+                the events copied from Google. Copies in backups go when those backups expire.
+                You can also remove our access at myaccount.google.com/permissions.
+              </p>
+              <p className={leadClass}>
+                We don&apos;t sell Google data or use it for advertising, and nobody at Aivory
+                reads it unless you ask us to, it is needed for security, or the law requires it.
+                Aivory&apos;s use and transfer of information received from Google APIs to any
+                other app adheres to the{" "}
+                <a
+                  href="https://developers.google.com/terms/api-services-user-data-policy"
+                  className="text-[#11110f] underline underline-offset-2"
+                >
+                  Google API Services User Data Policy
+                </a>
+                , including the Limited Use requirements.
+              </p>
+            </section>
+
             <section className="space-y-5">
-              <SectionTitle>4. How we keep your data safe</SectionTitle>
+              <SectionTitle>5. How we keep your data safe</SectionTitle>
               <p className={leadClass}>
                 Encryption in transit and at rest. Access controls so only the right
                 people inside Aivory can see what they need to. Regular security reviews.
@@ -148,7 +193,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>5. How long we keep your data</SectionTitle>
+              <SectionTitle>6. How long we keep your data</SectionTitle>
               <p className={leadClass}>
                 As long as your account is active. After you cancel, we keep your data
                 for 30 days so you can export anything you need — then it&apos;s permanently
@@ -161,7 +206,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>6. Your rights</SectionTitle>
+              <SectionTitle>7. Your rights</SectionTitle>
               <p className={leadClass}>
                 Regardless of where you&apos;re based, we believe everyone deserves the same
                 basic rights over their personal data:
@@ -181,7 +226,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>7. Cookies</SectionTitle>
+              <SectionTitle>8. Cookies</SectionTitle>
               <p className={leadClass}>
                 We use essential cookies to keep you signed in and to remember your cookie
                 choice. Only if you accept, we also use analytics, advertising and
@@ -199,7 +244,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>8. Children</SectionTitle>
+              <SectionTitle>9. Children</SectionTitle>
               <p className={leadClass}>
                 Aivory is not designed for or directed at anyone under 18. If we become
                 aware that we&apos;ve collected data from a minor, we&apos;ll delete it
@@ -208,7 +253,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>9. Changes to this policy</SectionTitle>
+              <SectionTitle>10. Changes to this policy</SectionTitle>
               <p className={leadClass}>
                 If we make meaningful changes, we&apos;ll notify you by email before they
                 take effect. The &quot;last updated&quot; date at the top of this page always
@@ -217,7 +262,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-5">
-              <SectionTitle>10. Questions?</SectionTitle>
+              <SectionTitle>11. Questions?</SectionTitle>
               <p className={leadClass}>
                 We&apos;re real people and we&apos;re happy to talk.
                 <br />
