@@ -67,6 +67,15 @@ const nextConfig = {
         ],
       },
       {
+        // Tells iOS that the Aivory Mail app may use passkeys for aivory.uk. The file has
+        // no extension, so the type is set here; a short cache lets a change reach Apple.
+        source: "/.well-known/apple-app-site-association",
+        headers: [
+          { key: "Content-Type", value: "application/json" },
+          { key: "Cache-Control", value: "public, max-age=300" },
+        ],
+      },
+      {
         // Later rules win. A year-long edge copy of robots.txt kept blocking
         // Gemini for weeks after the route had changed.
         source: "/robots.txt",
