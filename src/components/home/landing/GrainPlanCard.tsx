@@ -7,7 +7,7 @@ import { GlitchAscii } from './GlitchAscii';
 
 /** White frost with the hero's baby blue rising from the bottom, as on the other landing cards. */
 const CARD_MIST =
-  'linear-gradient(185deg, rgba(164, 210, 255, 0) 18%, rgba(164, 210, 255, 0.68) 100%), linear-gradient(to bottom right, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.7))';
+  'linear-gradient(185deg, rgba(164, 210, 255, 0) 46%, rgba(164, 210, 255, 0.38) 100%), linear-gradient(to bottom right, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82))';
 import FloraDataLayer from './FloraDataLayer';
 
 /* One "tri" scene per card (see BokehGradient): three colours in 60/30/10 —
@@ -208,9 +208,8 @@ export function GrainPlanCard({
     const hi = Boolean(badge);
     return (
       <div
-        className={`relative isolate row-span-6 grid-cols-[minmax(0,1fr)] grid-rows-subgrid gap-y-0 overflow-hidden rounded-[24px] bg-transparent ring-1 ring-white/75 ${
-          hi ? 'shadow-[0_30px_50px_-26px_rgba(140,40,160,0.45)]' : 'shadow-[0_24px_40px_-28px_rgba(20,30,60,0.35)]'
-        }`}
+        className={`relative isolate row-span-6 grid-cols-[minmax(0,1fr)] grid-rows-subgrid gap-y-0 overflow-hidden rounded-[24px] bg-transparent ring-1 ring-white/75 ${'shadow-[0_24px_40px_-28px_rgba(20,30,60,0.22)]'
+          }`}
         style={SUBGRID}
       >
         <div
@@ -245,9 +244,8 @@ export function GrainPlanCard({
             </span>
           )}
           <h3
-            className={`absolute left-6 right-6 whitespace-pre-line font-light tracking-[-0.03em] text-[#17181c] [text-shadow:0_1px_14px_rgba(255,255,255,0.6)] ${
-              title.length > 14 ? 'bottom-5 text-[28px] leading-[1.08]' : 'bottom-6 text-[34px] leading-none'
-            }`}
+            className={`absolute left-6 right-6 whitespace-pre-line font-light tracking-[-0.03em] text-[#17181c] [text-shadow:0_1px_14px_rgba(255,255,255,0.6)] ${title.length > 14 ? 'bottom-5 text-[28px] leading-[1.08]' : 'bottom-6 text-[34px] leading-none'
+              }`}
           >
             {title}
           </h3>

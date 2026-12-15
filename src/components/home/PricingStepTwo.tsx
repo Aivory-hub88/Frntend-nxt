@@ -201,15 +201,11 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
       {landing && <CtaCursor />}
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Header */}
-        <div className="mb-20 text-center">
-          <div className="inline-block mb-6">
-            <div className="flex items-center justify-center gap-2.5">
-              <span className="text-[22px] md:text-[26px] font-extrabold text-[#494949]">Step 2 — Operating Plan</span>
-              <StepIcon />
-            </div>
-            <div className="w-full h-[3px] bg-[#c4c9b8] mt-2 rounded-full" />
-          </div>
-          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
+        <div className="mb-16 text-center">
+          <p className="mb-3 text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.16em] text-[#6e6e73]">
+            <span className="text-[#111214]">02</span> &middot; Operating Plan
+          </p>
+          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
 
         {/* Billing period toggle hidden per launch directive (only currency toggle remains visible) */}

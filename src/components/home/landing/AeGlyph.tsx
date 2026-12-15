@@ -10,7 +10,7 @@ const GLYPHS = {
     tone: 'blue',
     art: (
       <>
-        <rect x="14" y="9" width="20" height="18" rx="3" fill="#ffc83d" />
+        <rect x="14" y="9" width="20" height="18" rx="3" fill="#94a3b8" />
         <path d="M9 19.5c0-2.2 2.4-3.5 4.200-2.3L24 24.500l10.800-7.300c1.8-1.2 4.200.1 4.200 2.3V34a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill={W} fillOpacity=".92" />
       </>
     ),
@@ -20,7 +20,7 @@ const GLYPHS = {
     art: (
       <>
         <path d="M21 9c1.700 9 4.800 12.200 13.500 14-8.700 1.800-11.800 5-13.500 14-1.700-9-4.800-12.200-13.500-14C16.200 21.200 19.300 18 21 9z" fill={W} fillOpacity=".95" />
-        <path d="M34 27c.8 4.400 2.300 5.900 6.500 6.800-4.200.9-5.7 2.400-6.500 6.700-.8-4.300-2.3-5.800-6.500-6.700 4.200-.9 5.7-2.4 6.500-6.8z" fill="#d6ff7a" />
+        <path d="M34 27c.8 4.400 2.300 5.900 6.500 6.800-4.200.9-5.7 2.400-6.500 6.700-.8-4.300-2.3-5.800-6.500-6.700 4.200-.9 5.7-2.4 6.500-6.8z" fill="#60a5fa" />
       </>
     ),
   },
@@ -28,8 +28,8 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <rect x="9" y="8" width="21" height="26" rx="4.500" fill="#2f6bf5" />
-        <rect x="18" y="14" width="21" height="26" rx="4.500" fill="#6cc4ff" fillOpacity=".82" />
+        <rect x="9" y="8" width="21" height="26" rx="4.500" fill="#60a5fa" />
+        <rect x="18" y="14" width="21" height="26" rx="4.500" fill="#e2e8f0" fillOpacity=".82" />
         <path d="M23 27.500l4 4 7-8" fill="none" stroke={W} strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
@@ -70,7 +70,7 @@ const GLYPHS = {
     art: (
       <>
         <circle cx="24" cy="24" r="15" fill={W} fillOpacity=".92" />
-        <path d="M17 24.500l5 5 9.500-10.500" fill="none" stroke="#8d95a3" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M17 24.500l5 5 9.500-10.500" fill="none" stroke="#111318" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -79,7 +79,7 @@ const GLYPHS = {
     art: (
       <>
         <circle cx="24" cy="24" r="15" fill={W} fillOpacity=".94" />
-        <path d="M17 24.500l5 5 9.500-10.500" fill="none" stroke="#17c270" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M17 24.500l5 5 9.500-10.500" fill="none" stroke="#111318" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -87,9 +87,9 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <rect x="11" y="8" width="26" height="24" rx="4" fill="#ff5a4f" />
-        <rect x="11" y="14" width="26" height="22" rx="4" fill="#ffc83d" />
-        <rect x="11" y="20" width="26" height="20" rx="4" fill="#2f6bf5" />
+        <rect x="11" y="8" width="26" height="24" rx="4" fill="#60a5fa" />
+        <rect x="11" y="14" width="26" height="22" rx="4" fill="#94a3b8" />
+        <rect x="11" y="20" width="26" height="20" rx="4" fill="#60a5fa" />
         <rect x="17" y="27" width="14" height="3" rx="1.500" fill={W} />
         <rect x="17" y="33" width="9" height="3" rx="1.500" fill={W} fillOpacity=".7" />
       </>
@@ -100,7 +100,7 @@ const GLYPHS = {
     art: (
       <>
         <path d="M6 24c4.500-8 10.500-12 18-12s13.500 4 18 12c-4.500 8-10.500 12-18 12S10.500 32 6 24z" fill={W} fillOpacity=".92" />
-        <circle cx="24" cy="24" r="8" fill="#1e2a44" />
+        <circle cx="24" cy="24" r="8" fill="#111318" />
         <circle cx="27" cy="21" r="2.600" fill={W} />
       </>
     ),
@@ -110,8 +110,8 @@ const GLYPHS = {
     art: (
       <>
         <rect x="10" y="9" width="28" height="31" rx="5" fill={W} fillOpacity=".94" />
-        <path d="M28 9h6v13l-3-2.600-3 2.600z" fill="#ff5a4f" />
-        <path d="M16 29l4 4 9-9.500" fill="none" stroke="#f0a400" strokeWidth="3.600" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M28 9h6v13l-3-2.600-3 2.600z" fill="#60a5fa" />
+        <path d="M16 29l4 4 9-9.500" fill="none" stroke="#111318" strokeWidth="3.600" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -119,9 +119,9 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <path d="M19 15h8a5 5 0 0 1 5 5v8" fill="none" stroke="#c3c9d4" strokeWidth="3" strokeLinecap="round" />
-        <rect x="8" y="8" width="17" height="17" rx="5" fill="#2f6bf5" />
-        <rect x="23" y="23" width="17" height="17" rx="5" fill="#1fce7b" fillOpacity=".9" />
+        <path d="M19 15h8a5 5 0 0 1 5 5v8" fill="none" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+        <rect x="8" y="8" width="17" height="17" rx="5" fill="#60a5fa" />
+        <rect x="23" y="23" width="17" height="17" rx="5" fill="#e2e8f0" fillOpacity=".9" />
       </>
     ),
   },
@@ -130,7 +130,7 @@ const GLYPHS = {
     art: (
       <>
         <path d="M24 7l15 5v11c0 9-5.800 15-15 18-9.200-3-15-9-15-18V12z" fill={W} fillOpacity=".93" />
-        <path d="M16.500 24l5.500 5.500 10-11" fill="none" stroke="#17bd96" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16.500 24l5.500 5.500 10-11" fill="none" stroke="#111318" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -139,7 +139,7 @@ const GLYPHS = {
     art: (
       <>
         <circle cx="24" cy="24" r="15" fill={W} fillOpacity=".94" />
-        <path d="M29 18.500c-1-2-3-2.800-5.200-2.800-2.800 0-4.800 1.500-4.800 3.800 0 5.500 10.500 2.800 10.500 8.600 0 2.500-2.300 4.200-5.400 4.200-2.600 0-4.700-1.100-5.600-3.200M24 12.500v3M24 32.500v3" fill="none" stroke="#17c270" strokeWidth="3" strokeLinecap="round" />
+        <path d="M29 18.500c-1-2-3-2.800-5.200-2.800-2.800 0-4.800 1.500-4.800 3.800 0 5.500 10.500 2.800 10.500 8.600 0 2.500-2.300 4.200-5.400 4.200-2.600 0-4.700-1.100-5.600-3.200M24 12.500v3M24 32.500v3" fill="none" stroke="#111318" strokeWidth="3" strokeLinecap="round" />
       </>
     ),
   },
@@ -150,7 +150,7 @@ const GLYPHS = {
         <rect x="9" y="28" width="8" height="12" rx="3" fill={W} fillOpacity=".55" />
         <rect x="20" y="22" width="8" height="18" rx="3" fill={W} fillOpacity=".75" />
         <rect x="31" y="15" width="8" height="25" rx="3" fill={W} />
-        <path d="M10 20l9-8 6 4 11-9" fill="none" stroke="#ffd25a" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 20l9-8 6 4 11-9" fill="none" stroke="#60a5fa" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -191,9 +191,9 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <path d="M24 8l15 7.500-15 7.500-15-7.500z" fill="#ffc83d" />
-        <path d="M9 15.500L24 23v18L9 33.500z" fill="#f09a1a" />
-        <path d="M39 15.500L24 23v18l15-7.500z" fill="#f8ab17" fillOpacity=".85" />
+        <path d="M24 8l15 7.500-15 7.500-15-7.500z" fill="#94a3b8" />
+        <path d="M9 15.500L24 23v18L9 33.500z" fill="#64748b" />
+        <path d="M39 15.500L24 23v18l15-7.500z" fill="#cbd5e1" fillOpacity=".85" />
       </>
     ),
   },
@@ -213,7 +213,7 @@ const GLYPHS = {
       <>
         <path d="M29 29l10 10" fill="none" stroke={W} strokeWidth="6" strokeLinecap="round" />
         <circle cx="21" cy="21" r="13" fill={W} fillOpacity=".95" />
-        <path d="M15 25v-3M21 25v-8M27 25v-5" fill="none" stroke="#2563f0" strokeWidth="3" strokeLinecap="round" />
+        <path d="M15 25v-3M21 25v-8M27 25v-5" fill="none" stroke="#111318" strokeWidth="3" strokeLinecap="round" />
       </>
     ),
   },
@@ -221,8 +221,8 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <circle cx="22" cy="26" r="15" fill="#2f6bf5" />
-        <path d="M26 22V7a15 15 0 0 1 15 15z" fill="#1fce7b" />
+        <circle cx="22" cy="26" r="15" fill="#60a5fa" />
+        <path d="M26 22V7a15 15 0 0 1 15 15z" fill="#e2e8f0" />
         <circle cx="22" cy="26" r="6" fill={W} />
       </>
     ),
@@ -232,7 +232,7 @@ const GLYPHS = {
     art: (
       <>
         <circle cx="24" cy="24" r="15" fill={W} fillOpacity=".95" />
-        <path d="M9 24h30M24 9c-10 9-10 21 0 30M24 9c10 9 10 21 0 30" fill="none" stroke="#2563f0" strokeWidth="2.600" strokeLinecap="round" />
+        <path d="M9 24h30M24 9c-10 9-10 21 0 30M24 9c10 9 10 21 0 30" fill="none" stroke="#111318" strokeWidth="2.600" strokeLinecap="round" />
       </>
     ),
   },
@@ -241,8 +241,8 @@ const GLYPHS = {
     art: (
       <>
         <path d="M13 12a4 4 0 0 1 4-4h12l8 8v20a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill={W} fillOpacity=".95" />
-        <path d="M29 8l8 8h-8z" fill="#ffe3a1" />
-        <path d="M19 24h12M19 31h8" fill="none" stroke="#f0a400" strokeWidth="3" strokeLinecap="round" />
+        <path d="M29 8l8 8h-8z" fill="#94a3b8" />
+        <path d="M19 24h12M19 31h8" fill="none" stroke="#111318" strokeWidth="3" strokeLinecap="round" />
       </>
     ),
   },
@@ -250,10 +250,10 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <rect x="9" y="9" width="14" height="14" rx="4.500" fill="#2f6bf5" />
-        <rect x="25" y="9" width="14" height="14" rx="7" fill="#ffc83d" />
-        <rect x="9" y="25" width="14" height="14" rx="4.500" fill="#1fce7b" />
-        <rect x="25" y="25" width="14" height="14" rx="4.500" fill="#ff5a4f" />
+        <rect x="9" y="9" width="14" height="14" rx="4.500" fill="#60a5fa" />
+        <rect x="25" y="9" width="14" height="14" rx="7" fill="#94a3b8" />
+        <rect x="9" y="25" width="14" height="14" rx="4.500" fill="#e2e8f0" />
+        <rect x="25" y="25" width="14" height="14" rx="4.500" fill="#60a5fa" />
       </>
     ),
   },
@@ -265,7 +265,7 @@ const GLYPHS = {
         <rect x="16" y="6" width="5" height="13" rx="2.500" fill={W} fillOpacity=".7" />
         <rect x="27" y="6" width="5" height="13" rx="2.500" fill={W} fillOpacity=".7" />
         <path d="M11 18a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v5a13 13 0 0 1-26 0z" fill={W} />
-        <circle cx="24" cy="24" r="4" fill="#2563f0" />
+        <circle cx="24" cy="24" r="4" fill="#111318" />
       </>
     ),
   },
@@ -274,8 +274,8 @@ const GLYPHS = {
     art: (
       <>
         <path d="M15 14c8-7 18-4 20 5M33 34c-8 7-18 4-20-5" fill="none" stroke={W} strokeOpacity=".55" strokeWidth="3.200" strokeLinecap="round" />
-        <circle cx="14" cy="22" r="8" fill="#4a90ff" />
-        <circle cx="34" cy="26" r="8" fill="#35d98b" />
+        <circle cx="14" cy="22" r="8" fill="#60a5fa" />
+        <circle cx="34" cy="26" r="8" fill="#cbd5e1" />
       </>
     ),
   },
@@ -293,8 +293,8 @@ const GLYPHS = {
     art: (
       <>
         <rect x="10" y="8" width="23" height="30" rx="5" fill={W} fillOpacity=".95" />
-        <path d="M16 17h11M16 24h7" fill="none" stroke="#f0a400" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="32" cy="32" r="9" fill="#17c270" />
+        <path d="M16 17h11M16 24h7" fill="none" stroke="#111318" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="32" cy="32" r="9" fill="#60a5fa" />
         <path d="M28 32l3 3 5-6" fill="none" stroke={W} strokeWidth="2.800" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
@@ -325,8 +325,8 @@ const GLYPHS = {
       <>
         <path d="M16 23v-6a8 8 0 0 1 16 0v6" fill="none" stroke={W} strokeOpacity=".7" strokeWidth="4.500" strokeLinecap="round" />
         <rect x="11" y="21" width="26" height="20" rx="6" fill={W} />
-        <circle cx="24" cy="29" r="3.500" fill="#17c270" />
-        <path d="M24 30v5" stroke="#17c270" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="24" cy="29" r="3.500" fill="#60a5fa" />
+        <path d="M24 30v5" stroke="#111318" strokeWidth="3" strokeLinecap="round" />
       </>
     ),
   },
@@ -335,8 +335,8 @@ const GLYPHS = {
     art: (
       <>
         <rect x="12" y="8" width="24" height="32" rx="5" fill={W} fillOpacity=".92" />
-        <path d="M18 17h12M18 24h12M18 31h7" fill="none" stroke="#b6a1f5" strokeWidth="3" strokeLinecap="round" />
-        <path d="M9 39L39 9" fill="none" stroke="#7650e6" strokeWidth="7" strokeLinecap="round" />
+        <path d="M18 17h12M18 24h12M18 31h7" fill="none" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
+        <path d="M9 39L39 9" fill="none" stroke="#60a5fa" strokeWidth="7" strokeLinecap="round" />
         <path d="M9 39L39 9" fill="none" stroke={W} strokeWidth="3.200" strokeLinecap="round" />
       </>
     ),
@@ -346,8 +346,8 @@ const GLYPHS = {
     art: (
       <>
         <path d="M24 7l15 5v11c0 9-5.800 15-15 18-9.200-3-15-9-15-18V12z" fill={W} fillOpacity=".93" />
-        <circle cx="24" cy="21" r="5" fill="#14bd98" />
-        <path d="M21.500 23h5l1.500 9h-8z" fill="#14bd98" />
+        <circle cx="24" cy="21" r="5" fill="#111318" />
+        <path d="M21.500 23h5l1.500 9h-8z" fill="#111318" />
       </>
     ),
   },
@@ -372,7 +372,7 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <path d="M15 24h18" fill="none" stroke="#a3abb8" strokeWidth="5" strokeLinecap="round" />
+        <path d="M15 24h18" fill="none" stroke="#111318" strokeWidth="5" strokeLinecap="round" />
       </>
     ),
   },
@@ -380,7 +380,7 @@ const GLYPHS = {
     tone: 'white',
     art: (
       <>
-        <path d="M13 25l7.500 7.500L35 17" fill="none" stroke="#2563f0" strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M13 25l7.500 7.500L35 17" fill="none" stroke="#111318" strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -410,7 +410,7 @@ const GLYPHS = {
     tone: 'blue',
     art: (
       <>
-        <rect x="14" y="8" width="20" height="14" rx="3" fill="#ffc83d" />
+        <rect x="14" y="8" width="20" height="14" rx="3" fill="#94a3b8" />
         <path d="M8 16c6-2.500 11.500-1.500 15 1.500V40c-3.500-3-9-4-15-1.500z" fill={W} />
         <path d="M40 16c-6-2.500-11.500-1.500-15 1.500V40c3.500-3 9-4 15-1.500z" fill={W} fillOpacity=".72" />
       </>
@@ -422,9 +422,9 @@ const GLYPHS = {
       <>
         <circle cx="22" cy="26" r="15" fill={W} fillOpacity=".55" />
         <circle cx="22" cy="26" r="9" fill={W} />
-        <circle cx="22" cy="26" r="3.500" fill="#f0a21c" />
-        <path d="M22 26L36 12" fill="none" stroke="#2f6bf5" strokeWidth="3.500" strokeLinecap="round" />
-        <path d="M33 8l1 6 6 1 3-5-4 .5-.5-4z" fill="#2f6bf5" />
+        <circle cx="22" cy="26" r="3.500" fill="#60a5fa" />
+        <path d="M22 26L36 12" fill="none" stroke="#60a5fa" strokeWidth="3.500" strokeLinecap="round" />
+        <path d="M33 8l1 6 6 1 3-5-4 .5-.5-4z" fill="#60a5fa" />
       </>
     ),
   },
@@ -432,7 +432,7 @@ const GLYPHS = {
     tone: 'violet',
     art: (
       <>
-        <rect x="17" y="8" width="14" height="14" rx="3.500" fill="#ffc83d" />
+        <rect x="17" y="8" width="14" height="14" rx="3.500" fill="#94a3b8" />
         <rect x="8.500" y="24" width="15" height="15" rx="3.500" fill={W} />
         <rect x="24.500" y="24" width="15" height="15" rx="3.500" fill={W} fillOpacity=".68" />
       </>
@@ -443,7 +443,7 @@ const GLYPHS = {
     art: (
       <>
         <circle cx="24" cy="24" r="16" fill={W} fillOpacity=".94" />
-        <path d="M31.500 16.500L27 27l-6-6z" fill="#ff5a4f" />
+        <path d="M31.500 16.500L27 27l-6-6z" fill="#60a5fa" />
         <path d="M16.500 31.500L21 21l6 6z" fill="#9aa3b2" />
       </>
     ),
@@ -453,7 +453,7 @@ const GLYPHS = {
     art: (
       <>
         <rect x="7" y="10" width="34" height="28" rx="5" fill={W} fillOpacity=".94" />
-        <path d="M19 19l-6 5.500 6 5.500M29 19l6 5.500-6 5.500" fill="none" stroke="#1f9d8b" strokeWidth="3.500" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M19 19l-6 5.500 6 5.500M29 19l6 5.500-6 5.500" fill="none" stroke="#111318" strokeWidth="3.500" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -461,9 +461,9 @@ const GLYPHS = {
     tone: 'violet',
     art: (
       <>
-        <rect x="13" y="8" width="26" height="22" rx="4.500" fill="#ffc83d" />
+        <rect x="13" y="8" width="26" height="22" rx="4.500" fill="#94a3b8" />
         <rect x="8" y="16" width="28" height="23" rx="4.500" fill={W} fillOpacity=".92" />
-        <path d="M18.500 22v11l9.500-5.500z" fill="#6f55e0" />
+        <path d="M18.500 22v11l9.500-5.500z" fill="#111318" />
       </>
     ),
   },
@@ -472,11 +472,11 @@ const GLYPHS = {
     tone: 'blue',
     art: (
       <>
-        <rect x="6" y="13" width="23" height="19" rx="3.500" fill="#ffc83d" />
+        <rect x="6" y="13" width="23" height="19" rx="3.500" fill="#94a3b8" />
         <path d="M27 19h8.500l6 6.500V32a2.500 2.500 0 0 1-2.500 2.500H27z" fill={W} fillOpacity=".95" />
-        <circle cx="16" cy="35" r="4.800" fill="#1e2a44" />
+        <circle cx="16" cy="35" r="4.800" fill="#111318" />
         <circle cx="16" cy="35" r="1.700" fill={W} />
-        <circle cx="35" cy="35" r="4.800" fill="#1e2a44" />
+        <circle cx="35" cy="35" r="4.800" fill="#111318" />
         <circle cx="35" cy="35" r="1.700" fill={W} />
       </>
     ),
@@ -485,9 +485,9 @@ const GLYPHS = {
     tone: 'ink',
     art: (
       <>
-        <path d="M22 39L33.500 17 45 39z" fill="#ffc83d" />
+        <path d="M22 39L33.500 17 45 39z" fill="#94a3b8" />
         <path d="M3 39L18 11l15 28z" fill={W} fillOpacity=".94" />
-        <path d="M34 27.500l4.500 4.500-4.500 6.500-4.500-6.500z" fill="#6cc4ff" />
+        <path d="M34 27.500l4.500 4.500-4.500 6.500-4.500-6.500z" fill="#e2e8f0" />
       </>
     ),
   },

@@ -1,12 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useLanguage } from '@/components/context/LanguageContext';
 import PricingStepOne from '@/components/home/PricingStepOne';
 import PricingStepTwo from '@/components/home/PricingStepTwo';
 import PaymentMethods from '@/components/home/PaymentMethods';
-import { trackEvent } from '@/lib/analytics';
 import s from './landing.module.css';
 
 // Section 8 — Pricing: keeps currency toggle (IDR / USD), resolves free vs paid diagnostic,
@@ -32,39 +31,47 @@ export default function LandingPricing({ headingAs: Heading = 'h2', compact = fa
             <span className={s.dim}>and ongoing AI operations</span>
           </Heading>
 
-          {/* Free vs. paid clarity — clean editorial lede, no boxed banner */}
-          <p className={s.lede}>
-            Start free with a{' '}
-            <Link
-              href="/free-diagnostic"
-              onClick={() => trackEvent('signup_click', { location: 'pricing' })}
-              className="font-semibold text-[#0f1f26] underline underline-offset-4 hover:opacity-75"
-            >
-              3-minute business check
-            </Link>
-            , no card needed. Pay only when you want the full diagnostic or a monthly plan
-          </p>
-
-          {/* Currency toggle — kept visible per directive */}
+          {/* Currency toggle — GPU-composited Liquid Glass swell pill */}
           <div className="sticky top-24 z-50 flex justify-center mt-2">
             <div
-              className="bg-white/75 p-1.5 rounded-full inline-flex border border-[#494949]/15 shadow-sm backdrop-blur-md"
               role="group"
               aria-label="Currency"
+              className="relative inline-flex items-center gap-1 rounded-full bg-black/[0.055] p-1.5 backdrop-blur-xl shadow-[inset_0_1.5px_2px_rgba(15,23,42,0.07),0_1px_0_rgba(255,255,255,0.9)]"
             >
-              {(['IDR', 'USD'] as const).map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-pressed={activeCurrency === c}
-                  onClick={() => setCurrency(c)}
-                  className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
-                    activeCurrency === c ? 'bg-[#c4c9b8] text-[#1a1a1a] shadow-sm' : 'text-[#494949]/60 hover:text-[#494949]'
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
+              {(['IDR', 'USD'] as const).map((c) => {
+                const isSelected = activeCurrency === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setCurrency(c)}
+                    className={`relative z-10 inline-flex h-8 cursor-pointer items-center justify-center rounded-full px-5 text-[13px] font-semibold select-none transition-colors duration-200 active:scale-[0.97] ${
+                      isSelected ? 'text-[#111214]' : 'text-[#52525b] hover:text-[#111214]'
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="pricing-currency-liquid-lens"
+                        aria-hidden="true"
+                        transition={{
+                          layout: { type: 'spring', stiffness: 360, damping: 26, mass: 0.85 },
+                        }}
+                        className="pointer-events-none absolute inset-0 -z-10 rounded-full"
+                      >
+                        <motion.span
+                          key={activeCurrency}
+                          initial={{ scaleX: 1.08, scaleY: 1.24, opacity: 0.72 }}
+                          animate={{ scaleX: 1, scaleY: 1, opacity: 1 }}
+                          transition={{ type: 'spring', stiffness: 300, damping: 20, mass: 0.8 }}
+                          className="block h-full w-full rounded-full bg-gradient-to-b from-white/95 via-white/85 to-white/75 backdrop-blur-md backdrop-saturate-[200%] shadow-[0_8px_22px_-6px_rgba(15,23,42,0.22),0_0_0_0.5px_rgba(15,23,42,0.08),inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-1.5px_2px_rgba(148,163,184,0.28)]"
+                        />
+                      </motion.span>
+                    )}
+                    {c}
+                  </button>
+                );
+              })}
             </div>
           </div>
           <PaymentMethods />
