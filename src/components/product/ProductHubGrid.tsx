@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PRODUCT_CATEGORIES, type ProductCategory } from '@/lib/product-catalog';
 import AeGlyph, { type GlyphName } from '@/components/home/landing/AeGlyph';
 import LandingCta from '@/components/home/landing/LandingCta';
+import { GlassCard } from '@/components/liquid-glass';
 import { SignupLink } from '@/components/analytics/SignupLink';
 
 const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
@@ -17,15 +18,21 @@ const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
 export function ProductHubGrid() {
   return (
     <section
-      className="bg-[#f5f6f7] text-[#0f1f26] pb-24 pt-10 md:pb-32 md:pt-14"
-      style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
+      className="relative overflow-hidden bg-[#f5f6f7] text-[#0f1f26] pb-24 pt-10 md:pb-32 md:pt-14"
+      style={{
+        fontFamily: "var(--font-manrope), 'Manrope', sans-serif",
+        backgroundImage:
+          'radial-gradient(48% 36% at 18% 16%, rgba(58, 99, 255, 0.09) 0%, rgba(245, 246, 247, 0) 70%), radial-gradient(44% 34% at 84% 48%, rgba(56, 189, 248, 0.09) 0%, rgba(245, 246, 247, 0) 72%), radial-gradient(50% 34% at 50% 92%, rgba(58, 99, 255, 0.08) 0%, rgba(245, 246, 247, 0) 72%)',
+      }}
     >
       <div className="mx-auto max-w-[1480px] px-6 md:px-12 lg:px-24">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PRODUCT_CATEGORIES.map((category) => (
-            <div
+            <GlassCard
               key={category.id}
-              className="group flex flex-col justify-between last:lg:col-span-3 rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-black/15 hover:bg-white hover:shadow-[0_24px_52px_-22px_rgba(15,23,42,0.18)]"
+              tint={0.76}
+              blur={12}
+              className="group relative flex flex-col justify-between last:lg:col-span-3 rounded-[26px] p-8 ring-1 ring-white/85 transition-transform duration-300 hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-center gap-3.5">
@@ -86,7 +93,7 @@ export function ProductHubGrid() {
                   {`Explore ${category.title}`}
                 </LandingCta>
               </div>
-            </div>
+            </GlassCard>
           ))}
         </div>
       </div>

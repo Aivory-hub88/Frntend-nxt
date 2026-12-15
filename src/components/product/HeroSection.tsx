@@ -31,13 +31,13 @@ export function HeroSection({
       style={{
         fontFamily: "var(--font-manrope), 'Manrope', sans-serif",
         backgroundImage:
-          "radial-gradient(65% 75% at 50% 0%, rgba(58, 99, 255, 0.07) 0%, rgba(245, 246, 247, 0) 70%)",
+          "radial-gradient(60% 80% at 50% 0%, rgba(58, 99, 255, 0.11) 0%, rgba(56, 189, 248, 0.04) 42%, rgba(245, 246, 247, 0) 75%)",
       }}
     >
       <div className="mx-auto max-w-[1480px] px-6 pb-8 pt-32 md:px-12 md:pb-12 md:pt-40 lg:px-24">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
           <div className={rightVisual ? "min-w-0 max-w-2xl" : "min-w-0 flex-1"}>
-            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#0f1f26]/70">
+            <p className="inline-flex items-center rounded-full bg-white/75 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#0f1f26]/75 backdrop-blur-md ring-1 ring-black/[0.06] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]">
               {suiteLabel ? `${eyebrow} · ${suiteLabel}` : eyebrow}
             </p>
 
