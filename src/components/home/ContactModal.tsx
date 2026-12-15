@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
+import { GlassButton, GlassCard } from '@/components/liquid-glass';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -19,9 +20,7 @@ const FIELDS = [
 
 const LABEL = 'mb-1.5 block text-[13px] font-medium text-[#0f1f26]/75';
 const FIELD =
-  'w-full rounded-[14px] border border-white/70 bg-white/40 px-4 py-3 text-[15px] text-[#0f1f26] placeholder-[#0f1f26]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] outline-none transition focus:border-[#2563f0]/60 focus:bg-white/80 focus:ring-4 focus:ring-[#2563f0]/15 disabled:opacity-60';
-const PRIMARY =
-  'inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border-none bg-[#2563f0] px-6 text-[15px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(37,99,240,0.7)] transition hover:bg-[#1d54d6] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-[14px] border border-black/[0.09] bg-white/80 px-4 py-3 text-[15px] text-[#0f1f26] placeholder-[#0f1f26]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] outline-none transition focus:border-[#0071e3]/60 focus:bg-white focus:ring-4 focus:ring-[#0071e3]/15 disabled:opacity-60';
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [formData, setFormData] = useState({ name: '', company: '', email: '', message: '' });
@@ -70,38 +69,34 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   // portal: keeps the overlay above the navbar whatever section opened it
   return createPortal(
     <div
-      className="fixed inset-0 z-[10000] flex overflow-y-auto bg-[#0f1f26]/10 p-4"
+      className="fixed inset-0 z-[10000] flex overflow-y-auto bg-[#0f1f26]/35 p-4 backdrop-blur-md"
       style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      {/* colour behind the glass, so the blur has something to show on a white page */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-1/2 top-1/2 h-[640px] w-[760px] max-w-[100vw] -translate-x-1/2 -translate-y-1/2"
-        style={{
-          background:
-            'radial-gradient(42% 40% at 22% 28%, rgba(58,99,255,0.55), transparent 70%), radial-gradient(40% 42% at 80% 36%, rgba(150,110,255,0.45), transparent 70%), radial-gradient(46% 40% at 55% 82%, rgba(255,150,90,0.42), transparent 70%)',
-        }}
-      />
-      <div
+      <GlassCard
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="signin-modal-card relative m-auto w-full max-w-[540px] rounded-[28px] p-6 text-[#0f1f26] sm:p-8"
-        style={{
-          background:
-            'linear-gradient(135deg, rgba(255,255,255,0.58), rgba(255,255,255,0.26) 48%, rgba(255,255,255,0.4))',
-          WebkitBackdropFilter: 'blur(26px) saturate(190%)',
-          backdropFilter: 'blur(26px) saturate(190%)',
-          boxShadow:
-            'inset 0 1px 0.5px rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.55), 0 40px 80px -28px rgba(15,31,38,0.45)',
+        tint={0.88}
+        blur={16}
+        optics={{
+          tintColor: '#ffffff',
+          dark: {
+            tintColor: '#ffffff',
+            tint: 0.88,
+            borderColor: '#ffffff',
+            borderAlpha: 0.8,
+            outlineColor: '#0f172a',
+            outlineAlpha: 0.08,
+          },
         }}
+        className="signin-modal-card relative m-auto w-full max-w-[540px] rounded-[28px] p-6 !text-[#0f1f26] ring-1 ring-white/90 sm:p-8"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/[0.05] text-[#0f1f26]/60 transition hover:bg-black/10 hover:text-[#0f1f26]"
+          className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/[0.06] text-[#0f1f26]/65 transition hover:bg-black/10 hover:text-[#0f1f26]"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d="M2 2l10 10M12 2L2 12" />
@@ -164,9 +159,14 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 </p>
               )}
 
-              <button type="submit" disabled={busy} className={`${PRIMARY} mt-1 sm:col-span-2`}>
+              <GlassButton
+                type="submit"
+                disabled={busy}
+                material="tinted"
+                className="mt-1 min-h-[48px] w-full bg-[#0071e3] text-[15px] font-semibold text-white sm:col-span-2"
+              >
                 {busy ? 'Sending' : 'Send message'}
-              </button>
+              </GlassButton>
             </form>
           </>
         ) : (
@@ -175,12 +175,17 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               Message sent
             </h2>
             <p className="mb-6 mt-2 text-[15px] font-light text-[#0f1f26]/70">We will be in touch soon</p>
-            <button type="button" onClick={onClose} className={PRIMARY}>
+            <GlassButton
+              type="button"
+              onClick={onClose}
+              material="tinted"
+              className="min-h-[48px] w-full bg-[#0071e3] text-[15px] font-semibold text-white"
+            >
               Close
-            </button>
+            </GlassButton>
           </div>
         )}
-      </div>
+      </GlassCard>
     </div>,
     document.body,
   );
