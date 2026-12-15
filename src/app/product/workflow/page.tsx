@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
@@ -7,6 +6,8 @@ import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import WorkflowBuilderDemo from '@/components/home/landing/WorkflowBuilderDemo';
+import LandingCta from '@/components/home/landing/LandingCta';
+import { GlassCard } from '@/components/liquid-glass';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
@@ -16,16 +17,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/product/workflow' },
 };
 
-const TEMPLATE_TAGS = [
-  'EMAIL TRIAGE',
-  'LEAD ROUTING',
-  'DOC PARSING',
-  'ALERTS',
-  'ANALYTICS',
-  'CHATBOT',
-  'INVOICE',
-  'CRM SYNC',
-  'SCHEDULER',
+const TEMPLATE_BLUEPRINTS = [
+  { name: 'Lead Qualification & CRM Routing', dept: 'Sales', flow: 'Form → BANT Score → HubSpot' },
+  { name: 'Overdue Invoice Chasing', dept: 'Finance', flow: 'ERP Trigger → Draft → Approval' },
+  { name: 'Inbound Support Ticket Triage', dept: 'Support', flow: 'Email / WhatsApp → Classify → Reply' },
+  { name: 'Document Parsing & PO Sync', dept: 'Operations', flow: 'PDF → Extract → Odoo / ERP' },
+  { name: 'Weekly Executive Digest', dept: 'Leadership', flow: 'Metrics → Summarize → Slack' },
 ];
 
 const INTEGRATIONS: Array<{ name: string; icon: string; tint?: string }> = [
@@ -142,27 +139,41 @@ export default function ProductWorkflowPage() {
             'Pre-wired human approval gates and error alerts',
           ]}
           visual={
-            <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <div className="flex flex-wrap gap-2.5">
-                {TEMPLATE_TAGS.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-black/[0.08] bg-[#f5f6f7] px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-[#0f1f26]"
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="flex items-center justify-between border-b border-black/[0.07] px-6 py-4">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/55">
+                  Production Blueprints
+                </span>
+                <span className="font-mono text-[11px] text-[#0f1f26]/45">n8n · Ready to deploy</span>
+              </div>
+
+              <div className="divide-y divide-black/[0.06]">
+                {TEMPLATE_BLUEPRINTS.map((bp) => (
+                  <div
+                    key={bp.name}
+                    className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 transition-colors hover:bg-black/[0.02]"
                   >
-                    {tag}
-                  </span>
+                    <div>
+                      <div className="text-[14.5px] font-medium text-[#0f1f26]">{bp.name}</div>
+                      <div className="mt-0.5 font-mono text-[11.5px] text-[#0f1f26]/50">
+                        {bp.flow}
+                      </div>
+                    </div>
+                    <span className="text-[12px] font-medium text-[#0f1f26]/55">{bp.dept}</span>
+                  </div>
                 ))}
               </div>
-              <div className="mt-8 border-t border-black/[0.07] pt-5">
-                <Link
-                  href="/templates/lead-qualification"
-                  className="inline-flex items-center gap-2 text-[14px] font-medium text-[#0f1f26] no-underline hover:opacity-75"
-                >
-                  <span>View Lead Qualification Template</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
+
+              <div className="border-t border-black/[0.07] px-6 py-5">
+                <LandingCta href="/templates/lead-qualification" ghost>
+                  View Lead Qualification Template
+                </LandingCta>
               </div>
-            </div>
+            </GlassCard>
           }
         />
 

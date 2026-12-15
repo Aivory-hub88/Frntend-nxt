@@ -6,6 +6,7 @@ import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import GrainBanner, { PALETTES } from '@/components/home/landing/GrainBanner';
+import { GlassCard } from '@/components/liquid-glass';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
@@ -152,30 +153,66 @@ export default function ProductAgentsPage() {
           ]}
           reverse
           visual={
-            <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#0f1f26]/55">
-                <span>Active · WhatsApp · Telegram · Email</span>
-                <span className="rounded-full bg-[#17c270]/15 px-2.5 py-0.5 font-semibold text-[#0e6b5e]">
-                  Resolved
-                </span>
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="flex items-center justify-between border-b border-black/[0.07] px-6 py-4">
+                <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#0f1f26]/60">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0071e3]" aria-hidden="true" />
+                  <span>WhatsApp · Telegram · Email</span>
+                </div>
+                <span className="font-mono text-[11px] text-[#0f1f26]/45">4.2s avg response</span>
               </div>
-              <div className="mt-5 rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-4">
-                <p className="text-[12.5px] font-medium text-[#0f1f26]/60">
-                  WhatsApp · Customer Support
-                </p>
-                <p className="mt-1.5 text-[15px] text-[#0f1f26]">
-                  &ldquo;Hi, I need help with my order #4821&rdquo;
-                </p>
+
+              <div className="divide-y divide-black/[0.06]">
+                <div className="flex items-start gap-3.5 px-6 py-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0f1f26]/[0.07] text-[12px] font-semibold text-[#0f1f26]/75">
+                    CS
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[13px] font-medium text-[#0f1f26]">
+                        Customer · WhatsApp
+                      </span>
+                      <span className="font-mono text-[11px] text-[#0f1f26]/40">14:02</span>
+                    </div>
+                    <p className="mt-1 text-[15px] leading-relaxed text-[#0f1f26]/85">
+                      &ldquo;Hi, I need help with my order #4821&rdquo;
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 bg-[#0071e3]/[0.03] px-6 py-5">
+                  <img
+                    src="/landing/agents/customer_service.webp"
+                    alt="Cervo Support Agent"
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 shrink-0 rounded-full object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[13px] font-semibold text-[#0f1f26]">
+                        Cervo Ticket Ops
+                      </span>
+                      <span className="font-mono text-[11px] text-[#0071e3]">Auto-resolved · 14:02</span>
+                    </div>
+                    <p className="mt-1 text-[15px] leading-relaxed text-[#0f1f26]/85">
+                      Order #4821 found. Status: shipped. ETA: Tomorrow. Tracking link sent.
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-[#0f1f26]/50">
+                      <span>lookup: order_4821</span>
+                      <span aria-hidden="true">·</span>
+                      <span>carrier: synced</span>
+                      <span aria-hidden="true">·</span>
+                      <span>audit_log: recorded</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-3 rounded-2xl border border-[#3a63ff]/20 bg-[#3a63ff]/[0.06] p-4">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#284ec9]">
-                  Aivory Agent
-                </p>
-                <p className="mt-1.5 text-[15px] text-[#0f1f26]/90">
-                  Order #4821 found. Status: shipped. ETA: Tomorrow. Tracking link sent.
-                </p>
-              </div>
-            </div>
+            </GlassCard>
           }
         />
 
@@ -243,23 +280,46 @@ export default function ProductAgentsPage() {
           title="Model Context Protocol Built In"
           description="Connect Cervo agents to internal APIs, databases, and third-party SaaS using standardized MCP servers with role-scoped credentials and rate limits."
           visual={
-            <div className="flex items-center gap-6 rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#0f1f26]">
-                <img
-                  src="/landing/mcp.svg"
-                  alt="MCP"
-                  width={36}
-                  height={36}
-                  className="h-9 w-9"
-                />
-              </div>
-              <div>
-                <div className="text-[18px] font-medium text-[#0f1f26]">
-                  Standardized Tool Access
+            <div className="overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0d1117] text-white shadow-[0_28px_60px_-28px_rgba(15,23,42,0.45)]">
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/landing/mcp.svg"
+                    alt="MCP"
+                    width={22}
+                    height={22}
+                    className="h-5 w-5"
+                  />
+                  <span className="text-[14px] font-medium tracking-[-0.01em] text-white">
+                    Standardized Tool Access
+                  </span>
                 </div>
-                <p className="mt-1.5 text-[14.5px] font-light text-[#0f1f26]/70">
-                  Every tool call is authenticated, logged, and gated by workspace role policies.
-                </p>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+                  MCP · Scoped
+                </span>
+              </div>
+
+              <div className="divide-y divide-white/[0.07]">
+                {[
+                  { tool: 'crm.contacts.read', scope: 'Sales · Read-only', gate: 'Authenticated' },
+                  { tool: 'erp.invoices.draft', scope: 'Finance · Scoped', gate: 'Human approval' },
+                  { tool: 'calendar.slots.book', scope: 'Ops · Rate-limited', gate: 'Audit logged' },
+                ].map((row) => (
+                  <div
+                    key={row.tool}
+                    className="flex flex-wrap items-center justify-between gap-2 px-6 py-3.5 text-[13px]"
+                  >
+                    <code className="font-mono text-[12.5px] text-[#7dd3fc]">{row.tool}</code>
+                    <div className="flex items-center gap-4 text-[12px] text-white/55">
+                      <span>{row.scope}</span>
+                      <span className="font-mono text-[11px] text-white/80">{row.gate}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border-t border-white/[0.07] bg-white/[0.02] px-6 py-3.5 text-[12.5px] text-white/55">
+                Every tool call is authenticated, logged, and gated by workspace role policies.
               </div>
             </div>
           }

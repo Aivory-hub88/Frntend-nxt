@@ -6,6 +6,7 @@ import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import LandingCta from '@/components/home/landing/LandingCta';
+import { GlassCard } from '@/components/liquid-glass';
 
 export const metadata: Metadata = {
   title: 'Aivory Mail — Private Business Email ($15/yr)',
@@ -55,45 +56,55 @@ export default function ProductMailPage() {
             'Optional $5/month Aivory Mail Assistant shared across your entire team',
           ]}
           visual={
-            <div className="flex flex-col gap-6 rounded-[24px] border border-black/[0.07] bg-white/85 p-8 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.07] pb-5">
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.07] px-7 py-5">
                 <img
                   src="/images/Aivory Mail/Aivory mail logo black.svg"
                   alt="Aivory Mail"
-                  className="h-12 md:h-14 w-auto object-contain"
+                  className="h-11 md:h-12 w-auto object-contain"
                 />
-                <span className="rounded-full bg-[#17c270]/15 px-3 py-1 text-[12px] font-medium text-[#0e6b5e]">
-                  Save 98% vs per-seat suites
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/55">
+                  Up to 98% less than per-seat suites
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-5">
-                  <p className="text-[12px] text-[#0f1f26]/55">Included Base Bundle</p>
-                  <p className="mt-1 text-[30px] font-light tracking-[-0.03em] text-[#0f1f26]">
-                    $15<span className="text-[14px] text-[#0f1f26]/60"> / year</span>
+              <div className="grid grid-cols-1 divide-y divide-black/[0.07] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                <div className="p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
+                    Included Base Bundle
                   </p>
-                  <p className="mt-1 text-[13px] text-[#0f1f26]/70">
+                  <p className="mt-2 text-[36px] font-semibold leading-none tracking-[-0.035em] text-[#0f1f26]">
+                    $15
+                    <span className="ml-1 text-[14px] font-normal text-[#0f1f26]/55">/ year</span>
+                  </p>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#0f1f26]/65">
                     15 custom-domain accounts ($1.00/seat/yr)
                   </p>
                 </div>
-                <div className="rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-5">
-                  <p className="text-[12px] text-[#0f1f26]/55">Team-Wide AI Assistant</p>
-                  <p className="mt-1 text-[30px] font-light tracking-[-0.03em] text-[#0f1f26]">
-                    $5<span className="text-[14px] text-[#0f1f26]/60"> / month</span>
+                <div className="p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
+                    Team-Wide AI Assistant
                   </p>
-                  <p className="mt-1 text-[13px] text-[#0f1f26]/70">
+                  <p className="mt-2 text-[36px] font-semibold leading-none tracking-[-0.035em] text-[#0f1f26]">
+                    $5
+                    <span className="ml-1 text-[14px] font-normal text-[#0f1f26]/55">/ month</span>
+                  </p>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#0f1f26]/65">
                     Shared across all accounts · BYOA included at $0
                   </p>
                 </div>
               </div>
 
-              <div className="pt-1">
+              <div className="border-t border-black/[0.07] px-7 py-5">
                 <LandingCta href="https://mail.aivory.uk/" external>
                   Visit mail.aivory.uk
                 </LandingCta>
               </div>
-            </div>
+            </GlassCard>
           }
         />
 
@@ -109,29 +120,50 @@ export default function ProductMailPage() {
           ]}
           reverse
           visual={
-            <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#0f1f26]/50">
-                Guided Domain Setup
-              </p>
-              <div className="mt-5 flex flex-col gap-3">
-                {[
-                  { step: '01', title: 'Instant provider detection', sub: 'Enter your business domain — registrar detected automatically' },
-                  { step: '02', title: 'Zero technical setup needed', sub: 'Approve with one guided click; incoming mail buffered safely' },
-                  { step: '03', title: '15 business addresses ready', sub: 'Create team mailboxes & switch domains in one place' },
-                ].map((item) => (
-                  <div
-                    key={item.step}
-                    className="flex items-start gap-4 rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-4"
-                  >
-                    <span className="font-mono text-[11px] text-[#3a63ff] mt-0.5">{item.step}</span>
-                    <div>
-                      <div className="text-[14.5px] font-medium text-[#0f1f26]">{item.title}</div>
-                      <div className="mt-0.5 text-[13px] text-[#0f1f26]/65">{item.sub}</div>
-                    </div>
-                  </div>
-                ))}
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="flex items-center justify-between border-b border-black/[0.07] px-7 py-4">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/55">
+                  Guided Domain Setup
+                </span>
+                <span className="font-mono text-[11px] text-[#0f1f26]/45">Zero downtime</span>
               </div>
-            </div>
+
+              <ol className="m-0 list-none divide-y divide-black/[0.06] p-0">
+                {[
+                  {
+                    step: '01',
+                    title: 'Instant provider detection',
+                    sub: 'Enter your business domain — registrar detected automatically',
+                  },
+                  {
+                    step: '02',
+                    title: 'Zero technical setup needed',
+                    sub: 'Approve with one guided click; incoming mail buffered safely',
+                  },
+                  {
+                    step: '03',
+                    title: '15 business addresses ready',
+                    sub: 'Create team mailboxes & switch domains in one place',
+                  },
+                ].map((item) => (
+                  <li key={item.step} className="flex items-start gap-5 px-7 py-5">
+                    <span className="mt-0.5 font-mono text-[12px] font-semibold text-[#0071e3]">
+                      {item.step}
+                    </span>
+                    <div>
+                      <div className="text-[15px] font-medium text-[#0f1f26]">{item.title}</div>
+                      <div className="mt-1 text-[13.5px] leading-relaxed text-[#0f1f26]/65">
+                        {item.sub}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </GlassCard>
           }
         />
 
@@ -146,24 +178,35 @@ export default function ProductMailPage() {
             'Open BYOA via MCP Bridge with per-mailbox scoped tokens & human send approval',
           ]}
           visual={
-            <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <div className="flex items-center justify-between border-b border-black/[0.07] pb-4">
-                <span className="text-[13.5px] font-medium text-[#0f1f26]">
-                  Model Context Protocol · BYOA ($0)
+            <div className="overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0d1117] text-white shadow-[0_28px_60px_-28px_rgba(15,23,42,0.45)]">
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
+                <span className="font-mono text-[12px] text-white/80">
+                  mcp-bridge.yaml
                 </span>
-                <span className="rounded-full bg-[#3a63ff]/10 px-3 py-1 text-[11px] font-medium text-[#284ec9]">
-                  Open Standard
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+                  BYOA · Open Standard · $0
                 </span>
               </div>
-              <pre className="mt-4 overflow-x-auto rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-4 font-mono text-[12.5px] leading-relaxed text-[#0f1f26]/85">
-{`server: "https://agents.yourcompany.uk/mcp"
-permissions: ["support@:read", "support@:draft"]
-require_human_send_approval: true`}
+              <pre className="m-0 overflow-x-auto px-6 py-5 font-mono text-[13px] leading-[1.75] text-white/85">
+                <span className="text-[#7dd3fc]">server</span>
+                <span className="text-white/45">: </span>
+                <span className="text-[#a5f3fc]">&quot;https://agents.yourcompany.uk/mcp&quot;</span>
+                {'\n'}
+                <span className="text-[#7dd3fc]">permissions</span>
+                <span className="text-white/45">: [</span>
+                <span className="text-[#a5f3fc]">&quot;support@:read&quot;</span>
+                <span className="text-white/45">, </span>
+                <span className="text-[#a5f3fc]">&quot;support@:draft&quot;</span>
+                <span className="text-white/45">]</span>
+                {'\n'}
+                <span className="text-[#7dd3fc]">require_human_send_approval</span>
+                <span className="text-white/45">: </span>
+                <span className="text-[#93c5fd]">true</span>
               </pre>
-              <p className="mt-4 text-[13px] text-[#0f1f26]/65">
+              <div className="border-t border-white/[0.07] bg-white/[0.02] px-6 py-3.5 text-[12.5px] text-white/55">
                 Per-mailbox scoped tokens, instant revoke, and zero external model training on your
                 private mail.
-              </p>
+              </div>
             </div>
           }
         />
@@ -180,22 +223,45 @@ require_human_send_approval: true`}
           ]}
           reverse
           visual={
-            <div className="grid grid-cols-1 gap-3 rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)] sm:grid-cols-2">
-              {[
-                { label: 'Zero-Access Vault', value: 'End-to-end encrypted' },
-                { label: 'Tracker Blocking', value: 'Spy pixels stopped at door' },
-                { label: 'Passkey Sign-In', value: 'Touch ID · Face ID · Keys' },
-                { label: 'AI Privacy', value: 'Zero external model training' },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-black/[0.06] bg-[#f5f6f7] p-4"
-                >
-                  <div className="text-[12px] text-[#0f1f26]/55">{item.label}</div>
-                  <div className="mt-1 text-[14.5px] font-medium text-[#0f1f26]">{item.value}</div>
-                </div>
-              ))}
-            </div>
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="grid grid-cols-1 divide-y divide-black/[0.07] sm:grid-cols-2 sm:divide-y-0">
+                {[
+                  {
+                    label: 'Zero-Access Vault',
+                    value: 'End-to-end encrypted',
+                    border: 'sm:border-b sm:border-r sm:border-black/[0.07]',
+                  },
+                  {
+                    label: 'Tracker Blocking',
+                    value: 'Spy pixels stopped at door',
+                    border: 'sm:border-b sm:border-black/[0.07]',
+                  },
+                  {
+                    label: 'Passkey Sign-In',
+                    value: 'Touch ID · Face ID · Keys',
+                    border: 'sm:border-r sm:border-black/[0.07]',
+                  },
+                  {
+                    label: 'AI Privacy',
+                    value: 'Zero external model training',
+                    border: '',
+                  },
+                ].map((item) => (
+                  <div key={item.label} className={`p-7 ${item.border}`}>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
+                      {item.label}
+                    </div>
+                    <div className="mt-2 text-[16px] font-medium tracking-[-0.015em] text-[#0f1f26]">
+                      {item.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </GlassCard>
           }
         />
 
