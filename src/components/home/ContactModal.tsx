@@ -18,9 +18,9 @@ const FIELDS = [
   { name: 'email', label: 'Work email', type: 'email', placeholder: 'john@company.com', autoComplete: 'email' },
 ] as const;
 
-const LABEL = 'mb-1.5 block text-[13px] font-medium text-[#0f1f26]/75';
+const LABEL = 'mb-1.5 block text-[13px] font-semibold text-[#0f1f26]/85';
 const FIELD =
-  'w-full rounded-[14px] border border-black/[0.09] bg-white/80 px-4 py-3 text-[15px] text-[#0f1f26] placeholder-[#0f1f26]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] outline-none transition focus:border-[#0071e3]/60 focus:bg-white focus:ring-4 focus:ring-[#0071e3]/15 disabled:opacity-60';
+  'w-full rounded-[14px] border border-white/75 bg-white/45 px-4 py-3 text-[15px] text-[#0f1f26] placeholder-[#0f1f26]/50 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(15,23,42,0.04)] outline-none transition focus:border-[#0071e3]/60 focus:bg-white/80 focus:ring-4 focus:ring-[#0071e3]/15 disabled:opacity-60';
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [formData, setFormData] = useState({ name: '', company: '', email: '', message: '' });
@@ -69,7 +69,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   // portal: keeps the overlay above the navbar whatever section opened it
   return createPortal(
     <div
-      className="fixed inset-0 z-[10000] flex overflow-y-auto bg-[#0f1f26]/35 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[10000] flex overflow-y-auto bg-[#0f1f26]/16 p-4 backdrop-blur-[3px]"
       style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
@@ -77,20 +77,26 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        tint={0.88}
-        blur={16}
+        tint={0.28}
+        blur={10}
         optics={{
           tintColor: '#ffffff',
+          refraction: 1.25,
+          saturation: 1.75,
+          borderColor: '#ffffff',
+          borderAlpha: 0.82,
+          outlineColor: '#0f172a',
+          outlineAlpha: 0.08,
           dark: {
             tintColor: '#ffffff',
-            tint: 0.88,
+            tint: 0.28,
             borderColor: '#ffffff',
-            borderAlpha: 0.8,
+            borderAlpha: 0.82,
             outlineColor: '#0f172a',
             outlineAlpha: 0.08,
           },
         }}
-        className="signin-modal-card relative m-auto w-full max-w-[540px] rounded-[28px] p-6 !text-[#0f1f26] ring-1 ring-white/90 sm:p-8"
+        className="signin-modal-card relative m-auto w-full max-w-[540px] rounded-[28px] p-6 !text-[#0f1f26] ring-1 ring-white/85 sm:p-8"
       >
         <button
           type="button"
