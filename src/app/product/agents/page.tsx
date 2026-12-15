@@ -6,11 +6,12 @@ import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import GrainBanner, { PALETTES } from '@/components/home/landing/GrainBanner';
+import AeGlyph from '@/components/home/landing/AeGlyph';
 import { GlassCard } from '@/components/liquid-glass';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Cervo AI Agents — Autonomous Business Teammates',
+  title: 'Cervo AI Agents | Autonomous Business Teammates',
   description:
     'Deploy governed AI agents across WhatsApp, Slack, Email, and your CRM. Generalist, Ticket Ops, Leads Qualifier, and role-based agents.',
   alternates: { canonical: '/product/agents' },
@@ -116,7 +117,7 @@ export default function ProductAgentsPage() {
                   01 · Generalist AI Agent
                 </p>
                 <p className="mt-2.5 text-[15px] font-light leading-relaxed text-[#0f1f26]/80">
-                  Deployed inside WhatsApp, Slack, Microsoft Teams, and Email — Cervo triages
+                  Deployed inside WhatsApp, Slack, Microsoft Teams, and Email, Cervo triages
                   requests, looks up live records, and updates your CRM 24/7.
                 </p>
               </div>
@@ -134,7 +135,7 @@ export default function ProductAgentsPage() {
                   03 · Grounded &amp; Escalatable
                 </p>
                 <p className="mt-2.5 text-[15px] font-light leading-relaxed text-[#0f1f26]/80">
-                  Grounded in your connected documents, CRM, and ERP — escalating edge cases to
+                  Grounded in your connected documents, CRM, and ERP, escalating edge cases to
                   human owners with full context.
                 </p>
               </div>
@@ -146,7 +147,7 @@ export default function ProductAgentsPage() {
           id="ticket-ops"
           eyebrow="Ticket Ops Agent"
           title="Resolve Inbound Support Faster"
-          description="Triage inbound tickets across WhatsApp, Telegram, and Email automatically — classify urgency, pull order or account history, and draft responses for quick sign-off."
+          description="Triage inbound tickets across WhatsApp, Telegram, and Email automatically: classify urgency, pull order or account history, and draft responses for quick sign-off."
           bullets={[
             'Unified intake across WhatsApp, Telegram, and Email',
             'Automatic order lookup, status updates, and escalation routing',
@@ -220,7 +221,7 @@ export default function ProductAgentsPage() {
           id="leads-qualifier"
           eyebrow="Leads Qualifier Agent"
           title="Qualify Inbound Leads in Under 5 Seconds"
-          description="Evaluate every inbound inquiry on Budget, Authority, Need, and Timeline — update your CRM, enroll nurture sequences, or book qualified prospects straight onto sales calendars."
+          description="Evaluate every inbound inquiry on Budget, Authority, Need, and Timeline, then update your CRM, enroll nurture sequences, or book qualified prospects straight onto sales calendars."
           bullets={[
             'Instant BANT scoring across forms, LinkedIn, and email',
             'Automatic CRM tagging and calendar routing for qualified leads',
@@ -258,7 +259,7 @@ export default function ProductAgentsPage() {
           id="roles"
           eyebrow="Role-Based Agents"
           title="Purpose-Built Across Every Department"
-          description="Deploy specialized agent roles with scoped permissions and pre-configured toolkits — from Finance and Procurement to People and Analytics."
+          description="Deploy specialized agent roles with scoped permissions and pre-configured toolkits across Finance, Procurement, People, and Analytics."
           reverse
           visual={
             <div className="flex flex-wrap gap-2.5 rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
@@ -280,26 +281,24 @@ export default function ProductAgentsPage() {
           title="Model Context Protocol Built In"
           description="Connect Cervo agents to internal APIs, databases, and third-party SaaS using standardized MCP servers with role-scoped credentials and rate limits."
           visual={
-            <div className="overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0d1117] text-white shadow-[0_28px_60px_-28px_rgba(15,23,42,0.45)]">
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="flex items-center justify-between border-b border-black/[0.07] px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <img
-                    src="/landing/mcp.svg"
-                    alt="MCP"
-                    width={22}
-                    height={22}
-                    className="h-5 w-5"
-                  />
-                  <span className="text-[14px] font-medium tracking-[-0.01em] text-white">
+                  <AeGlyph name="mcp" className="!w-9 !h-9 !rounded-[11px] shrink-0" />
+                  <span className="text-[15px] font-medium tracking-[-0.015em] text-[#0f1f26]">
                     Standardized Tool Access
                   </span>
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
                   MCP · Scoped
                 </span>
               </div>
 
-              <div className="divide-y divide-white/[0.07]">
+              <div className="divide-y divide-black/[0.06]">
                 {[
                   { tool: 'crm.contacts.read', scope: 'Sales · Read-only', gate: 'Authenticated' },
                   { tool: 'erp.invoices.draft', scope: 'Finance · Scoped', gate: 'Human approval' },
@@ -307,21 +306,25 @@ export default function ProductAgentsPage() {
                 ].map((row) => (
                   <div
                     key={row.tool}
-                    className="flex flex-wrap items-center justify-between gap-2 px-6 py-3.5 text-[13px]"
+                    className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 text-[13px]"
                   >
-                    <code className="font-mono text-[12.5px] text-[#7dd3fc]">{row.tool}</code>
-                    <div className="flex items-center gap-4 text-[12px] text-white/55">
+                    <code className="font-mono text-[12.5px] font-medium text-[#0071e3]">
+                      {row.tool}
+                    </code>
+                    <div className="flex items-center gap-4 text-[12px] text-[#0f1f26]/55">
                       <span>{row.scope}</span>
-                      <span className="font-mono text-[11px] text-white/80">{row.gate}</span>
+                      <span className="font-mono text-[11px] font-medium text-[#0f1f26]/80">
+                        {row.gate}
+                      </span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-white/[0.07] bg-white/[0.02] px-6 py-3.5 text-[12.5px] text-white/55">
+              <div className="border-t border-black/[0.07] bg-black/[0.015] px-6 py-3.5 text-[12.5px] text-[#0f1f26]/60">
                 Every tool call is authenticated, logged, and gated by workspace role policies.
               </div>
-            </div>
+            </GlassCard>
           }
         />
 

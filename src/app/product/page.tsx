@@ -7,7 +7,7 @@ import { ProductHubGrid } from '@/components/product/ProductHubGrid';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
-  title: 'AI Operations Platform — Product Categories',
+  title: 'AI Operations Platform | Product Categories',
   description:
     'Explore the Aivory suite: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Tech Lab, and Institute.',
   alternates: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    title: 'AI Operations Platform — Product Categories | Aivory',
+    title: 'AI Operations Platform | Product Categories | Aivory',
     description:
       'Explore the Aivory suite: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Tech Lab, and Institute.',
     url: '/product',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Operations Platform — Product Categories | Aivory',
+    title: 'AI Operations Platform | Product Categories | Aivory',
     description:
       'Explore the Aivory suite: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Tech Lab, and Institute.',
     images: ['/hero-video-poster.jpg'],
@@ -39,7 +39,7 @@ export default function ProductPage() {
           eyebrow="Aivory Suite"
           suiteLabel="Product Categories"
           title="AI Operations & Automation Platform"
-          subtitle="From diagnostic to deployment — explore each part of the Aivory platform by category."
+          subtitle="From diagnostic to deployment, explore each part of the Aivory platform by category."
         />
 
         <ProductCategoryNav />

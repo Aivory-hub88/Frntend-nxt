@@ -11,7 +11,7 @@ import { GlassCard } from '@/components/liquid-glass';
 import s from '@/components/home/landing/landing.module.css';
 
 export const metadata: Metadata = {
-  title: 'Workflow & Console — No-Code Automation',
+  title: 'Workflow & Console | No-Code Automation',
   description:
     'Describe workflows in plain language, deploy to n8n, connect 100+ business apps, and monitor governed AI runs from the Operations Console.',
   alternates: { canonical: '/product/workflow' },
@@ -113,7 +113,7 @@ export default function ProductWorkflowPage() {
               </h2>
               <p className="mt-4 text-[16px] font-light leading-[1.7] text-[#0f1f26]/70">
                 Say it, and it builds. Describe a trigger, AI reasoning step, and human approval
-                gate in plain English — then deploy straight to your n8n instance with zero lock-in. Aivory is also a{' '}
+                gate in plain English, then deploy straight to your n8n instance with zero lock-in. Aivory is also a{' '}
                 <a
                   href="https://n8n.io/integrations/aivory/"
                   target="_blank"
@@ -133,7 +133,7 @@ export default function ProductWorkflowPage() {
           id="templates"
           eyebrow="Template Library"
           title="Pre-Built Operational Flows"
-          description="Start from proven workflow blueprints for invoice chasing, lead qualification, ticket triage, and weekly executive summaries — then customize in minutes."
+          description="Start from proven workflow blueprints for invoice chasing, lead qualification, ticket triage, and weekly executive summaries, then customize in minutes."
           bullets={[
             'Ready-to-deploy templates across Finance, Sales, Support, and Ops',
             'Pre-wired human approval gates and error alerts',
@@ -181,7 +181,7 @@ export default function ProductWorkflowPage() {
           id="integrations"
           eyebrow="App Integrations"
           title="Connect 100+ Business Apps"
-          description="Sync conversations, tickets, CRM records, and documents across your existing stack — with scoped credentials and role-based access."
+          description="Sync conversations, tickets, CRM records, and documents across your existing stack with scoped credentials and role-based access."
           bullets={[
             'Native connectors for Slack, Gmail, HubSpot, Salesforce, Notion, Odoo, and more',
             'Custom HTTP API & MCP server support for internal systems',

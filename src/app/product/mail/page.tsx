@@ -6,12 +6,13 @@ import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import LandingCta from '@/components/home/landing/LandingCta';
+import AeGlyph from '@/components/home/landing/AeGlyph';
 import { GlassCard } from '@/components/liquid-glass';
 
 export const metadata: Metadata = {
-  title: 'Aivory Mail — Private Business Email ($15/yr)',
+  title: 'Aivory Mail | Private Business Email ($15/yr Early Access)',
   description:
-    '15 private business mailboxes on your domain for $15/year — guided domain setup, optional $5/mo team AI, open BYOA (MCP), and zero-access encryption.',
+    'Private business mailboxes on your domain starting at $7/yr for 5 seats or $15/yr for 15 seats (Early Access until Feb 2027, regular $35/yr), optional $5/mo team AI ($8/mo from Feb 2027), open BYOA (MCP), and zero-access encryption.',
   alternates: { canonical: '/product/mail' },
 };
 
@@ -31,7 +32,7 @@ export default function ProductMailPage() {
               Without the Per-Seat Tax.
             </>
           }
-          subtitle="15 smart, private mailboxes on your own custom domain for $15 a year — with optional $5/month shared team AI, open BYOA (MCP), and zero-access encryption."
+          subtitle="Lock in Early Access pricing until Feb 2027: 5 mailboxes for $7/yr (regular $15), 10 for $11/yr (regular $25), or 15 for $15/yr (regular $35), with optional $5/mo shared team AI ($8/mo from Feb 2027) and free BYOA via MCP."
           rightVisual={
             <img
               src="/integrations/icons/aivory-mail.svg"
@@ -47,13 +48,13 @@ export default function ProductMailPage() {
 
         <CategoryFeatureBlock
           id="pricing"
-          eyebrow="Simple Business Pricing"
-          title="15 Business Mailboxes for $15 a Year"
-          description="Every business starts with 15 private mailboxes on your own domain, billed once a year ($1.00 per account per year) — saving up to 98% compared to typical per-seat email suites."
+          eyebrow="Early Access Until Feb 2027"
+          title="15 Business Mailboxes for $15/yr Early Access"
+          description="Lock in Early Access annual rates before regular pricing begins in February 2027 ($35/yr for 15 mailboxes). Choose 5, 10, or 15 custom-domain mailboxes and add extra seats anytime from inside webmail."
           bullets={[
-            'Base bundle: 15 custom-domain mailboxes for $15/year',
-            'Simple annual seat blocks: +1 ($1/yr), +5 ($5/yr), or +10 ($10/yr)',
-            'Optional $5/month Aivory Mail Assistant shared across your entire team',
+            '5 mailboxes: $7/yr Early Access (regular $15/yr) · 10 mailboxes: $11/yr (regular $25/yr) · 15 mailboxes: $15/yr (regular $35/yr)',
+            'Add extra annual seat blocks anytime: +1 ($1/yr), +5 ($5/yr), or +10 ($9/yr)',
+            'Optional Aivory Mail Assistant: $5/mo Early Access ($8/mo from Feb 2027) shared across your whole team, or BYOA free ($0)',
           ]}
           visual={
             <GlassCard
@@ -65,37 +66,46 @@ export default function ProductMailPage() {
                 <img
                   src="/images/Aivory Mail/Aivory mail logo black.svg"
                   alt="Aivory Mail"
-                  className="h-11 md:h-12 w-auto object-contain"
+                  className="h-10 md:h-11 w-auto object-contain"
                 />
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/55">
-                  Up to 98% less than per-seat suites
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0071e3]">
+                  Early Access until Feb 2027
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 divide-y divide-black/[0.07] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-                <div className="p-7">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
-                    Included Base Bundle
-                  </p>
-                  <p className="mt-2 text-[36px] font-semibold leading-none tracking-[-0.035em] text-[#0f1f26]">
-                    $15
-                    <span className="ml-1 text-[14px] font-normal text-[#0f1f26]/55">/ year</span>
-                  </p>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#0f1f26]/65">
-                    15 custom-domain accounts ($1.00/seat/yr)
-                  </p>
-                </div>
-                <div className="p-7">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
-                    Team-Wide AI Assistant
-                  </p>
-                  <p className="mt-2 text-[36px] font-semibold leading-none tracking-[-0.035em] text-[#0f1f26]">
-                    $5
-                    <span className="ml-1 text-[14px] font-normal text-[#0f1f26]/55">/ month</span>
-                  </p>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#0f1f26]/65">
-                    Shared across all accounts · BYOA included at $0
-                  </p>
+              <div className="grid grid-cols-1 divide-y divide-black/[0.07] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {[
+                  { seats: '5 Mailboxes', early: '$7', regular: '$15', note: 'Founders & solo' },
+                  { seats: '10 Mailboxes', early: '$11', regular: '$25', note: 'Lean teams' },
+                  { seats: '15 Mailboxes', early: '$15', regular: '$35', note: 'Best value' },
+                ].map((tier) => (
+                  <div key={tier.seats} className="p-6">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/55">
+                      {tier.seats}
+                    </p>
+                    <div className="mt-2 flex items-baseline gap-2">
+                      <span className="text-[32px] font-bold leading-none tracking-[-0.035em] text-[#0f1f26]">
+                        {tier.early}
+                      </span>
+                      <span className="text-[13px] font-medium text-[#0f1f26]/55">/yr</span>
+                    </div>
+                    <p className="mt-1.5 text-[12.5px] text-[#0f1f26]/60">
+                      Regular{' '}
+                      <strong className="font-bold text-[#0f1f26] line-through">
+                        {tier.regular}/yr
+                      </strong>
+                    </p>
+                    <p className="mt-1 text-[12px] text-[#0f1f26]/50">{tier.note}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.07] bg-black/[0.015] px-7 py-4">
+                <div className="text-[13px] text-[#0f1f26]/75">
+                  <strong className="font-bold text-[#0f1f26]">Team AI Assistant:</strong>{' '}
+                  <strong className="font-bold text-[#0f1f26]">$5/mo</strong> Early Access (
+                  <strong className="font-bold text-[#0f1f26]">$8/mo</strong> from Feb 2027) · BYOA{' '}
+                  <strong className="font-bold text-[#0f1f26]">$0</strong>
                 </div>
               </div>
 
@@ -112,10 +122,10 @@ export default function ProductMailPage() {
           id="domain-setup"
           eyebrow="Effortless Domain Setup"
           title="Your Business Domain, Live in Minutes"
-          description="Guided, non-technical domain transfer connects Cloudflare, Namecheap, GoDaddy, or local registrars automatically — with zero-downtime incoming mail buffering."
+          description="Guided, non-technical domain transfer connects Cloudflare, Namecheap, GoDaddy, or local registrars automatically, with zero-downtime incoming mail buffering."
           bullets={[
             'Instant registrar detection in plain English',
-            'Approve DNS connection with one guided click — no manual record editing',
+            'Approve DNS connection with one guided click, no manual record editing',
             '15 custom-domain team addresses ready immediately',
           ]}
           reverse
@@ -137,7 +147,7 @@ export default function ProductMailPage() {
                   {
                     step: '01',
                     title: 'Instant provider detection',
-                    sub: 'Enter your business domain — registrar detected automatically',
+                    sub: 'Enter your business domain and your registrar is detected automatically',
                   },
                   {
                     step: '02',
@@ -170,44 +180,51 @@ export default function ProductMailPage() {
         <CategoryFeatureBlock
           id="ai-agents"
           eyebrow="Smart Workspace AI & BYOA"
-          title="One $5/mo Smart Assistant — Or Bring Your Own Agent"
-          description="Activate Aivory Mail Assistant once for $5/month across your entire team ($0.33/user/month for 15 seats), or connect your own MCP server, OpenAI/Anthropic key, or self-hosted model at $0."
+          title="One $5/mo Smart Assistant, or Bring Your Own Agent"
+          description="Activate Aivory Mail Assistant once for $5/month Early Access ($8/month from Feb 2027) across your entire team, or connect your own MCP server, OpenAI/Anthropic key, or self-hosted model at $0."
           bullets={[
             'Concise thread summaries & natural drafting in Indonesian, English, Japanese, and more',
             'Invoice and action-item extraction across shared team addresses',
             'Open BYOA via MCP Bridge with per-mailbox scoped tokens & human send approval',
           ]}
           visual={
-            <div className="overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0d1117] text-white shadow-[0_28px_60px_-28px_rgba(15,23,42,0.45)]">
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
-                <span className="font-mono text-[12px] text-white/80">
-                  mcp-bridge.yaml
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+            <GlassCard
+              tint={0.78}
+              blur={12}
+              className="relative overflow-hidden rounded-[26px] ring-1 ring-white/85"
+            >
+              <div className="flex items-center justify-between border-b border-black/[0.07] px-6 py-4">
+                <div className="flex items-center gap-3">
+                  <AeGlyph name="mcp" className="!w-8 !h-8 !rounded-[10px] shrink-0" />
+                  <span className="font-mono text-[12.5px] font-medium text-[#0f1f26]">
+                    mcp-bridge.yaml
+                  </span>
+                </div>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/50">
                   BYOA · Open Standard · $0
                 </span>
               </div>
-              <pre className="m-0 overflow-x-auto px-6 py-5 font-mono text-[13px] leading-[1.75] text-white/85">
-                <span className="text-[#7dd3fc]">server</span>
-                <span className="text-white/45">: </span>
-                <span className="text-[#a5f3fc]">&quot;https://agents.yourcompany.uk/mcp&quot;</span>
+              <pre className="m-0 overflow-x-auto px-6 py-5 font-mono text-[13px] leading-[1.8] text-[#0f1f26]/85">
+                <span className="font-medium text-[#0071e3]">server</span>
+                <span className="text-[#0f1f26]/45">: </span>
+                <span className="text-[#0f1f26]">&quot;https://agents.yourcompany.uk/mcp&quot;</span>
                 {'\n'}
-                <span className="text-[#7dd3fc]">permissions</span>
-                <span className="text-white/45">: [</span>
-                <span className="text-[#a5f3fc]">&quot;support@:read&quot;</span>
-                <span className="text-white/45">, </span>
-                <span className="text-[#a5f3fc]">&quot;support@:draft&quot;</span>
-                <span className="text-white/45">]</span>
+                <span className="font-medium text-[#0071e3]">permissions</span>
+                <span className="text-[#0f1f26]/45">: [</span>
+                <span className="text-[#0f1f26]">&quot;support@:read&quot;</span>
+                <span className="text-[#0f1f26]/45">, </span>
+                <span className="text-[#0f1f26]">&quot;support@:draft&quot;</span>
+                <span className="text-[#0f1f26]/45">]</span>
                 {'\n'}
-                <span className="text-[#7dd3fc]">require_human_send_approval</span>
-                <span className="text-white/45">: </span>
-                <span className="text-[#93c5fd]">true</span>
+                <span className="font-medium text-[#0071e3]">require_human_send_approval</span>
+                <span className="text-[#0f1f26]/45">: </span>
+                <span className="font-semibold text-[#0071e3]">true</span>
               </pre>
-              <div className="border-t border-white/[0.07] bg-white/[0.02] px-6 py-3.5 text-[12.5px] text-white/55">
+              <div className="border-t border-black/[0.07] bg-black/[0.015] px-6 py-3.5 text-[12.5px] text-[#0f1f26]/60">
                 Per-mailbox scoped tokens, instant revoke, and zero external model training on your
                 private mail.
               </div>
-            </div>
+            </GlassCard>
           }
         />
 
@@ -215,9 +232,9 @@ export default function ProductMailPage() {
           id="privacy"
           eyebrow="Zero-Access Vault & Passkeys"
           title="Modern Encryption That Works Quietly"
-          description="Hidden spy pixels, read receipts, and tracking links are blocked before an email ever opens — while every message, attachment, and search index stays encrypted end-to-end."
+          description="Hidden spy pixels, read receipts, and tracking links are blocked before an email ever opens, while every message, attachment, and search index stays encrypted end-to-end."
           bullets={[
-            'Zero-access end-to-end encryption — never scanned for ads or outside AI training',
+            'Zero-access end-to-end encryption, never scanned for ads or outside AI training',
             'Automatic spy-pixel & tracker blocking at the door',
             'Passwordless hardware passkeys (Touch ID, Face ID, security keys) on every account',
           ]}
@@ -266,8 +283,8 @@ export default function ProductMailPage() {
         />
 
         <ProductClosingCTA
-          title="Launch 15 private mailboxes for $15 a year."
-          subtitle="Guided setup in minutes, optional $5/month shared AI assistant, and full freedom to bring your own agent."
+          title="Lock in 15 private mailboxes for $15/yr Early Access."
+          subtitle="Regular $35/yr from Feb 2027. Guided setup in minutes, optional $5/mo shared AI ($8/mo Feb 2027), and free BYOA."
           primaryCta={{ label: 'Go to Aivory Mail', href: 'https://mail.aivory.uk/' }}
           secondaryCta={{ label: 'Explore Aivory Tech Lab', href: '/product/tech-lab' }}
         />
