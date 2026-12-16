@@ -45,13 +45,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(AIVORY_UK_URL),
   icons: {
     icon: [
-      { url: '/favicon.svg?v=20261104', type: 'image/svg+xml' },
-      { url: '/favicon.ico?v=20261104', sizes: '48x48' },
-      { url: '/icon-16.png?v=20261104', sizes: '16x16', type: 'image/png' },
-      { url: '/icon-32.png?v=20261104', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-48.png?v=20261104', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon.ico?v=20261216', sizes: '48x48' },
+      { url: '/icon-16.png?v=20261216', sizes: '16x16', type: 'image/png' },
+      { url: '/icon-32.png?v=20261216', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-48.png?v=20261216', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-512.png?v=20261216', sizes: '512x512', type: 'image/png' },
     ],
-    apple: '/apple-touch-icon.png?v=20261104',
+    apple: '/apple-touch-icon.png?v=20261216',
   },
   title: {
     default: SITE_TITLE,
