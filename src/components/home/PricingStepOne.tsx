@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 import { useLanguage } from '@/components/context/LanguageContext';
+import { FX_MARGIN_MULTIPLIER } from '@/lib/checkout-format';
 import { PlanConfirmModal } from '@/components/payment/PlanConfirmModal';
 import { PRODUCT_IDS } from '@/lib/pricing';
 import { CtaCursor } from '@/components/ui/CtaCursor';
@@ -122,8 +123,8 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
     const activeCurrency = currency || (language === 'id' ? 'IDR' : 'USD');
     if (activeCurrency === 'USD') return `$${basePrice}`;
     
-    // For IDR, use dynamic exchangeRate with 5% margin
-    const idrValue = basePrice * (exchangeRate * 1.05);
+    // For IDR, use the live exchangeRate with the shared FX margin (checkout-format.ts)
+    const idrValue = basePrice * (exchangeRate * FX_MARGIN_MULTIPLIER);
     if (idrValue >= 1000000) {
       const juta = idrValue / 1000000;
       return `Rp ${parseFloat(juta.toFixed(2))} jt`;

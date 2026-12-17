@@ -29,6 +29,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '@/components/context/LanguageContext';
+import { FX_MARGIN_MULTIPLIER } from '@/lib/checkout-format';
 import { getProductById, isSubscription } from '@/lib/pricing';
 import { getUser, isAuthenticated, login, signup, type User } from '@/lib/auth';
 import { trackEvent } from '@/lib/analytics';
@@ -207,7 +208,7 @@ function DigitBoxes({
 /** Format a whole-dollar price into the active currency's display string (mirrors PricingStepOne/Two). */
 function formatPrice(basePriceUsd: number, activeCurrency: 'IDR' | 'USD', exchangeRate: number): string {
   if (activeCurrency === 'USD') return `$${basePriceUsd}`;
-  const idrValue = basePriceUsd * (exchangeRate * 1.05);
+  const idrValue = basePriceUsd * (exchangeRate * FX_MARGIN_MULTIPLIER);
   if (idrValue >= 1000000) return `Rp ${parseFloat((idrValue / 1000000).toFixed(2))} jt`;
   if (idrValue >= 1000) return `Rp ${Math.round(idrValue / 1000)} rb`;
   return `Rp ${Math.round(idrValue)}`;
