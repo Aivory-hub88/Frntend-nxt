@@ -72,7 +72,7 @@ export async function GET() {
   try {
     const result = await fetchWithFallbacks();
     
-    // Return the RAW rate here. The 5% margin is applied by the frontend LanguageContext.
+    // Return the RAW rate here. The FX margin (FX_MARGIN_MULTIPLIER in lib/checkout-format.ts) is applied by the frontend.
     return NextResponse.json({ 
       idrRate: result.rate,
       metadata: {

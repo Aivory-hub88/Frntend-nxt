@@ -2,7 +2,7 @@
  * Currency + price formatting for the checkout flow.
  *
  * The IDR conversion mirrors the /pricing page exactly (live spot rate from
- * LanguageContext × a 5% margin) so the amount a customer is charged at
+ * LanguageContext × FX_MARGIN_MULTIPLIER, a 2% margin) so the amount a customer is charged at
  * checkout matches the amount advertised on the pricing cards.
  */
 
@@ -20,7 +20,7 @@ export type CheckoutCurrency = 'IDR' | 'USD';
  * frontend; the service remains the authority, and the payment screen shows
  * the amount it returns rather than this estimate.
  */
-export const FX_MARGIN_MULTIPLIER = 1.03;
+export const FX_MARGIN_MULTIPLIER = 1.02;
 
 export function checkoutAmount(
   priceUsd: number,
