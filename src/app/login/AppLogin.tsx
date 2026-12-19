@@ -64,11 +64,7 @@ export default function AppLogin(p: Props) {
   return (
     <main
       className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[#0e1315] px-[28px] pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(40px,env(safe-area-inset-top))] text-[#f3f5f5]"
-      style={{
-        backgroundImage:
-          "radial-gradient(420px 300px at 100% 0%, rgba(32,62,70,0.26), transparent 70%), radial-gradient(360px 300px at 0% 100%, rgba(196,86,42,0.10), transparent 70%)",
-        fontFamily: "var(--font-manrope), 'Manrope', system-ui, sans-serif",
-      }}
+      style={{ fontFamily: "var(--font-manrope), 'Manrope', system-ui, sans-serif" }}
     >
       <div className="m-auto flex w-full max-w-[420px] flex-col gap-7 py-6">
         <div className="flex flex-col items-center gap-[18px] text-center">
