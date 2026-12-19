@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { createPasskeyAfterLogin, isAuthenticated, login as authLogin, PaymentRequiredError } from "@/lib/auth";
@@ -8,6 +8,17 @@ import { RollButton } from "@/components/ui/RollButton";
 import { PasskeyButton } from "@/components/auth/PasskeyButton";
 import { CreatePasskeyOption } from "@/components/auth/CreatePasskeyOption";
 import { trackEvent } from "@/lib/analytics";
+import AppLogin from "./AppLogin";
+
+const noSubscribe = () => () => {};
+/** True inside the Aivory app shell (it sets window.__AIVORY_APP__); false on the server and the website. */
+function useInApp(): boolean {
+  return useSyncExternalStore(
+    noSubscribe,
+    () => !!(window as { __AIVORY_APP__?: unknown }).__AIVORY_APP__,
+    () => false
+  );
+}
 
 /**
  * Login Page Component
@@ -33,6 +44,7 @@ function goNext(router: ReturnType<typeof useRouter>): void {
 
 export default function LoginClient() {
   const router = useRouter();
+  const inApp = useInApp();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -89,9 +101,28 @@ export default function LoginClient() {
 
   if (isInitializing) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505]">
+      <div className={`min-h-screen flex items-center justify-center ${inApp ? "bg-[#0e1315]" : "bg-[#050505]"}`}>
         <div className="text-white/50 text-xl animate-pulse">Loading...</div>
       </div>
+    );
+  }
+
+  if (inApp) {
+    return (
+      <AppLogin
+        email={email}
+        password={password}
+        error={error}
+        isLoading={isLoading}
+        createPasskey={createPasskey}
+        onEmail={setEmail}
+        onPassword={setPassword}
+        onCreatePasskey={setCreatePasskey}
+        onSubmit={handleSubmit}
+        onError={setError}
+        onPaymentRequired={(deadline) => router.push(`/complete-payment?deadline=${encodeURIComponent(deadline)}`)}
+        onSignedIn={() => goNext(router)}
+      />
     );
   }
 
