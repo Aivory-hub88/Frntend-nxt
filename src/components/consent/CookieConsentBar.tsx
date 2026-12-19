@@ -38,6 +38,9 @@ export default function CookieConsentBar() {
   }, []);
 
   if (consent === undefined || (consent !== null && !reopened)) return null;
+  // The Aivory app (the iOS shell sets window.__AIVORY_APP__) is not the marketing site: nothing here
+  // runs analytics or ads, and no choice is stored, so the bar would only get in the way of signing in.
+  if (typeof window !== 'undefined' && (window as { __AIVORY_APP__?: unknown }).__AIVORY_APP__) return null;
 
   // Locale pages such as /id/about keep the shared language at "en"
   const lang = pathname === '/id' || pathname.startsWith('/id/') ? 'id' : language;
