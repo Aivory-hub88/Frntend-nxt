@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 import { useLanguage } from '@/components/context/LanguageContext';
 import { FX_MARGIN_MULTIPLIER } from '@/lib/checkout-format';
 import { PlanConfirmModal } from '@/components/payment/PlanConfirmModal';
-import { ANNUAL_DISCOUNT_PERCENT, ANNUAL_PRODUCT_FOR, PRODUCT_IDS, getProductPrice } from '@/lib/pricing';
+import { ANNUAL_DISCOUNT_PERCENT, ANNUAL_PRODUCT_FOR, PRODUCT_IDS, getProductById } from '@/lib/pricing';
 import { CtaCursor } from '@/components/ui/CtaCursor';
 import { GrainPlanCard, STEP_TWO_WORLDS } from '@/components/home/landing/GrainPlanCard';
 
@@ -142,7 +143,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
   const { language, exchangeRate } = useLanguage();
   const router = useRouter();
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const billing: Billing = 'monthly';
+  const [billing, setBilling] = useState<Billing>('monthly');
 
   // What a card shows and checks out for the chosen billing period. Annual is
   // a separate product (12 months up front), priced from the catalogue.
@@ -151,11 +152,12 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
       return { productId: plan.productId, price: plan.price, frequency: plan.frequency, billingNote: plan.billingNote };
     }
     const productId = ANNUAL_PRODUCT_FOR[plan.productId];
+    const annual = getProductById(productId)!;
     return {
       productId,
-      price: getProductPrice(productId) ?? plan.price * 12,
+      price: annual.price,
       frequency: language === 'id' ? '/tahun' : '/year',
-      billingNote: `Billed annually, ${ANNUAL_DISCOUNT_PERCENT}% off the monthly rate`,
+      billingNote: `Save ${ANNUAL_DISCOUNT_PERCENT}%, was ${formatAmount(annual.listPrice ?? annual.price)}. Billed annually`,
     };
   };
 
@@ -209,7 +211,46 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
 
-        {/* Billing period toggle hidden per launch directive (only currency toggle remains visible) */}
+        {/* Billing period: same pill as the currency toggle above the section. */}
+        <div className="mb-10 flex justify-center">
+          <div
+            role="group"
+            aria-label="Billing period"
+            className="relative inline-flex items-center gap-1 rounded-full bg-black/[0.055] p-1.5 shadow-[inset_0_1.5px_2px_rgba(15,23,42,0.07),0_1px_0_rgba(255,255,255,0.9)]"
+          >
+            {(['monthly', 'annual'] as const).map((option) => {
+              const isSelected = billing === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setBilling(option)}
+                  className={`relative z-10 inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[13px] font-semibold transition-colors duration-200 active:scale-[0.97] ${
+                    isSelected ? 'text-[#111214]' : 'text-[#52525b] hover:text-[#111214]'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="pricing-billing-lens"
+                      aria-hidden="true"
+                      transition={{ type: 'spring', stiffness: 360, damping: 26, mass: 0.85 }}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-white/95 via-white/85 to-white/75 shadow-[0_8px_22px_-6px_rgba(15,23,42,0.22),0_0_0_0.5px_rgba(15,23,42,0.08),inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-1.5px_2px_rgba(148,163,184,0.28)]"
+                    />
+                  )}
+                  {option === 'monthly'
+                    ? language === 'id' ? 'Bulanan' : 'Monthly'
+                    : language === 'id' ? 'Tahunan' : 'Annually'}
+                  {option === 'annual' && (
+                    <span className="text-[12px] font-bold text-green-800">
+                      {language === 'id' ? `Hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Save ${ANNUAL_DISCOUNT_PERCENT}%`}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Plans Grid */}
         <div className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 items-stretch ${landing ? 'gap-5 mb-12' : 'mb-20 gap-y-12 md:gap-x-8 md:gap-y-0'}`}>
