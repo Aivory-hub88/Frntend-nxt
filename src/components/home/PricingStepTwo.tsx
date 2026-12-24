@@ -9,6 +9,7 @@ import { FX_MARGIN_MULTIPLIER } from '@/lib/checkout-format';
 import { PlanConfirmModal } from '@/components/payment/PlanConfirmModal';
 import { ANNUAL_DISCOUNT_PERCENT, ANNUAL_PRODUCT_FOR, PRODUCT_IDS, getProductById } from '@/lib/pricing';
 import { CtaCursor } from '@/components/ui/CtaCursor';
+import PillToggle from '@/components/home/landing/PillToggle';
 import { GrainPlanCard, STEP_TWO_WORLDS } from '@/components/home/landing/GrainPlanCard';
 
 type Billing = 'monthly' | 'annual';
@@ -143,7 +144,6 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
   const router = useRouter();
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
   const [billing, setBilling] = useState<Billing>('monthly');
-  const annual = billing === 'annual';
 
   // What a card shows and checks out for the chosen billing period. Annual is
   // a separate product (12 months up front), priced from the catalogue.
@@ -211,36 +211,20 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
 
-        {/* Billing period: a flat ink switch between two labels in the heading's light type.
-            The labels are click targets too; the switch is the one control assistive tech sees. */}
-        <div className="-mt-8 mb-14 flex items-center justify-center gap-4 text-[17px] md:text-[20px] font-light tracking-[-0.02em]">
-          <span
-            aria-hidden="true"
-            onClick={() => setBilling('monthly')}
-            className={`cursor-pointer select-none whitespace-nowrap py-2 transition-colors duration-200 ${annual ? 'text-[#6e6e73] hover:text-[#111214]' : 'text-[#111214]'}`}
-          >
-            {language === 'id' ? 'Bulanan' : 'Monthly'}
-          </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={annual}
-            aria-label={language === 'id' ? `Tagihan tahunan, hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Annual billing, save ${ANNUAL_DISCOUNT_PERCENT}%`}
-            onClick={() => setBilling(annual ? 'monthly' : 'annual')}
-            className="relative h-7 w-[52px] shrink-0 cursor-pointer rounded-full bg-[#111214] before:absolute before:-inset-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111214]"
-          >
-            <span
-              aria-hidden="true"
-              className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${annual ? 'translate-x-6' : 'translate-x-0'}`}
-            />
-          </button>
-          <span
-            aria-hidden="true"
-            onClick={() => setBilling('annual')}
-            className={`cursor-pointer select-none whitespace-nowrap py-2 transition-colors duration-200 ${annual ? 'text-[#111214]' : 'text-[#6e6e73] hover:text-[#111214]'}`}
-          >
-            {language === 'id' ? `Tahunan, hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Annually, save ${ANNUAL_DISCOUNT_PERCENT}%`}
-          </span>
+        {/* Billing period: the same control as the currency choice above. */}
+        <div className="-mt-8 mb-14 flex justify-center">
+          <PillToggle
+            label="Billing period"
+            value={billing}
+            onChange={setBilling}
+            options={[
+              { value: 'monthly', label: language === 'id' ? 'Bulanan' : 'Monthly' },
+              {
+                value: 'annual',
+                label: language === 'id' ? `Tahunan, hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Annually, save ${ANNUAL_DISCOUNT_PERCENT}%`,
+              },
+            ]}
+          />
         </div>
 
         {/* Plans Grid */}

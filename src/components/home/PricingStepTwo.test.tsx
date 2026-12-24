@@ -10,14 +10,14 @@ vi.mock('@/hooks/useScrollAnimation', () => ({ useScrollAnimation: () => ({ ref:
 import PricingStepTwo from './PricingStepTwo';
 
 describe('PricingStepTwo billing period', () => {
-  it('starts monthly and shows discounted annual prices once the switch is on', () => {
+  it('starts monthly and shows discounted annual prices once Annually is chosen', () => {
     render(<PricingStepTwo currency="USD" />);
     expect(screen.getByText('$15')).toBeTruthy();
 
-    const toggle = screen.getByRole('switch', { name: /annual billing/i });
-    expect(toggle.getAttribute('aria-checked')).toBe('false');
+    const toggle = screen.getByRole('button', { name: /annually/i });
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(toggle);
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText('$162')).toBeTruthy();
     expect(screen.getByText('$540')).toBeTruthy();
     expect(screen.getByText('Save 10%, was $600. Billed annually')).toBeTruthy();
