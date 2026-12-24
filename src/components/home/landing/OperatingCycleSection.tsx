@@ -141,7 +141,7 @@ const STEPS: Array<{
     id: 'step-execute',
     name: 'Execute',
     question: 'Is it safe to let AI act?',
-    body: 'AI prepares the work in the tools you already use, then waits. Nothing goes out until you approve it',
+    body: 'AI prepares the work in the tools you already use. You decide what needs your approval before it goes out',
     get: 'A working no-code workflow that you control',
     icon: 'flow',
     tone: 'mint',
