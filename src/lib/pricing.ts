@@ -39,6 +39,8 @@ interface BaseProduct {
   name: string;
   /** Positive price amount denominated in {@link PRICING_CURRENCY}. */
   price: number;
+  /** Price before a built-in discount (annual plans); absent when there is none. */
+  listPrice?: number;
   /** The currency the price is denominated in. */
   currency: PricingCurrency;
   /** Product kind discriminator. */
@@ -206,10 +208,12 @@ const MONTHLY_SUBSCRIPTIONS: SubscriptionProduct[] = [
 
 /**
  * Annual billing: twelve months paid up front at the monthly price times
- * twelve, no annual discount. Must equal `ANNUAL_PRODUCTS` /
- * `ANNUAL_BILLING_MONTHS` in avry-payments' `app/services/pricing.py`.
+ * twelve, less the annual discount. Must equal `ANNUAL_PRODUCTS` /
+ * `ANNUAL_BILLING_MONTHS` / `ANNUAL_DISCOUNT_PERCENT` in avry-payments'
+ * `app/services/pricing.py`, which is what the customer is charged.
  */
 export const ANNUAL_BILLING_MONTHS = 12;
+export const ANNUAL_DISCOUNT_PERCENT = 10;
 
 /** Monthly product id -> its annual counterpart. */
 export const ANNUAL_PRODUCT_FOR: Readonly<Record<string, string>> = Object.freeze({
@@ -223,7 +227,8 @@ export const SUBSCRIPTION_PRODUCTS: SubscriptionProduct[] = [
     ...monthly,
     id: ANNUAL_PRODUCT_FOR[monthly.id],
     name: `${monthly.name} (Annual)`,
-    price: monthly.price * ANNUAL_BILLING_MONTHS,
+    price: Math.round(monthly.price * ANNUAL_BILLING_MONTHS * (100 - ANNUAL_DISCOUNT_PERCENT)) / 100,
+    listPrice: monthly.price * ANNUAL_BILLING_MONTHS,
     interval: 'year',
   })),
 ];

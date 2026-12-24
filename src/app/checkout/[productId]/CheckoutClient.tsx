@@ -83,6 +83,7 @@ export default function CheckoutClient() {
             productId={product.id}
             productName={product.name}
             priceUsd={product.price}
+            listPriceUsd={product.listPrice}
             invoiceNumber={invoiceNumber}
             recurring={isSubscription(product)}
             interval={product.interval}

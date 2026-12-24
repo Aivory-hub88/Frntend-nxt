@@ -148,9 +148,9 @@ describe("Property 2: Pricing fidelity", () => {
 });
 
 describe('annual Operating Plan billing', () => {
-  it('prices annual plans at twelve times the monthly price', () => {
-    expect(getProductPrice(PRODUCT_IDS.OPERATIONAL_ANNUAL)).toBe(180);
-    expect(getProductPrice(PRODUCT_IDS.BUSINESS_ANNUAL)).toBe(600);
+  it('prices annual plans at twelve monthly prices less 10%', () => {
+    expect(getProductPrice(PRODUCT_IDS.OPERATIONAL_ANNUAL)).toBe(162);
+    expect(getProductPrice(PRODUCT_IDS.BUSINESS_ANNUAL)).toBe(540);
     expect(ANNUAL_BILLING_MONTHS).toBe(12);
   });
 
@@ -158,7 +158,9 @@ describe('annual Operating Plan billing', () => {
     for (const [monthly, annual] of Object.entries(ANNUAL_PRODUCT_FOR)) {
       const product = getProductById(annual)!;
       expect(product.interval).toBe('year');
-      expect(product.price).toBe(getProductPrice(monthly)! * 12);
+      expect(product.listPrice).toBe(getProductPrice(monthly)! * 12);
+      expect(product.price).toBeCloseTo(product.listPrice! * 0.9, 2);
+      expect(getProductById(monthly)!.listPrice).toBeUndefined();
       expect(intervalSuffix(product)).toBe('/year');
       expect(intervalSuffix(product, 'id')).toBe('/tahun');
     }
