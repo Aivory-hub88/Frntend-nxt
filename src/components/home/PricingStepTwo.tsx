@@ -143,6 +143,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
   const router = useRouter();
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
   const [billing, setBilling] = useState<Billing>('monthly');
+  const annual = billing === 'annual';
 
   // What a card shows and checks out for the chosen billing period. Annual is
   // a separate product (12 months up front), priced from the catalogue.
@@ -151,12 +152,12 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
       return { productId: plan.productId, price: plan.price, frequency: plan.frequency, billingNote: plan.billingNote };
     }
     const productId = ANNUAL_PRODUCT_FOR[plan.productId];
-    const annual = getProductById(productId)!;
+    const product = getProductById(productId)!;
     return {
       productId,
-      price: annual.price,
+      price: product.price,
       frequency: language === 'id' ? '/tahun' : '/year',
-      billingNote: `Save ${ANNUAL_DISCOUNT_PERCENT}%, was ${formatAmount(annual.listPrice ?? annual.price)}. Billed annually`,
+      billingNote: `Save ${ANNUAL_DISCOUNT_PERCENT}%, was ${formatAmount(product.listPrice ?? product.price)}. Billed annually`,
     };
   };
 
@@ -210,34 +211,36 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
 
-        {/* Billing period: set in the heading's own light two-tone type, so it reads as part of it. */}
-        <div role="group" aria-label="Billing period" className="-mt-8 mb-14 flex items-baseline justify-center gap-7 md:gap-9">
-          {(['monthly', 'annual'] as const).map((option) => {
-            const isSelected = billing === option;
-            const label =
-              option === 'monthly'
-                ? language === 'id' ? 'Bulanan' : 'Monthly'
-                : language === 'id' ? `Tahunan, hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Annually, save ${ANNUAL_DISCOUNT_PERCENT}%`;
-            return (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setBilling(option)}
-                className={`relative cursor-pointer whitespace-nowrap py-2.5 text-[18px] md:text-[21px] font-light tracking-[-0.02em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111214] ${
-                  isSelected ? 'text-[#111214]' : 'text-[#6e6e73] hover:text-[#111214]'
-                }`}
-              >
-                {label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-1 h-px origin-left bg-[#111214] transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
-                    isSelected ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
-              </button>
-            );
-          })}
+        {/* Billing period: a flat ink switch between two labels in the heading's light type.
+            The labels are click targets too; the switch is the one control assistive tech sees. */}
+        <div className="-mt-8 mb-14 flex items-center justify-center gap-4 text-[17px] md:text-[20px] font-light tracking-[-0.02em]">
+          <span
+            aria-hidden="true"
+            onClick={() => setBilling('monthly')}
+            className={`cursor-pointer select-none whitespace-nowrap py-2 transition-colors duration-200 ${annual ? 'text-[#6e6e73] hover:text-[#111214]' : 'text-[#111214]'}`}
+          >
+            {language === 'id' ? 'Bulanan' : 'Monthly'}
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={annual}
+            aria-label={language === 'id' ? `Tagihan tahunan, hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Annual billing, save ${ANNUAL_DISCOUNT_PERCENT}%`}
+            onClick={() => setBilling(annual ? 'monthly' : 'annual')}
+            className="relative h-7 w-[52px] shrink-0 cursor-pointer rounded-full bg-[#111214] before:absolute before:-inset-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111214]"
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${annual ? 'translate-x-6' : 'translate-x-0'}`}
+            />
+          </button>
+          <span
+            aria-hidden="true"
+            onClick={() => setBilling('annual')}
+            className={`cursor-pointer select-none whitespace-nowrap py-2 transition-colors duration-200 ${annual ? 'text-[#111214]' : 'text-[#6e6e73] hover:text-[#111214]'}`}
+          >
+            {language === 'id' ? `Tahunan, hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Annually, save ${ANNUAL_DISCOUNT_PERCENT}%`}
+          </span>
         </div>
 
         {/* Plans Grid */}
