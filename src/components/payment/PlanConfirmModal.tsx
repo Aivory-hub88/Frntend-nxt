@@ -15,7 +15,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '@/components/context/LanguageContext';
-import { getProductById, intervalSuffix as suffixFor, isSubscription } from '@/lib/pricing';
+import { ANNUAL_DISCOUNT_PERCENT, getProductById, intervalSuffix as suffixFor, isSubscription } from '@/lib/pricing';
 import { getServiceInfo } from '@/lib/checkout-catalog';
 import { formatCheckoutPrice, type CheckoutCurrency } from '@/lib/checkout-format';
 
@@ -77,6 +77,14 @@ export function PlanConfirmModal({ productId, currency, onClose }: PlanConfirmMo
           <span className="text-3xl font-bold">{priceLabel}</span>
           {intervalSuffix && <span className="pb-1 text-sm text-gray-500">{intervalSuffix}</span>}
         </div>
+        {product.listPrice && (
+          <p className="mt-1 text-sm text-gray-500">
+            <s>{formatCheckoutPrice(product.listPrice, activeCurrency, exchangeRate)}</s>{' '}
+            <span className="font-semibold text-green-700">
+              {language === 'id' ? `Hemat ${ANNUAL_DISCOUNT_PERCENT}%` : `Save ${ANNUAL_DISCOUNT_PERCENT}%`}
+            </span>
+          </p>
+        )}
 
         {info && (
           <>

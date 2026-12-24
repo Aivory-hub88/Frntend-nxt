@@ -7,7 +7,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { FX_MARGIN_MULTIPLIER } from '@/lib/checkout-format';
 import { PlanConfirmModal } from '@/components/payment/PlanConfirmModal';
-import { ANNUAL_PRODUCT_FOR, PRODUCT_IDS, getProductPrice } from '@/lib/pricing';
+import { ANNUAL_DISCOUNT_PERCENT, ANNUAL_PRODUCT_FOR, PRODUCT_IDS, getProductPrice } from '@/lib/pricing';
 import { CtaCursor } from '@/components/ui/CtaCursor';
 import { GrainPlanCard, STEP_TWO_WORLDS } from '@/components/home/landing/GrainPlanCard';
 
@@ -155,7 +155,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
       productId,
       price: getProductPrice(productId) ?? plan.price * 12,
       frequency: language === 'id' ? '/tahun' : '/year',
-      billingNote: `Billed annually — ${formatAmount(plan.price)}/month`,
+      billingNote: `Billed annually, ${ANNUAL_DISCOUNT_PERCENT}% off the monthly rate`,
     };
   };
 

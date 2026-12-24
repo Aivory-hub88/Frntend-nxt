@@ -4,12 +4,15 @@ import React, { useState } from 'react';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { formatCheckoutPrice, type CheckoutCurrency } from '@/lib/checkout-format';
 import { getServiceInfo } from '@/lib/checkout-catalog';
+import { ANNUAL_DISCOUNT_PERCENT } from '@/lib/pricing';
 import { validatePromoCode, type PromoQuote } from '@/lib/payment';
 
 export interface OrderSummaryProps {
   productId: string;
   productName: string;
   priceUsd: number;
+  /** Price before the annual discount, when `priceUsd` already includes one. */
+  listPriceUsd?: number;
   invoiceNumber: string;
   /** 'subscription' shows a `/month` (or `/year`) suffix and billing note. */
   recurring: boolean;
@@ -24,6 +27,7 @@ export function OrderSummary({
   productId,
   productName,
   priceUsd,
+  listPriceUsd,
   invoiceNumber,
   recurring,
   interval = 'month',
@@ -33,6 +37,7 @@ export function OrderSummary({
   const { language, exchangeRate } = useLanguage();
   const currency: CheckoutCurrency = language === 'id' ? 'IDR' : 'USD';
   const priceLabel = formatCheckoutPrice(priceUsd, currency, exchangeRate);
+  const annualSavingUsd = listPriceUsd && listPriceUsd > priceUsd ? listPriceUsd - priceUsd : 0;
   const discountLabel = promo
     ? formatCheckoutPrice(promo.discountUsd, currency, exchangeRate)
     : '';
@@ -125,7 +130,7 @@ export function OrderSummary({
           </span>
         </div>
         <span className="font-semibold whitespace-nowrap">
-          {priceLabel}
+          {annualSavingUsd ? formatCheckoutPrice(listPriceUsd!, currency, exchangeRate) : priceLabel}
           {intervalSuffix && (
             <span className="text-xs font-semibold text-white/75">{intervalSuffix}</span>
           )}
@@ -207,6 +212,13 @@ export function OrderSummary({
               )}
             </>
           )}
+        </div>
+      )}
+
+      {annualSavingUsd > 0 && (
+        <div className="mb-4 flex justify-between text-sm text-white/90">
+          <span>Annual discount ({ANNUAL_DISCOUNT_PERCENT}%)</span>
+          <span className="whitespace-nowrap">−{formatCheckoutPrice(annualSavingUsd, currency, exchangeRate)}</span>
         </div>
       )}
 
