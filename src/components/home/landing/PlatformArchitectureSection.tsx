@@ -76,7 +76,7 @@ export default function PlatformArchitectureSection() {
           <h2 className={s.h2}>
             Three products, one rule
             <br />
-            <span className={s.dim}>Nothing changes without your approval</span>
+            <span className={s.dim}>You decide what needs approval</span>
           </h2>
         </div>
 
