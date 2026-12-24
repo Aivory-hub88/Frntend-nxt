@@ -1,0 +1,403 @@
+/* "How it works": four stacked steps, copy left and demo right.
+   Sizes look large because .landing renders at zoom 0.85. */
+
+.steps {
+  --blue: #1d4a9a;
+  --neutral: #f0efed;
+  --body: #4e4e4e;
+  --strong: #0c0a09;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.nav {
+  align-self: center;
+  display: flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 999px;
+  background: #e6e4e1;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: clamp(9px, 2vw, 22px);
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--strong);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav a[aria-current] {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(12, 10, 9, 0.14);
+}
+
+.nav a:focus-visible,
+.copy a:focus-visible,
+.approve button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--neutral);
+  scroll-margin-top: 112px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px;
+  color: var(--body);
+}
+
+.step {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.copy h3 {
+  font-size: clamp(32px, 3.2vw, 38px);
+  line-height: 1.12;
+  font-weight: 300;
+  color: var(--strong);
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 44ch;
+  font-size: 18px;
+}
+
+.get {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #d3cfc9;
+  line-height: 1.45;
+}
+
+.get small,
+.get b {
+  display: block;
+}
+
+.get small {
+  font-size: 16px;
+}
+
+.get b {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--strong);
+}
+
+.copy a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Demos ── */
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px 18px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--strong);
+}
+
+.demo small {
+  font-size: 15.5px;
+  font-weight: 400;
+}
+
+.demo b {
+  font-weight: 600;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 15.5px;
+  color: var(--body);
+}
+
+.score {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #051d1c;
+  color: #fff;
+}
+
+.score b {
+  display: block;
+  font-size: 18px;
+}
+
+.score > span {
+  flex: none;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.rows,
+.audit,
+.flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--neutral);
+}
+
+.rows li:first-child {
+  background: var(--blue);
+  color: #fff;
+}
+
+.rank {
+  flex: none;
+  width: 16px;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.rowText b,
+.rowText small {
+  display: block;
+}
+
+.rowText small {
+  color: var(--body);
+}
+
+.rows li:first-child small {
+  color: #e4eaf6;
+}
+
+.rows em {
+  flex: none;
+  font-size: 15.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.owner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid #e2dfdb;
+  font-size: 16px;
+  color: var(--body);
+}
+
+.owner b {
+  color: var(--strong);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flow li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--neutral);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.flow li[data-approval] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.draft {
+  padding: 20px;
+  border: 1px solid #e2dfdb;
+  border-radius: 16px;
+  font-size: 17px;
+  color: var(--body);
+}
+
+.draft b {
+  color: var(--strong);
+}
+
+.demo .draft p {
+  margin-block: 8px 12px;
+}
+
+.approve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--body);
+}
+
+.approve button {
+  min-width: 172px;
+  min-height: 52px;
+  padding-inline: 22px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.approve button[data-done] {
+  border-color: #8a857e;
+  background: #fff;
+  color: var(--strong);
+}
+
+.audit li {
+  position: relative;
+  display: flex;
+  gap: 48px;
+  padding-bottom: 32px;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.audit li:last-child {
+  padding-bottom: 0;
+}
+
+.audit time {
+  flex: none;
+  width: 46px;
+  font-size: 16px;
+  color: var(--body);
+}
+
+.audit b,
+.audit small {
+  display: block;
+}
+
+.audit small {
+  color: var(--body);
+}
+
+.audit li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 64px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--strong);
+}
+
+.audit li[data-approval]::before {
+  background: var(--blue);
+}
+
+.audit li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: -2px;
+  left: 69.5px;
+  width: 1px;
+  background: #c9c5bf;
+}
+
+.note {
+  padding-top: 18px;
+  text-align: center;
+  font-size: 16px;
+  color: #4e4e4e;
+}
+
+@media (min-width: 900px) {
+  /* Sits just under the 80px navbar; divided by the page zoom. */
+  .nav {
+    position: sticky;
+    top: calc(90px / 0.85);
+    z-index: 2;
+  }
+
+  .card {
+    flex-direction: row;
+    scroll-margin-top: calc(160px / 0.85);
+  }
+
+  .copy {
+    flex: 1 1 0;
+    padding: 32px;
+  }
+
+  .demo {
+    flex: 1.5 1 0;
+    padding: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a {
+    transition: none;
+  }
+}
