@@ -3,7 +3,6 @@ import s from './landing.module.css';
 import c from './operatingCycle.module.css';
 import LandingCta from './LandingCta';
 import AeGlyph, { type GlyphName } from './AeGlyph';
-import StepNav from './StepNav';
 import ApprovalDemo from './ApprovalDemo';
 
 type Row = { title: string; note: string; tag: string };
@@ -165,8 +164,7 @@ const STEPS: Array<{
 // Section 3 — Operating cycle: one overdue invoice followed through four stacked steps.
 export default function OperatingCycleSection() {
   return (
-    // `clip` instead of the band's `hidden`: a hidden overflow would stop the step nav from sticking.
-    <section id="operating-cycle" className={`${s.band} ${s.light}`} style={{ overflow: 'clip' }}>
+    <section id="operating-cycle" className={`${s.band} ${s.light}`}>
       <div className={s.wrap}>
         <div className={s.head}>
           <span className={s.eyebrow}>How it works</span>
@@ -182,7 +180,13 @@ export default function OperatingCycleSection() {
         </div>
 
         <div className={c.steps}>
-          <StepNav steps={STEPS.map(({ id, name }) => ({ id, name }))} />
+          <nav aria-label="The four steps" className={c.nav}>
+            {STEPS.map((step) => (
+              <a key={step.id} href={`#${step.id}`}>
+                {step.name}
+              </a>
+            ))}
+          </nav>
           {STEPS.map((step, i) => (
             <article
               key={step.id}
@@ -215,6 +219,9 @@ export default function OperatingCycleSection() {
         <div className={`${s.row} ${s.aeCta}`}>
           <LandingCta href="/free-diagnostic" signupLocation="how_it_works">
             Find my starting point
+          </LandingCta>
+          <LandingCta ghost external href="/samples">
+            See sample reports
           </LandingCta>
           <LandingCta ghost href="#product-film">
             Watch 90s walkthrough
