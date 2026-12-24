@@ -2,23 +2,26 @@ import type { ReactNode } from 'react';
 import s from './landing.module.css';
 import c from './operatingCycle.module.css';
 import LandingCta from './LandingCta';
+import AeGlyph, { type GlyphName } from './AeGlyph';
 import StepNav from './StepNav';
 import ApprovalDemo from './ApprovalDemo';
 
-type Row = { title: string; note: string; tag?: string };
+type Row = { title: string; note: string; tag: string };
+
+const ROW_COLORS = ['blue', 'orange', 'green'];
 
 /** Ranked list; the first row is the overdue-invoice case the section follows. */
 function RankedRows({ rows }: { rows: Row[] }) {
   return (
-    <ol className={c.rows}>
+    <ol className={s.aePlan}>
       {rows.map((row, i) => (
         <li key={row.title}>
-          <span className={c.rank}>{i + 1}</span>
-          <span className={c.rowText}>
-            <b>{row.title}</b>
-            <small>{row.note}</small>
+          <b data-c={ROW_COLORS[i]}>{i + 1}</b>
+          <span>
+            {row.title}
+            <small className={c.sub}>{row.note}</small>
           </span>
-          {row.tag && <em>{row.tag}</em>}
+          {i === 0 ? <span className={`${s.hwPill} ${c.pill}`}>{row.tag}</span> : <em>{row.tag}</em>}
         </li>
       ))}
     </ol>
@@ -28,23 +31,23 @@ function RankedRows({ rows }: { rows: Row[] }) {
 function UnderstandDemo() {
   return (
     <>
-      <div className={c.score}>
-        <div>
-          <small>Operational health score</small>
-          <b>Sample company</b>
-        </div>
+      <div className={s.hwMockRow}>
         <span>
-          68<small> / 100</small>
+          <small>Operational health score</small>
+          <b className={c.block}>Sample company</b>
+        </span>
+        <span className={c.score}>
+          68<em>/ 100</em>
         </span>
       </div>
-      <div className={c.label}>
-        <span>Where work gets stuck</span>
+      <div className={s.hwMockRow}>
+        <small>Where work gets stuck</small>
       </div>
       <RankedRows
         rows={[
           { title: 'Overdue invoices chased by hand', note: 'High impact, Gmail + Odoo', tag: 'Start here' },
-          { title: 'Discount approvals lost in chat', note: 'Medium impact, Slack' },
-          { title: 'Weekly pipeline report built by hand', note: 'Medium impact, HubSpot' },
+          { title: 'Discount approvals lost in chat', note: 'Slack', tag: 'Medium impact' },
+          { title: 'Weekly pipeline report built by hand', note: 'HubSpot', tag: 'Medium impact' },
         ]}
       />
     </>
@@ -54,9 +57,8 @@ function UnderstandDemo() {
 function TransformDemo() {
   return (
     <>
-      <div className={c.label}>
-        <span>Your blueprint</span>
-        <span>What to do when</span>
+      <div className={s.hwMockRow}>
+        <small>Your blueprint</small>
       </div>
       <RankedRows
         rows={[
@@ -65,7 +67,7 @@ function TransformDemo() {
           { title: 'Monday pipeline report', note: 'Built from live HubSpot data', tag: 'Later' },
         ]}
       />
-      <div className={c.owner}>
+      <div className={s.hwMockRow}>
         <span>Workflow owner</span>
         <b>Rachel, Finance</b>
       </div>
@@ -75,26 +77,26 @@ function TransformDemo() {
 
 const AUDIT = [
   { time: '09:14', what: 'Finn drafted the reminder', note: 'Source: Odoo' },
-  { time: '09:17', what: 'Rachel approved it', note: 'Workflow owner', approval: true },
-  { time: '09:17', what: 'Reminder sent', note: 'Gmail' },
-  { time: '09:17', what: 'Run logged', note: 'Your n8n instance' },
+  { time: '09:17', what: 'Rachel approved it', note: 'Workflow owner', ok: true },
+  { time: '09:17', what: 'Reminder sent', note: 'Gmail', ok: true },
+  { time: '09:17', what: 'Run logged', note: 'Your n8n instance', ok: true },
 ];
 
 function OperateDemo() {
   return (
     <>
-      <div className={c.label}>
-        <span>Audit trail</span>
-        <span>Invoice #412</span>
+      <div className={s.hwMockRow}>
+        <small>Audit trail, invoice #412</small>
       </div>
-      <ol className={c.audit}>
+      <ol className={s.hwAudit} style={{ padding: 0 }}>
         {AUDIT.map((entry) => (
-          <li key={entry.what} data-approval={entry.approval || undefined}>
-            <time>{entry.time}</time>
+          <li key={entry.what}>
+            <i data-ok={entry.ok || undefined} />
             <span>
-              <b>{entry.what}</b>
-              <small>{entry.note}</small>
+              {entry.what}
+              <span className={c.sub}>{entry.note}</span>
             </span>
+            <small>{entry.time}</small>
           </li>
         ))}
       </ol>
@@ -108,6 +110,8 @@ const STEPS: Array<{
   question: string;
   body: string;
   get: string;
+  icon: GlyphName;
+  tone: 'teal' | 'peach' | 'indigo' | 'mint';
   link: { label: string; href: string };
   demo: ReactNode;
 }> = [
@@ -118,6 +122,8 @@ const STEPS: Array<{
     question: 'Where do I even start?',
     body: "Tell Aivory how your business runs today. It ranks what slows you down, so you don't have to guess where AI fits",
     get: 'A clear starting point, with your bottlenecks ranked',
+    icon: 'eye',
+    tone: 'teal',
     link: { label: 'See sample reports', href: '/samples' },
     demo: <UnderstandDemo />,
   },
@@ -127,6 +133,8 @@ const STEPS: Array<{
     question: 'What should I fix first?',
     body: 'Not everything needs fixing at once. Your blueprint shows what to do now, what comes next and what can wait',
     get: 'A step-by-step plan, with an owner for the work',
+    icon: 'plan',
+    tone: 'peach',
     link: { label: 'See how the blueprint works', href: '/product/strategy#blueprint' },
     demo: <TransformDemo />,
   },
@@ -136,6 +144,8 @@ const STEPS: Array<{
     question: 'Is it safe to let AI act?',
     body: 'AI prepares the work in the tools you already use, then waits. Nothing goes out until you approve it',
     get: 'A working no-code workflow that you control',
+    icon: 'flow',
+    tone: 'mint',
     link: { label: 'See workflow demo', href: '#aether-builder' },
     demo: <ApprovalDemo />,
   },
@@ -145,6 +155,8 @@ const STEPS: Array<{
     question: 'How will I know what AI did?',
     body: 'See what was done, who approved it and when, without asking around',
     get: 'A clear record of every action',
+    icon: 'review',
+    tone: 'indigo',
     link: { label: 'See workspace demo', href: '#workspace-stage' },
     demo: <OperateDemo />,
   },
@@ -172,20 +184,30 @@ export default function OperatingCycleSection() {
         <div className={c.steps}>
           <StepNav steps={STEPS.map(({ id, name }) => ({ id, name }))} />
           {STEPS.map((step, i) => (
-            <article key={step.id} id={step.id} className={c.card}>
+            <article
+              key={step.id}
+              id={step.id}
+              className={`${s.hwCard} ${s.hwCardTight} ${c.card}`}
+              data-ae={step.tone}
+            >
               <div className={c.copy}>
-                <span className={c.step}>
-                  Step {i + 1}: {step.name}
-                </span>
-                <h3>{step.question}</h3>
-                <p>{step.body}</p>
+                <div className={c.step}>
+                  <AeGlyph name={step.icon} className={s.aeIcon} />
+                  <span className={s.eyebrow}>
+                    Step {i + 1}: {step.name}
+                  </span>
+                </div>
+                <h3 className={s.highlightH3}>{step.question}</h3>
+                <p className={s.highlightSub}>{step.body}</p>
                 <div className={c.get}>
-                  <small>You get</small>
+                  <span>You get</span>
                   <b>{step.get}</b>
                 </div>
-                <a href={step.link.href}>{step.link.label}</a>
+                <a href={step.link.href} className={`${s.hwMockLink} ${c.link}`}>
+                  {step.link.label} <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
-              <div className={c.demo}>{step.demo}</div>
+              <div className={`${s.hwMockInset} ${c.demo}`}>{step.demo}</div>
             </article>
           ))}
         </div>
