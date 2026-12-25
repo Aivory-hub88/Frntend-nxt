@@ -1,0 +1,128 @@
+.hub,
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hub {
+  --size: 142px;
+  --gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin-top: 52px;
+  overflow: hidden;
+  padding-block: 4px 24px;
+}
+
+.row,
+.tiles {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.tile,
+.ghost {
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 24px;
+  border: 1px solid rgba(15, 31, 38, 0.1);
+  background: #fff;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Empty tiles fade away from the products, so the labels stay at full strength. */
+.ghost {
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000);
+  mask-image: linear-gradient(90deg, transparent 35%, #000);
+}
+
+.ghost:last-child {
+  -webkit-mask-image: linear-gradient(270deg, transparent 35%, #000);
+  mask-image: linear-gradient(270deg, transparent 35%, #000);
+}
+
+a.tile {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.tile:hover {
+  border-color: rgba(15, 31, 38, 0.24);
+  box-shadow: 0 14px 28px -18px rgba(15, 31, 38, 0.35);
+}
+
+a.tile:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+}
+
+@media (max-width: 1100px) {
+  .hub {
+    --size: 104px;
+    --gap: 12px;
+  }
+
+  .tile,
+  .ghost {
+    border-radius: 20px;
+  }
+
+  .tile {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .icon {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* Phones: one even 4 by 4 grid, no fading edges. */
+@media (max-width: 760px) {
+  .hub {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 36px;
+  }
+
+  .row,
+  .tiles {
+    display: contents;
+  }
+
+  .ghost {
+    display: none;
+  }
+
+  .tile {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.12;
+    border-radius: 18px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}

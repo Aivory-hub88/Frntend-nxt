@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="cervo-squircle">
+      <rect x="2" y="2" width="60" height="60" rx="16" />
+    </clipPath>
+    <linearGradient id="cervo-base" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6fa8" />
+      <stop offset="55%" stop-color="#a16bff" />
+      <stop offset="100%" stop-color="#5a7dff" />
+    </linearGradient>
+    <radialGradient id="cervo-peach" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(13 8) rotate(35) scale(38 30)">
+      <stop offset="0%" stop-color="#ff9a7a" />
+      <stop offset="100%" stop-color="#ff9a7a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cervo-blue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(56 59) rotate(-135) scale(38 34)">
+      <stop offset="0%" stop-color="#4f8cff" />
+      <stop offset="100%" stop-color="#4f8cff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#cervo-squircle)">
+    <rect x="2" y="2" width="60" height="60" fill="url(#cervo-base)" />
+    <rect x="2" y="2" width="60" height="60" fill="url(#cervo-peach)" />
+    <rect x="2" y="2" width="60" height="60" fill="url(#cervo-blue)" />
+    <g transform="translate(32 32) scale(0.74) translate(-662.45 -80.65)" fill="#ffffff">
+      <path d="M647.4,92.1c2.3,2.7,4.3,4.1,6.5,4.9s5.3,1.7,8.5,1.7,6.1-.6,8.6-1.7c2.4-1.1,4.4-2.8,5.7-5,1.4-2.2,2.1-4.8,2.1-7.9h0c0-3.1-.7-5.8-2.1-7.9s-3.3-3.8-5.8-5c-2.5-1.1-5.3-1.9-8.6-1.7-9.4.7-3.5,11.2-8.6,8.5-8.5-6.2-3.4-11.3-3.4-11.3,3.3-3.4,12-3.8,12-3.8,4.8,0,9.1.9,12.8,2.6s6.5,4.2,8.6,7.3,3.1,6.9,3.1,11.2h0c0,4.4-1,8.1-3.1,11.3-2.1,3.1-4.9,5.6-8.6,7.3s-7.9,2.6-12.7,2.6-9.1-.9-12.7-2.6-6.5-4.2-8.6-7.3c-2.1-3.1-3.1-6.9-3.1-11.2h0c0-4.4,1-8.1,3.1-11.2,0,0,3.3-5.1,6.9-7.5-5.5,9.3-3.9,19-3.9,19,0,0,.9,4.7,3.3,7.6Z" />
+      <path d="M668.6,79.8c-2.7,0-4.8,2.7-4.8,5.9,1,.5,2.3.9,4,.9,0,0-2.1.2-3.8.8.6,2.6,2.4,4.4,4.6,4.4s4.8-2.7,4.8-6-2.2-6-4.8-6Z" />
+      <path d="M656,79.8c2.7,0,4.8,2.7,4.8,5.9-1,.5-2.3.9-4,.9,0,0,2.1.2,3.8.8-.6,2.6-2.4,4.4-4.6,4.4s-4.8-2.7-4.8-6c0-3.3,2.2-6,4.8-6Z" />
+    </g>
+  </g>
+</svg>
