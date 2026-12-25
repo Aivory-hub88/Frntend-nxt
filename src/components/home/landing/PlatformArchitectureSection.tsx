@@ -65,9 +65,10 @@ export default function PlatformArchitectureSection() {
         <div className={s.head}>
           <span className={s.eyebrow}>The platform</span>
           <h2 className={s.h2}>
-            One platform to run your business
-            <br />
-            <span className={s.dim}>Your apps and AI agents, working together</span>
+            Run your business on one platform
+            <span className={`${s.dim} block text-balance`}>
+              Email, documents, CRM and AI&nbsp;agents, with privacy and control
+            </span>
           </h2>
         </div>
 
