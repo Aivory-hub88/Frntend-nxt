@@ -18,7 +18,7 @@ function RankedRows({ rows }: { rows: Row[] }) {
             {row.title}
             <small className={c.sub}>{row.note}</small>
           </span>
-          {i === 0 ? <span className={`${s.hwPill} ${c.pill}`}>{row.tag}</span> : <em>{row.tag}</em>}
+          <em className={i === 0 ? c.first : undefined}>{row.tag}</em>
         </li>
       ))}
     </ol>

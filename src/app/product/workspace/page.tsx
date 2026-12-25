@@ -184,7 +184,7 @@ export default function ProductWorkspacePage() {
           reverse
           visual={
             <div className="rounded-[24px] border border-black/[0.07] bg-white/85 p-7 shadow-[0_20px_44px_-24px_rgba(15,23,42,0.12)]">
-              <div className="flex items-center justify-between border-b border-black/[0.07] pb-4">
+              <div className="flex items-center justify-between gap-4 border-b border-black/[0.07] pb-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0f1f26]/50">
                     Odoo → Cervo → n8n
@@ -193,7 +193,8 @@ export default function ProductWorkspacePage() {
                     Overdue invoice reminder
                   </p>
                 </div>
-                <span className="rounded-full bg-amber-500/15 px-3 py-1 text-[11px] font-medium text-amber-800">
+                <span className={s.statusDot}>
+                  <i />
                   Approval gate
                 </span>
               </div>
