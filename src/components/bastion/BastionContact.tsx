@@ -5,7 +5,7 @@ import { FadeUp } from './FadeUp';
 import { TechnicalFrameButton } from '@/components/ui/TechnicalFrameButton';
 import { AnimatedHeadline } from '../ui/AnimatedHeadline';
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/sales@aivory.uk';
+const BASTION_CONTACT_API = '/api/bastion-contact';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -17,7 +17,7 @@ export default function BastionContact() {
     setStatus('submitting');
 
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch(BASTION_CONTACT_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
@@ -56,11 +56,6 @@ export default function BastionContact() {
               </p>
             ) : (
               <form className="flex flex-col gap-10" onSubmit={handleSubmit}>
-                <input type="hidden" name="_subject" value="New Bastion contact form submission" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_cc" value="irfan.reichmann@aivory.uk,samuel@aivory.id" />
-
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] tracking-widest text-white uppercase">First Name: <span className="text-red-500">*</span></label>
                   <input type="text" name="first_name" className="bg-transparent border-b border-white focus:border-white outline-none py-2 text-white transition-colors" required />
