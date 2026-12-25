@@ -24,7 +24,7 @@ export default function ProductInstitutePage() {
       <Navbar />
       <main className="flex-1 flex flex-col w-full">
         <HeroSection
-          eyebrow="07 · Aivory Institute"
+          eyebrow="08 · Aivory Institute"
           suiteLabel="Corporate Training"
           title="Make AI Make Sense"
           subtitle="Hands-on AI training built around what each team actually does. One class, one team, one use case"

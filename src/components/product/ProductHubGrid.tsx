@@ -11,8 +11,15 @@ const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
   agents: 'cervo',
   workspace: 'mention',
   mail: 'mail',
+  suite: 'plan',
   'tech-lab': 'spark',
   institute: 'people',
+};
+
+// Products with their own app icon use it instead of a glyph.
+const APP_ICONS: Partial<Record<ProductCategory['id'], string>> = {
+  mail: '/integrations/icons/aivory-mail.svg',
+  suite: '/app-icons/suite.webp',
 };
 
 export function ProductHubGrid() {
@@ -32,13 +39,13 @@ export function ProductHubGrid() {
               key={category.id}
               tint={0.76}
               blur={12}
-              className="group relative flex flex-col justify-between last:lg:col-span-3 rounded-[26px] p-8 ring-1 ring-white/85 transition-transform duration-300 hover:-translate-y-0.5"
+              className="group relative flex flex-col justify-between last:lg:col-span-2 rounded-[26px] p-8 ring-1 ring-white/85 transition-transform duration-300 hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-center gap-3.5">
-                  {category.id === 'mail' ? (
+                  {APP_ICONS[category.id] ? (
                     <img
-                      src="/integrations/icons/aivory-mail.svg"
+                      src={APP_ICONS[category.id]}
                       alt=""
                       width={44}
                       height={44}
