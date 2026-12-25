@@ -269,10 +269,10 @@ export default function EnterpriseClient() {
                 {/* Tier 1: Channels */}
                 <div className={`${s.archSysBar} ${s.hwCard} ${s.hwCardTight}`} data-ae="mint" style={{ borderStyle: 'solid' }}>
                   <span className={s.archSysLabel}>01 &middot; Human &amp; team interfaces</span>
-                  <div className={s.archGovPills}>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Aivory Workspace</span>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Slack &amp; Microsoft Teams</span>
-                    <span className="!bg-white/85 !text-[#0f1f26] !border-black/10">Gmail, Outlook &amp; Aivory Mail</span>
+                  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] font-medium text-[#3d474c]">
+                    <span>Aivory Workspace</span>
+                    <span>Slack &amp; Microsoft Teams</span>
+                    <span>Gmail, Outlook &amp; Aivory Mail</span>
                   </div>
                 </div>
 
@@ -507,7 +507,7 @@ export default function EnterpriseClient() {
                             <span className="mt-1 text-[11px] font-semibold text-[#0e6b5e]">Ready for rollout</span>
                           </div>
                         </div>
-                        <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#0f1f26]/10 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1c1c1e]">
+                        <div className="mt-3 flex items-center gap-2 text-[12px] font-medium text-[#3d474c]">
                           <span className="w-2 h-2 rounded-full bg-[#17c270]" />
                           3 departments scoped
                         </div>
