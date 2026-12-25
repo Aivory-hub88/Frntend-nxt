@@ -16,6 +16,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { isAuthenticated } from '@/lib/auth';
 import { confirmOrder, type OrderConfirmation } from '@/lib/payment';
+import { SUITE_APP_URL, SUITE_PRODUCTS } from '@/lib/pricing';
 import { trackPurchaseOnce } from '@/lib/analytics';
 
 type View = 'checking' | 'paid' | 'paidHint' | 'activating' | 'pending' | 'failed' | 'signin' | 'unknown';
@@ -41,6 +42,11 @@ export function viewFor(c: OrderConfirmation): View {
   if (c.status === 'paid_grant_failed') return 'activating';
   if (c.status === 'pending') return 'pending';
   return 'unknown';
+}
+
+/** Whether the order was for Aivory Suite, which has its own app instead of the dashboard. */
+export function isSuiteOrder(c: OrderConfirmation | null): boolean {
+  return c?.product != null && SUITE_PRODUCTS.some((p) => p.id === c.product);
 }
 
 /** Best guess from Midtrans' query string alone, for a visitor with no session. */
@@ -150,7 +156,14 @@ export default function CheckoutSuccessClient() {
     void check();
   }, [check]);
 
-  const copy = COPY[view];
+  const suite = isSuiteOrder(order);
+  const copy =
+    suite && view === 'paid'
+      ? {
+          ...COPY.paid,
+          body: 'Your Suite plan is active. Open Suite with the same email address, then add your team under Team & plan.',
+        }
+      : COPY[view];
   const amount = formatIdr(order?.amountIdr);
   const signedIn = typeof window !== 'undefined' && isAuthenticated();
 
@@ -198,9 +211,17 @@ export default function CheckoutSuccessClient() {
               Sign in
             </button>
           ) : view === 'failed' ? (
-            <button type="button" className={primaryBtn} onClick={() => router.push('/pricing')}>
+            <button
+              type="button"
+              className={primaryBtn}
+              onClick={() => router.push(suite ? '/product/suite#plans' : '/pricing')}
+            >
               Try again
             </button>
+          ) : suite ? (
+            <a href={SUITE_APP_URL} className={primaryBtn}>
+              Open Aivory Suite
+            </a>
           ) : (
             <button type="button" className={primaryBtn} onClick={() => router.push('/dashboard')}>
               Go to Dashboard

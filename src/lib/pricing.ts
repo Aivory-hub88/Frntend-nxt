@@ -234,6 +234,47 @@ export const SUBSCRIPTION_PRODUCTS: SubscriptionProduct[] = [
 ];
 
 // ============================================================================
+// AIVORY SUITE (per team, per month)
+// ============================================================================
+
+/**
+ * Aivory Suite, one price for a whole team. Bought on /product/suite, not on the
+ * pricing page, so it is kept out of {@link SUBSCRIPTION_PRODUCTS}.
+ *
+ * Must equal `SUITE_PLAN_PEOPLE` and its prices in avry-payments'
+ * `app/services/pricing.py`. The storage is what the Suite server allows.
+ */
+export interface SuiteProduct extends SubscriptionProduct {
+  people: number;
+  storageGb: number;
+}
+
+const SUITE_GB_PER_PERSON = 7;
+
+export const SUITE_PRODUCTS: SuiteProduct[] = [
+  { people: 5, price: 10 },
+  { people: 10, price: 19 },
+  { people: 15, price: 29 },
+].map(({ people, price }) => ({
+  id: `suite_${people}`,
+  name: `Aivory Suite, up to ${people} people`,
+  price,
+  currency: PRICING_CURRENCY,
+  kind: 'subscription',
+  interval: 'month',
+  people,
+  storageGb: people * SUITE_GB_PER_PERSON,
+}));
+
+/** Where a customer goes to use an Aivory Suite plan. */
+export const SUITE_APP_URL = 'https://suite.aivory.uk/';
+
+/** Is this product id an Aivory Suite plan? */
+export function isSuiteProduct(id: string): boolean {
+  return SUITE_PRODUCTS.some((product) => product.id === id);
+}
+
+// ============================================================================
 // INTELLIGENCE CREDIT PACKS (one-time)
 // ============================================================================
 
@@ -284,6 +325,7 @@ export const ALL_PRODUCTS: Product[] = [
   ...ONE_TIME_PRODUCTS,
   ...RETIRED_ONE_TIME_PRODUCTS,
   ...SUBSCRIPTION_PRODUCTS,
+  ...SUITE_PRODUCTS,
   ...CREDIT_PACKS,
 ];
 
