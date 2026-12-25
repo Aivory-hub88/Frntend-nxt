@@ -7,15 +7,13 @@ import ApprovalDemo from './ApprovalDemo';
 
 type Row = { title: string; note: string; tag: string };
 
-const ROW_COLORS = ['blue', 'orange', 'green'];
-
 /** Ranked list; the first row is the overdue-invoice case the section follows. */
 function RankedRows({ rows }: { rows: Row[] }) {
   return (
     <ol className={s.aePlan}>
       {rows.map((row, i) => (
         <li key={row.title}>
-          <b data-c={ROW_COLORS[i]}>{i + 1}</b>
+          <b>{i + 1}</b>
           <span>
             {row.title}
             <small className={c.sub}>{row.note}</small>

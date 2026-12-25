@@ -10,9 +10,9 @@ const BOTTLENECKS = [
 ] as const;
 
 const WORKFLOWS = [
-  { num: '1', color: 'blue', title: '7-day overdue invoice reminder', gate: 'Slack gate' },
-  { num: '2', color: 'orange', title: 'Inbound vendor bill & PO match', gate: 'Owner sign-off' },
-  { num: '3', color: 'green', title: 'Monday pipeline summary', gate: 'Workspace' },
+  { num: '1', title: '7-day overdue invoice reminder', gate: 'Slack gate' },
+  { num: '2', title: 'Inbound vendor bill & PO match', gate: 'Owner sign-off' },
+  { num: '3', title: 'Monday pipeline summary', gate: 'Workspace' },
 ] as const;
 
 /** Semicircular readiness gauge inspired by clean iOS health/score dials. */
@@ -146,7 +146,7 @@ export function SampleReportCard({ className = '' }: { className?: string }) {
                   <ol className={s.aePlan}>
                     {WORKFLOWS.map((w) => (
                       <li key={w.num} className="!py-2 text-[12.5px]">
-                        <b data-c={w.color}>{w.num}</b>
+                        <b>{w.num}</b>
                         <span>{w.title}</span>
                         <em>{w.gate}</em>
                       </li>

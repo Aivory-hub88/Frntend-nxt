@@ -522,17 +522,17 @@ export default function EnterpriseClient() {
                       </div>
                       <ol className={s.aePlan}>
                         <li className="!py-2 text-[12.5px]">
-                          <b data-c="blue">1</b>
+                          <b>1</b>
                           <span>PO &amp; invoice reconciliation</span>
                           <em>Finance</em>
                         </li>
                         <li className="!py-2 text-[12.5px]">
-                          <b data-c="orange">2</b>
+                          <b>2</b>
                           <span>Renewal alerts &amp; CRM sync</span>
                           <em>Sales Ops</em>
                         </li>
                         <li className="!py-2 text-[12.5px]">
-                          <b data-c="green">3</b>
+                          <b>3</b>
                           <span>Approval-gated billing mail</span>
                           <em>Ops</em>
                         </li>

@@ -1116,20 +1116,14 @@
   display: grid;
   place-items: center;
   font-size: 12px;
+  color: #3d474c;
+  background: rgba(60, 60, 67, 0.1);
+}
+
+/* Only the first item is solid, so the ranking reads without a colour per row. */
+.aePlan li:first-child b {
   color: #fff;
-  background: var(--c);
-}
-
-.aePlan b[data-c='blue'] {
-  --c: #2f74f7;
-}
-
-.aePlan b[data-c='orange'] {
-  --c: #f8ab17;
-}
-
-.aePlan b[data-c='green'] {
-  --c: #1cc576;
+  background: #1c1c1e;
 }
 
 .aePlan em {
@@ -1171,7 +1165,7 @@
   font-size: 13px;
   font-weight: 600;
   color: #fff;
-  background: var(--ios-indigo);
+  background: var(--ios-blue, #007aff);
 }
 
 .aeD {
