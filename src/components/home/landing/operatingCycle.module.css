@@ -127,8 +127,9 @@
   color: var(--ios-secondary);
 }
 
-.demo .pill {
-  flex: none;
+.demo .first {
+  font-weight: 600;
+  color: #0066cc;
 }
 
 .approveTop {
