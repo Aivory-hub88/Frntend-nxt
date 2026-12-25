@@ -21,7 +21,7 @@ const outDir = join(here, '../../public/app-icons');
 // One colour per product, so that no two of these tiles look alike.
 const RED = ['#fa4b38', '#b80a14'];
 const SKY = ['#38c0f8', '#0873c8'];
-const AMBER = ['#ffc933', '#ee9200'];
+const TEAL = ['#0f858f', '#053f4f'];
 const ORANGE = ['#ff8a2a', '#ea4300'];
 const OBSIDIAN = ['#343b52', '#0c0e16'];
 const VIOLET = ['#a65cf2', '#5b1cb5'];
@@ -141,13 +141,13 @@ ${cervoEye(434)}${cervoEye(602)}
   },
   // The stacked layers Workspace has in the dashboard, as real sheets.
   workspace: {
-    tile: AMBER,
+    tile: TEAL,
     art:
-      sheet('low', layer(262), { fill: 'url(#deep)', edge: '#b86a00' }) +
-      sheet('mid', layer(112), { fill: 'url(#tint)', edge: '#d99a1c' }) +
+      sheet('low', layer(262), { fill: 'url(#deep)', edge: '#04424f' }) +
+      sheet('mid', layer(112), { fill: 'url(#tint)', edge: '#d98a10' }) +
       sheet('top', layer(-38)),
-    tint: ['#fff0c0', '#ffd25a'],
-    deep: ['#f9b62a', '#df8600'],
+    tint: ['#ffe27a', '#ffb82e'],
+    deep: ['#3fbfc0', '#0f7f8d'],
   },
   // Two steps running off opposite corners, joined by one path.
   workflows: {
