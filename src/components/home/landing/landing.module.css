@@ -3865,6 +3865,70 @@
   align-items: center;
 }
 
+.inboxSplit > * {
+  min-width: 0;
+}
+
+.inboxSplit p,
+.inboxSplit dd {
+  text-wrap: pretty;
+}
+
+.mailPoints {
+  margin: 6px 0 8px;
+}
+
+.mailPoints div {
+  padding: 12px 0;
+  border-top: 1px solid rgba(60, 60, 67, 0.1);
+}
+
+.mailPoints dt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ios-label);
+}
+
+.mailPoints dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3d474c;
+}
+
+.mailSecurity {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.mailSecurity h4 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ios-label);
+}
+
+.mailSecurity dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 20px 28px;
+  margin: 18px 0 0;
+}
+
+.mailSecurity dt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ios-label);
+}
+
+.mailSecurity dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3d474c;
+  text-wrap: pretty;
+}
+
 .inboxMock {
   border-radius: 24px;
   border: 1px solid var(--rule);
@@ -4135,7 +4199,7 @@
   .scaleGrid,
   .sampleCard,
   .sampleGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sampleCover {
