@@ -3739,22 +3739,6 @@
   color: var(--snow-2);
 }
 
-.archGovPills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.archGovPills span {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--snow);
-}
-
 .archSysBar {
   padding: 16px 24px;
   border-radius: 20px;
