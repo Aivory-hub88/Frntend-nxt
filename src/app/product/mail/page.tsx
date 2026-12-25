@@ -237,8 +237,8 @@ export default function ProductMailPage() {
                 <span className="font-semibold text-[#0071e3]">true</span>
               </pre>
               <div className="border-t border-black/[0.07] bg-black/[0.015] px-6 py-3.5 text-[12.5px] text-[#0f1f26]/60">
-                Per-mailbox scoped tokens, instant revoke, and zero external model training on your
-                private mail.
+                Per-mailbox scoped tokens and instant revoke. Aivory&rsquo;s own AI runs with zero data
+                retention, and your own agent follows its provider&rsquo;s terms.
               </div>
             </GlassCard>
           }
