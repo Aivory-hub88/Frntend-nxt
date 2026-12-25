@@ -105,7 +105,7 @@ export const aboutContentPt: AboutContent = {
     {
       question: "Quanto custa?",
       answer:
-        "Os planos custam 15 USD por mês para 1 utilizador e 50 USD por mês para 5 utilizadores, com preços à medida para grandes organizações. Os pacotes de diagnóstico de pagamento único custam 79 e 99 USD.",
+        "Os planos custam 15 USD por mês para 1 utilizador e 75 USD por mês para 5 utilizadores, com preços à medida para grandes organizações. Os pacotes de diagnóstico de pagamento único custam 79 e 99 USD.",
     },
     {
       question: "Quem fundou a Aivory?",

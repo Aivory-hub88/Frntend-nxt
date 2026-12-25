@@ -105,7 +105,7 @@ export const aboutContentFr: AboutContent = {
     {
       question: "Combien ça coûte ?",
       answer:
-        "Les abonnements coûtent 15 $ par mois pour 1 utilisateur et 50 $ par mois pour 5 utilisateurs, avec un tarif sur mesure pour les grandes organisations. Les offres de diagnostic à paiement unique coûtent 79 $ et 99 $.",
+        "Les abonnements coûtent 15 $ par mois pour 1 utilisateur et 75 $ par mois pour 5 utilisateurs, avec un tarif sur mesure pour les grandes organisations. Les offres de diagnostic à paiement unique coûtent 79 $ et 99 $.",
     },
     {
       question: "Qui a fondé Aivory ?",
