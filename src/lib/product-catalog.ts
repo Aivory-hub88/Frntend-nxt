@@ -78,7 +78,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     eyebrow: '05 · Private Team Email',
     href: '/product/mail',
     summary:
-      '15 smart, private custom-domain mailboxes for $15/year — with optional $5/month shared AI, open BYOA (MCP), and zero-access encryption.',
+      '15 smart, private custom-domain mailboxes for $15/year — with optional $5/month shared AI, open BYOA (MCP), and optional zero-access encryption.',
     items: [
       { label: '15 Mailboxes for $15/yr', href: '/product/mail#pricing' },
       { label: 'Guided Domain Setup', href: '/product/mail#domain-setup' },

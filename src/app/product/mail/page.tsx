@@ -12,9 +12,25 @@ import { GlassCard } from '@/components/liquid-glass';
 export const metadata: Metadata = {
   title: 'Aivory Mail | Private Business Email ($15/yr Early Access)',
   description:
-    'Private business mailboxes on your domain starting at $7/yr for 5 seats or $15/yr for 15 seats (Early Access until Feb 2027, regular $35/yr), optional $5/mo team AI ($8/mo from Feb 2027), open BYOA (MCP), and zero-access encryption.',
+    'Private business mailboxes on your domain starting at $7/yr for 5 seats or $15/yr for 15 seats (Early Access until Feb 2027, regular $35/yr), optional $5/mo team AI ($8/mo from Feb 2027), open BYOA (MCP), and optional zero-access encryption.',
   alternates: { canonical: '/product/mail' },
 };
+
+// Mirrors what the Aivory Mail server and its encryption settings screen do today. Mail is encrypted
+// when it is stored, not end to end: it still reaches and leaves the server readable.
+const ENCRYPTION_DETAILS = [
+  { term: 'Encrypted', detail: 'The text and attachments of new messages, once they are stored' },
+  { term: 'Not encrypted', detail: 'Subjects, addresses, dates, and mail you already had' },
+  {
+    term: 'AI agents',
+    detail: 'Agents can\u2019t send from an encrypted mailbox or read its encrypted messages. Give each agent its own mailbox without encryption',
+  },
+  { term: 'Other mail apps', detail: 'Outlook, Apple Mail, and other IMAP apps stop working for that mailbox' },
+  {
+    term: 'Recovery',
+    detail: 'Aivory can\u2019t reset the password. If you lose both the password and the recovery key, the encrypted mail can\u2019t be recovered',
+  },
+];
 
 export default function ProductMailPage() {
   return (
@@ -230,13 +246,13 @@ export default function ProductMailPage() {
 
         <CategoryFeatureBlock
           id="privacy"
-          eyebrow="Zero-Access Vault & Passkeys"
-          title="Modern Encryption That Works Quietly"
-          description="Hidden spy pixels, read receipts, and tracking links are blocked before an email ever opens, while every message, attachment, and search index stays encrypted end-to-end."
+          eyebrow="Zero-Access Encryption & Passkeys"
+          title="Encryption You Turn On, Mailbox by Mailbox"
+          description="Known tracking pixels are blocked and tracking tags are removed from links in every mailbox. For your most sensitive mail, turn on zero-access encryption, so only the mailbox owner can open the stored message text and files."
           bullets={[
-            'Zero-access end-to-end encryption, never scanned for ads or outside AI training',
-            'Automatic spy-pixel & tracker blocking at the door',
-            'Passwordless hardware passkeys (Touch ID, Face ID, security keys) on every account',
+            'Optional zero-access encryption for each mailbox, with a recovery key that only the owner holds',
+            'Automatic blocking of known tracking pixels, even when you choose to show images',
+            'Passkey sign-in with Touch ID, Face ID, or a security key',
           ]}
           reverse
           visual={
@@ -248,13 +264,13 @@ export default function ProductMailPage() {
               <div className="grid grid-cols-1 divide-y divide-black/[0.07] sm:grid-cols-2 sm:divide-y-0">
                 {[
                   {
-                    label: 'Zero-Access Vault',
-                    value: 'End-to-end encrypted',
+                    label: 'Zero-Access Encryption',
+                    value: 'Optional for each mailbox',
                     border: 'sm:border-b sm:border-r sm:border-black/[0.07]',
                   },
                   {
                     label: 'Tracker Blocking',
-                    value: 'Spy pixels stopped at door',
+                    value: 'Known pixels blocked',
                     border: 'sm:border-b sm:border-black/[0.07]',
                   },
                   {
@@ -277,6 +293,24 @@ export default function ProductMailPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="border-t border-black/[0.07] bg-black/[0.015] px-7 py-6">
+                <h3 className="text-[16px] font-medium tracking-[-0.015em] text-[#0f1f26]">
+                  When you turn on encryption
+                </h3>
+                <dl className="m-0 mt-3 divide-y divide-black/[0.07]">
+                  {ENCRYPTION_DETAILS.map((item) => (
+                    <div key={item.term} className="py-3 sm:flex sm:gap-6">
+                      <dt className="shrink-0 text-[14px] font-medium text-[#0f1f26] sm:w-40">
+                        {item.term}
+                      </dt>
+                      <dd className="m-0 mt-0.5 text-[14px] leading-relaxed text-[#0f1f26]/70 sm:mt-0">
+                        {item.detail}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </GlassCard>
           }
