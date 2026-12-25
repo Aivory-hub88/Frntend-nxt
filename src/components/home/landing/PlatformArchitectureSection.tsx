@@ -2,47 +2,10 @@
 import s from './landing.module.css';
 import WorkflowBuilderDemo from './WorkflowBuilderDemo';
 import GrainBanner, { PALETTES } from './GrainBanner';
-import AeGlyph, { type GlyphName } from './AeGlyph';
+import AeGlyph from './AeGlyph';
+import ProductHub from './ProductHub';
 import Tabs from './Tabs';
 import LandingCta from './LandingCta';
-
-const PRODUCTS: Array<{
-  title: string;
-  subtitle: string;
-  icon: GlyphName;
-  tone: 'teal' | 'peach' | 'indigo';
-  pain: string;
-  how: string;
-  output: string;
-}> = [
-    {
-      title: 'Aether',
-      subtitle: 'AI analysis and blueprint',
-      icon: 'spark',
-      tone: 'teal',
-      pain: 'Teams know AI should help, but cannot say which process to automate first.',
-      how: 'Maps your operations, ranks bottlenecks by impact, and drafts the workflows to fix them.',
-      output: 'Business Operations Analysis, blueprint and roadmap',
-    },
-    {
-      title: 'Cervo',
-      subtitle: 'AI agent teams',
-      icon: 'cervo',
-      tone: 'peach',
-      pain: 'Chatbots only answer and automations only run. Teams still bridge the two by hand.',
-      how: 'Agents you can talk to that also run the workflows you have approved, across your apps.',
-      output: 'An agent that takes requests in chat, runs the workflow, reports back, and logs every approval',
-    },
-    {
-      title: 'Workspace',
-      subtitle: 'Shared workspace',
-      icon: 'mention',
-      tone: 'indigo',
-      pain: 'Work is split across chat tools, apps and AI whose actions nobody can see.',
-      how: 'One thread where people and agents work together, with every action recorded.',
-      output: 'An audit trail a manager can review',
-    },
-  ];
 
 const SYSTEM_ICONS = [
   { name: 'Slack', src: '/integrations/icons/slack.svg' },
@@ -93,7 +56,7 @@ const MEMBERS: Member[] = [
 ];
 const avatar = (slug: string) => `/landing/avatars/${slug}.webp`;
 
-// Section 4 — Platform architecture: 3 products on 1 governance layer,
+// Section 4 — Platform: every Aivory product on 1 governance layer,
 // rendered with Aivory's frosted-glass iOS bento cards + AeGlyph icons.
 export default function PlatformArchitectureSection() {
   return (
@@ -102,31 +65,13 @@ export default function PlatformArchitectureSection() {
         <div className={s.head}>
           <span className={s.eyebrow}>The platform</span>
           <h2 className={s.h2}>
-            Three products, one rule
+            One platform to run your business
             <br />
-            <span className={s.dim}>You decide what needs approval</span>
+            <span className={s.dim}>Your apps and AI agents, working together</span>
           </h2>
         </div>
 
-        {/* 3 Product Frosted Bento Cards */}
-        <div className={s.bentoGrid3}>
-          {PRODUCTS.map((p) => (
-            <article key={p.title} className={`${s.hwCard} ${s.calm}`} data-ae={p.tone}>
-              <div className={s.hwCopy}>
-                <AeGlyph name={p.icon} className={s.aeIcon} />
-                <h3>
-                  {p.title} <span>{p.subtitle}</span>
-                </h3>
-              </div>
-              <p className="text-[15px] leading-[1.55] text-[#1c1c1e]">{p.how}</p>
-              <details className={`${s.fold} mt-auto`}>
-                <summary>Problem and output</summary>
-                <p>{p.pain}</p>
-                <p><b>{p.output}</b></p>
-              </details>
-            </article>
-          ))}
-        </div>
+        <ProductHub />
 
         {/* Governance Layer + Connected Systems (frosted light bento, matching the rest of the platform) */}
         <article className={`${s.hwCard} ${s.hwCardTight} mt-6`} data-ae="indigo" aria-label="Governance layer and connected systems">
@@ -134,9 +79,9 @@ export default function PlatformArchitectureSection() {
             <div className="flex items-start sm:items-center gap-4">
               <AeGlyph name="shield" className={s.aeIcon} />
               <div>
-                <span className={s.eyebrow}>1 Governance Layer</span>
+                <span className={s.eyebrow}>One governance layer</span>
                 <h3 className="text-[19px] font-medium tracking-[-0.02em] text-[#1c1c1e] mt-0.5">
-                  Every agent action passes policy checks before touching external systems.
+                  You decide what needs approval before agents touch external systems
                 </h3>
               </div>
             </div>
