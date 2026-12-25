@@ -366,7 +366,7 @@ export const FAQ_ENTITIES = [
   },
   {
     question: 'What does it cost?',
-    answer: 'Plans are $15 a month for 1 seat and $50 a month for 5 seats, with custom pricing for large organisations. One-time diagnostic packages are $79 and $99.',
+    answer: 'Plans are $15 a month for 1 seat and $75 a month for 5 seats, with custom pricing for large organisations. One-time diagnostic packages are $79 and $99.',
   },
   {
     question: 'Who founded Aivory?',

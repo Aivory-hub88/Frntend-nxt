@@ -95,12 +95,12 @@ const plans: Plan[] = [
   {
     name: 'Business',
     description: 'Growing teams',
-    price: 50,
+    price: 75,
     frequency: '/month',
     billingNote: 'Billed monthly',
     features: [
       '5 seats',
-      ...creditFeatures(6500),
+      ...creditFeatures(7500),
       'Shared Multi-Team Workspace',
       'Advanced Business Workflows',
       'Executive Dashboard',
@@ -335,7 +335,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
             Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 17,250 AI tokens at peak hours and 26,700 off-peak, billed only for the tokens your team uses.
           </p>
           <p className="text-[15px] md:text-[16px] font-normal leading-[1.65] text-[#494949]">
-            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (6,500 IC/month) covers roughly 270–800 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
+            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (7,500 IC/month) covers roughly 310–940 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
           </p>
         </div>
 
@@ -346,7 +346,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
             Intelligence Credits (IC) meter model usage across diagnostics, workflow builds, and live agent runs. 1 IC covers 17,250 AI tokens at peak hours and 26,700 off-peak, billed only for the tokens your team uses.
           </p>
           <p className="text-[15px] md:text-[16px] font-normal leading-[1.65] text-[#494949]">
-            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (6,500 IC/month) covers roughly 270–800 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
+            <strong>Credits example:</strong> A typical multi-step workflow run (such as reading an invoice PDF, matching a purchase order, and requesting approval in Slack) uses roughly 8–24 IC depending on document length. An Operational plan (1,500 IC/month) covers roughly 60–190 runs per month, and a Business plan (7,500 IC/month) covers roughly 310–940 runs per month. Top up anytime from $15 per 1,000 IC; purchased top-ups never expire.
           </p>
         </div>
         )}

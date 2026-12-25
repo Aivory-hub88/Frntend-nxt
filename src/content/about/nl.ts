@@ -105,7 +105,7 @@ export const aboutContentNl: AboutContent = {
     {
       question: "Wat kost het?",
       answer:
-        "Abonnementen kosten $15 per maand voor 1 gebruiker en $50 per maand voor 5 gebruikers, met maatwerkprijzen voor grote organisaties. Eenmalige diagnosepakketten kosten $79 en $99.",
+        "Abonnementen kosten $15 per maand voor 1 gebruiker en $75 per maand voor 5 gebruikers, met maatwerkprijzen voor grote organisaties. Eenmalige diagnosepakketten kosten $79 en $99.",
     },
     {
       question: "Wie heeft Aivory opgericht?",

@@ -105,7 +105,7 @@ export const aboutContentId: AboutContent = {
     {
       question: "Berapa biayanya?",
       answer:
-        "Paket bulanan US$15 untuk 1 pengguna dan US$50 untuk 5 pengguna, dengan harga khusus untuk organisasi besar. Paket diagnosis sekali bayar US$79 dan US$99.",
+        "Paket bulanan US$15 untuk 1 pengguna dan US$75 untuk 5 pengguna, dengan harga khusus untuk organisasi besar. Paket diagnosis sekali bayar US$79 dan US$99.",
     },
     {
       question: "Siapa pendiri Aivory?",

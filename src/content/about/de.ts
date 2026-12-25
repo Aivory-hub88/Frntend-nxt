@@ -105,7 +105,7 @@ export const aboutContentDe: AboutContent = {
     {
       question: "Was kostet es?",
       answer:
-        "Die Tarife kosten 15 US-Dollar pro Monat für 1 Platz und 50 US-Dollar pro Monat für 5 Plätze, mit individuellen Preisen für große Organisationen. Einmalige Diagnosepakete kosten 79 und 99 US-Dollar.",
+        "Die Tarife kosten 15 US-Dollar pro Monat für 1 Platz und 75 US-Dollar pro Monat für 5 Plätze, mit individuellen Preisen für große Organisationen. Einmalige Diagnosepakete kosten 79 und 99 US-Dollar.",
     },
     {
       question: "Wer hat Aivory gegründet?",

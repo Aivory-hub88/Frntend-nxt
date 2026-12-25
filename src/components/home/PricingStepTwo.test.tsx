@@ -19,8 +19,8 @@ describe('PricingStepTwo billing period', () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText('$162')).toBeTruthy();
-    expect(screen.getByText('$540')).toBeTruthy();
-    expect(screen.getByText('Save 10%, was $600. Billed annually')).toBeTruthy();
+    expect(screen.getByText('$810')).toBeTruthy();
+    expect(screen.getByText('Save 10%, was $900. Billed annually')).toBeTruthy();
     expect(screen.queryByText('$15')).toBeNull();
 
     fireEvent.click(screen.getByText('Monthly'));

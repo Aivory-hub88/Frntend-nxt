@@ -150,7 +150,7 @@ describe("Property 2: Pricing fidelity", () => {
 describe('annual Operating Plan billing', () => {
   it('prices annual plans at twelve monthly prices less 10%', () => {
     expect(getProductPrice(PRODUCT_IDS.OPERATIONAL_ANNUAL)).toBe(162);
-    expect(getProductPrice(PRODUCT_IDS.BUSINESS_ANNUAL)).toBe(540);
+    expect(getProductPrice(PRODUCT_IDS.BUSINESS_ANNUAL)).toBe(810);
     expect(ANNUAL_BILLING_MONTHS).toBe(12);
   });
 
