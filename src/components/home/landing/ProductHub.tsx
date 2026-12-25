@@ -17,7 +17,7 @@ const ROWS: Product[][] = [
   [
     { name: 'PDF', icon: '/app-icons/pdf.svg' },
     { name: 'CRM', icon: '/app-icons/crm.svg' },
-    { name: 'Workspace', icon: '/app-icons/workspace.svg', href: '/product/workspace' },
+    { name: 'Workspace', icon: '/app-icons/workspace.svg?v=2', href: '/product/workspace' },
     { name: 'Cervo agents', icon: '/app-icons/cervo.svg', href: '/product/agents' },
     { name: 'Workflows', icon: '/app-icons/workflows.svg', href: '/product/workflow#builder' },
     { name: 'Console', icon: '/app-icons/console.svg', href: '/product/workflow#console' },
