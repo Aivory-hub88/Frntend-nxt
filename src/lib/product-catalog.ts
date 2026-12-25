@@ -5,7 +5,7 @@ export interface ProductSubItem {
 }
 
 export interface ProductCategory {
-  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'tech-lab' | 'institute';
+  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'suite' | 'tech-lab' | 'institute';
   title: string;
   eyebrow: string;
   href: string;
@@ -87,9 +87,23 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
+    id: 'suite',
+    title: 'Aivory Suite',
+    eyebrow: '06 · Documents & Calendar',
+    href: '/product/suite',
+    summary:
+      'Spreadsheets, documents, a calendar, and a PDF editor in one browser app that opens the Excel, Word, and PDF files you already have.',
+    items: [
+      { label: 'Aivory Sheet', href: '/product/suite#sheet' },
+      { label: 'Aivory Paper', href: '/product/suite#paper' },
+      { label: 'Aivory Calendar', href: '/product/suite#calendar' },
+      { label: 'PDF Editor', href: '/product/suite#pdf' },
+    ],
+  },
+  {
     id: 'tech-lab',
     title: 'Aivory Tech Lab',
-    eyebrow: '06 · Services & Advisory',
+    eyebrow: '07 · Services & Advisory',
     href: '/product/tech-lab',
     summary:
       'Dedicated engineering, strategy consultation, custom AI development, and corporate training alongside your team.',
@@ -104,7 +118,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'institute',
     title: 'Aivory Institute',
-    eyebrow: '07 · Corporate Training',
+    eyebrow: '08 · Corporate Training',
     href: '/product/institute',
     summary:
       'Role-based AI training for company teams, in three levels, with hands-on work and a certificate of completion.',
@@ -130,6 +144,7 @@ export const NAVBAR_OVERVIEW_SUITES = [
 export const NAVBAR_STANDALONE_PRODUCTS = [
   { label: 'Aivory Workspace', href: '/product/workspace' },
   { label: 'Aivory Mail', href: '/product/mail' },
+  { label: 'Aivory Suite', href: '/product/suite' },
   { label: 'Bastion Governance', href: '/bastion' },
   { label: 'Free Diagnostic', href: '/free-diagnostic' },
 ];

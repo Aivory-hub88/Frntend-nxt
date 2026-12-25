@@ -4,18 +4,17 @@ import h from './productHub.module.css';
 // Icons are built by scripts/app-icons/build.mjs.
 type Product = { name: string; icon: string; href?: string };
 
-// Only products people can use today. The ones without a public page yet
-// (Suite apps and CRM) are shown without a link.
+// Only products people can use today. CRM has no public page yet, so it has no link.
 const ROWS: Product[][] = [
   [
-    { name: 'Suite', icon: '/app-icons/suite.webp' },
+    { name: 'Suite', icon: '/app-icons/suite.webp', href: '/product/suite' },
     { name: 'Mail', icon: '/app-icons/mail.webp', href: '/product/mail' },
-    { name: 'Calendar', icon: '/app-icons/calendar.svg' },
-    { name: 'Sheet', icon: '/app-icons/sheet.svg' },
-    { name: 'Paper', icon: '/app-icons/paper.svg' },
+    { name: 'Calendar', icon: '/app-icons/calendar.svg', href: '/product/suite#calendar' },
+    { name: 'Sheet', icon: '/app-icons/sheet.svg', href: '/product/suite#sheet' },
+    { name: 'Paper', icon: '/app-icons/paper.svg', href: '/product/suite#paper' },
   ],
   [
-    { name: 'PDF', icon: '/app-icons/pdf.svg' },
+    { name: 'PDF', icon: '/app-icons/pdf.svg', href: '/product/suite#pdf' },
     { name: 'CRM', icon: '/app-icons/crm.svg' },
     { name: 'Workspace', icon: '/app-icons/workspace.svg?v=2', href: '/product/workspace' },
     { name: 'Cervo agents', icon: '/app-icons/cervo.svg', href: '/product/agents' },

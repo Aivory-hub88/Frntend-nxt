@@ -9,7 +9,7 @@ import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 export const metadata: Metadata = {
   title: 'AI Operations Platform | Product Categories',
   description:
-    'Explore the Aivory suite: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Tech Lab, and Institute.',
+    'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
   alternates: {
     canonical: '/product',
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: 'website',
     title: 'AI Operations Platform | Product Categories | Aivory',
     description:
-      'Explore the Aivory suite: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Tech Lab, and Institute.',
+      'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
     url: '/product',
     images: ['/hero-video-poster.jpg'],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AI Operations Platform | Product Categories | Aivory',
     description:
-      'Explore the Aivory suite: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Tech Lab, and Institute.',
+      'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
     images: ['/hero-video-poster.jpg'],
   },
 };
@@ -36,7 +36,7 @@ export default function ProductPage() {
       <Navbar />
       <main className="flex-1 flex flex-col w-full">
         <HeroSection
-          eyebrow="Aivory Suite"
+          eyebrow="Aivory Platform"
           suiteLabel="Product Categories"
           title="AI Operations & Automation Platform"
           subtitle="From diagnostic to deployment, explore each part of the Aivory platform by category."
