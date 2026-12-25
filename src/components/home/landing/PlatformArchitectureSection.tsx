@@ -4,6 +4,7 @@ import WorkflowBuilderDemo from './WorkflowBuilderDemo';
 import GrainBanner, { PALETTES } from './GrainBanner';
 import AeGlyph, { type GlyphName } from './AeGlyph';
 import Tabs from './Tabs';
+import LandingCta from './LandingCta';
 
 const PRODUCTS: Array<{
   title: string;
@@ -53,6 +54,33 @@ const SYSTEM_ICONS = [
   { name: 'Jira', src: '/integrations/icons/jira.svg' },
   { name: 'Notion', src: '/integrations/icons/notion.svg' },
 ] as const;
+
+// Checked against the live Aivory Mail MCP server: one mailbox per token, instant revoke,
+// and agent sends that wait for the mailbox owner.
+const MAIL_POINTS = [
+  { title: 'A mailbox for every agent', body: 'Each one has its own address and a person who owns it' },
+  { title: 'Bring any agent', body: 'Connect Cervo or your own agent through MCP, the open standard' },
+  { title: 'Access you control', body: 'Each token opens one mailbox, and you can revoke it at any time' },
+];
+
+// Encryption is opt-in per mailbox and covers the text and files of mail that arrives after it is
+// turned on (subjects, addresses and dates stay readable). Tracker blocking matches known patterns;
+// agents cannot send from an encrypted mailbox, so do not present the two as one feature.
+const MAIL_SECURITY = [
+  {
+    title: 'Zero-access encryption',
+    body: 'Turn it on for a mailbox, and new message text and files are stored so only its owner can open them, not Aivory',
+  },
+  { title: 'Trackers blocked', body: 'Known tracking pixels stay blocked, even when you choose to show images' },
+  { title: 'Phishing and malware checks', body: 'Mail Guard checks who sent each email, and warns you about risky links and files' },
+  { title: 'Passkey sign-in', body: 'Sign in with Touch ID, Face ID or a security key instead of a password' },
+];
+
+const MAIL_ACCESS = [
+  ['Read and search this mailbox', 'Allowed'],
+  ['Write drafts', 'Allowed'],
+  ['Send email', 'Asks Rachel first'],
+];
 
 type Member = { name: string; avatar?: string; agent?: string };
 const MEMBERS: Member[] = [
@@ -207,7 +235,7 @@ export default function PlatformArchitectureSection() {
           },
           {
             id: 'cervo-inbox',
-            tab: 'Agent mailbox',
+            tab: 'Aivory Mail',
             panel: (
               <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
           <div className={s.inboxSplit}>
@@ -220,23 +248,29 @@ export default function PlatformArchitectureSection() {
                   height={44}
                   className="w-11 h-11 rounded-[14px] shadow-sm object-contain shrink-0"
                 />
-                <span className={s.eyebrow}>Cervo &middot; Agent mailbox</span>
+                <span className={s.eyebrow}>Aivory Mail</span>
               </div>
-              <h3 className={s.highlightH3}>
-                Work from your mailbox, or give each agent its own.
-              </h3>
+              <h3 className={s.highlightH3}>Private business email, ready for the agentic era</h3>
               <p className={s.highlightSub}>
-                Connect Gmail, Outlook, or use Aivory Mail for a dedicated agent address. First contact with any new
-                recipient always waits for your approval.
+                Aivory Mail protects your team&rsquo;s mail and gives each AI agent its own address on your domain.
+                Agents can read, draft and reply, and you approve before anything is sent
               </p>
-              <p className="text-[14px] leading-[1.55] text-[#2c373d]">
-                <strong className="font-semibold text-[#1c1c1e]">Owner visibility:</strong> every agent mailbox has a
-                human owner and a full audit trail.
-              </p>
+              <dl className={s.mailPoints}>
+                {MAIL_POINTS.map((point) => (
+                  <div key={point.title}>
+                    <dt>{point.title}</dt>
+                    <dd>{point.body}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <LandingCta href="/product/mail">Explore Aivory Mail</LandingCta>
+                <span className="text-[14px] text-[#3d474c]">15 mailboxes for $15 a year in Early Access</span>
+              </div>
             </div>
 
-            <div className="grid gap-3.5" aria-label="Agent mailbox approval and audit trail preview">
-              <div className={s.hwMockInset}>
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-3.5" aria-label="An agent email waiting for approval in Aivory Mail">
+              <div className={`${s.hwMockInset} ${s.hwMockInner}`} style={{ gap: 0 }}>
                 <div className={s.hwApproveTop}>
                   <img
                     className={s.hwAv}
@@ -246,12 +280,12 @@ export default function PlatformArchitectureSection() {
                     height={40}
                   />
                   <div>
-                    <b>finn.ops@aivory.uk</b>
-                    <small>Owner: Rachel (Finance) &middot; New recipient</small>
+                    <b>finn@yourcompany.com</b>
+                    <small>AI agent, owned by Rachel</small>
                   </div>
                   <span className={s.statusDot}><i />Needs approval</span>
                 </div>
-                <p className="mt-3 text-[13px] leading-[1.55] text-[#1c1c1e] border-t border-black/10 pt-3">
+                <p className="mt-3 text-[13px] leading-[1.55] text-[#1c1c1e] border-t border-black/10 pt-3" style={{ marginTop: 14 }}>
                   <span className="block text-[11.5px] text-[#5f6f77] mb-1">
                     To: ap@northwind-freight.co.uk &middot; Ref: INV-0412
                   </span>
@@ -264,24 +298,33 @@ export default function PlatformArchitectureSection() {
                 </div>
               </div>
 
-              <ol className={`${s.hwMockInset} ${s.hwAudit}`} style={{ padding: '12px 20px' }}>
-                <li>
-                  <i />
-                  <span>Drafted from Odoo overdue check (INV-0412)</span>
-                  <small>09:14</small>
-                </li>
-                <li>
-                  <i />
-                  <span>Held at gate — first contact to domain</span>
-                  <small>09:14</small>
-                </li>
-                <li>
-                  <i data-ok />
-                  <span>Approved by Rachel &amp; logged to audit trail</span>
-                  <small>09:17</small>
-                </li>
-              </ol>
+              <div className={`${s.hwMockInset} ${s.hwMockInner}`}>
+                <div className={s.hwMockRow}>
+                  <small>What Finn can do</small>
+                </div>
+                {MAIL_ACCESS.map(([action, access]) => (
+                  <div key={action} className={s.hwMockRow}>
+                    <span>{action}</span>
+                    <b>{access}</b>
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
+
+          <div className={`${s.hwMockInset} ${s.mailSecurity}`}>
+            <div className="flex items-center gap-3">
+              <AeGlyph name="shield" className="w-8 h-8" />
+              <h4>Privacy and security, built in</h4>
+            </div>
+            <dl>
+              {MAIL_SECURITY.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>{item.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </article>
             ),
