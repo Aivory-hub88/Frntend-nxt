@@ -199,7 +199,7 @@ const MONTHLY_SUBSCRIPTIONS: SubscriptionProduct[] = [
   {
     id: PRODUCT_IDS.BUSINESS,
     name: 'Business',
-    price: 50,
+    price: 75,
     currency: PRICING_CURRENCY,
     kind: 'subscription',
     interval: 'month',

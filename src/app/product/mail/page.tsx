@@ -12,7 +12,7 @@ import { GlassCard } from '@/components/liquid-glass';
 export const metadata: Metadata = {
   title: 'Aivory Mail | Private Business Email ($15/yr Early Access)',
   description:
-    'Private business mailboxes on your domain starting at $7/yr for 5 seats or $15/yr for 15 seats (Early Access until Feb 2027, regular $35/yr), optional $5/mo team AI ($8/mo from Feb 2027), open BYOA (MCP), and optional zero-access encryption.',
+    'Private business mailboxes on your domain starting at $7/yr for 5 seats or $15/yr for 15 seats (Early Access until Feb 2027, regular $69/yr), optional $5/mo team AI ($8/mo from Feb 2027), open BYOA (MCP), and optional zero-access encryption.',
   alternates: { canonical: '/product/mail' },
 };
 
@@ -48,7 +48,7 @@ export default function ProductMailPage() {
               Without the Per-Seat Tax.
             </>
           }
-          subtitle="Lock in Early Access pricing until Feb 2027: 5 mailboxes for $7/yr (regular $15), 10 for $11/yr (regular $25), or 15 for $15/yr (regular $35), with optional $5/mo shared team AI ($8/mo from Feb 2027) and free BYOA via MCP."
+          subtitle="Lock in Early Access pricing until Feb 2027: 5 mailboxes for $7/yr (regular $29), 10 for $11/yr (regular $49), or 15 for $15/yr (regular $69), with optional $5/mo shared team AI ($8/mo from Feb 2027) and free BYOA via MCP."
           rightVisual={
             <img
               src="/integrations/icons/aivory-mail.svg"
@@ -66,9 +66,9 @@ export default function ProductMailPage() {
           id="pricing"
           eyebrow="Early Access Until Feb 2027"
           title="15 Business Mailboxes for $15/yr Early Access"
-          description="Lock in Early Access annual rates before regular pricing begins in February 2027 ($35/yr for 15 mailboxes). Choose 5, 10, or 15 custom-domain mailboxes and add extra seats anytime from inside webmail."
+          description="Lock in Early Access annual rates before regular pricing begins in February 2027 ($69/yr for 15 mailboxes). Choose 5, 10, or 15 custom-domain mailboxes and add extra seats anytime from inside webmail."
           bullets={[
-            '5 mailboxes: $7/yr Early Access (regular $15/yr) · 10 mailboxes: $11/yr (regular $25/yr) · 15 mailboxes: $15/yr (regular $35/yr)',
+            '5 mailboxes: $7/yr Early Access (regular $29/yr) · 10 mailboxes: $11/yr (regular $49/yr) · 15 mailboxes: $15/yr (regular $69/yr)',
             'Add extra annual seat blocks anytime: +1 ($1/yr), +5 ($5/yr), or +10 ($9/yr)',
             'Optional Aivory Mail Assistant: $5/mo Early Access ($8/mo from Feb 2027) shared across your whole team, or BYOA free ($0)',
           ]}
@@ -91,9 +91,9 @@ export default function ProductMailPage() {
 
               <div className="grid grid-cols-1 divide-y divide-black/[0.07] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {[
-                  { seats: '5 Mailboxes', early: '$7', regular: '$15', note: 'Founders & solo' },
-                  { seats: '10 Mailboxes', early: '$11', regular: '$25', note: 'Lean teams' },
-                  { seats: '15 Mailboxes', early: '$15', regular: '$35', note: 'Best value' },
+                  { seats: '5 Mailboxes', early: '$7', regular: '$29', note: 'Founders & solo' },
+                  { seats: '10 Mailboxes', early: '$11', regular: '$49', note: 'Lean teams' },
+                  { seats: '15 Mailboxes', early: '$15', regular: '$69', note: 'Best value' },
                 ].map((tier) => (
                   <div key={tier.seats} className="p-6">
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0f1f26]/55">
@@ -318,7 +318,7 @@ export default function ProductMailPage() {
 
         <ProductClosingCTA
           title="Lock in 15 private mailboxes for $15/yr Early Access."
-          subtitle="Regular $35/yr from Feb 2027. Guided setup in minutes, optional $5/mo shared AI ($8/mo Feb 2027), and free BYOA."
+          subtitle="Regular $69/yr from Feb 2027. Guided setup in minutes, optional $5/mo shared AI ($8/mo Feb 2027), and free BYOA."
           primaryCta={{ label: 'Go to Aivory Mail', href: 'https://mail.aivory.uk/' }}
           secondaryCta={{ label: 'Explore Aivory Tech Lab', href: '/product/tech-lab' }}
         />

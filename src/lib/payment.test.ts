@@ -23,7 +23,7 @@ import {
 describe("PAYMENT_CONFIG sourced from pricing.ts", () => {
   it("uses the corrected subscription prices from pricing.ts (Req 8.2)", () => {
     expect(PAYMENT_CONFIG.operationalPrice).toBe(15);
-    expect(PAYMENT_CONFIG.businessPrice).toBe(50);
+    expect(PAYMENT_CONFIG.businessPrice).toBe(75);
 
     expect(PAYMENT_CONFIG.operationalPrice).toBe(getProductPrice(PRODUCT_IDS.OPERATIONAL));
     expect(PAYMENT_CONFIG.businessPrice).toBe(getProductPrice(PRODUCT_IDS.BUSINESS));
@@ -181,7 +181,7 @@ describe("assertCatalogReconciled", () => {
     expect(result.reconciled).toBe(false);
     expect(console.error).toHaveBeenCalledOnce();
     // pricing.ts remains the authoritative published price (unchanged).
-    expect(getProductPrice(PRODUCT_IDS.BUSINESS)).toBe(50);
+    expect(getProductPrice(PRODUCT_IDS.BUSINESS)).toBe(75);
   });
 
   it("does not log when the catalog is reconciled", () => {
