@@ -172,9 +172,14 @@ export default function OperatingCycleSection() {
             <span className={s.dim}>Start with how your business works</span>
           </h2>
           <p className={s.lede}>
-            You don&apos;t need an AI plan to begin. Aivory finds where work gets stuck, shows you what to fix first,
-            then helps you put AI to work there
+            Aivory shows you what&apos;s slowing your business down and what to fix first, then helps you build the AI
+            workflows that fix it
           </p>
+          <div className={s.row} style={{ justifyContent: 'center', marginTop: 24 }}>
+            <LandingCta href="/free-diagnostic" signupLocation="how_it_works_top">
+              Find my starting point
+            </LandingCta>
+          </div>
         </div>
 
         <div className={c.steps}>
@@ -226,7 +231,7 @@ export default function OperatingCycleSection() {
           </LandingCta>
         </div>
         <p className={c.note}>
-          Free diagnostic, no AI experience needed
+          No AI experience needed
           <br />
           Examples show a sample company with illustrative data
         </p>
