@@ -64,9 +64,9 @@ function Recommends() {
       <div className={`${s.hwMock} ${s.aePlanCard}`}>
         <div className={s.aePlanHead}>Your plan<small>Built from 18 answers</small></div>
         <ol className={s.aePlan}>
-          <li><b data-c="blue">1</b><span>Match invoices to POs in Odoo</span><em>12 h/week</em></li>
-          <li><b data-c="orange">2</b><span>Route approvals over $500 to Finance</span><em>3 days → 4 h</em></li>
-          <li><b data-c="green">3</b><span>Chase late payers automatically</span><em>DSO −9 days</em></li>
+          <li><b>1</b><span>Match invoices to POs in Odoo</span><em>12 h/week</em></li>
+          <li><b>2</b><span>Route approvals over $500 to Finance</span><em>3 days → 4 h</em></li>
+          <li><b>3</b><span>Chase late payers automatically</span><em>DSO −9 days</em></li>
         </ol>
       </div>
       <div className={`${s.hwMock} ${s.aeReady}`}>
