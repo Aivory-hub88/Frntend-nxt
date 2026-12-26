@@ -6,7 +6,6 @@ import { AmbientBackground } from '@/components/ui/AmbientBackground';
 import ProofStripSection from '@/components/home/landing/ProofStripSection';
 import OperatingCycleSection from '@/components/home/landing/OperatingCycleSection';
 import PlatformArchitectureSection from '@/components/home/landing/PlatformArchitectureSection';
-import PromoVideoSection from '@/components/home/landing/PromoVideoSection';
 import GovernanceSection from '@/components/home/landing/GovernanceSection';
 import LandingPricing from '@/components/home/landing/LandingPricing';
 import ClosingCTA from '@/components/home/landing/ClosingCTA';
@@ -34,21 +33,19 @@ export default function HomePage() {
           <SectionReveal rootId="landing-bands" />
           {/* Section 2 — Proof strip (Client logos + NVIDIA) */}
           <ProofStripSection />
-          {/* Section 3 — Operating cycle */}
-          <OperatingCycleSection />
-          {/* Section 4 — Platform architecture (3 products, 1 governance layer + Aether & Cervo highlights) */}
+          {/* Section 3 — Every product, with Suite and Mail up close */}
           <PlatformArchitectureSection />
-          {/* Product walkthrough film */}
-          <PromoVideoSection />
-          {/* Section 6 — Security and governance */}
+          {/* Section 4 — How it works: where to start */}
+          <OperatingCycleSection />
+          {/* Section 5 — Privacy, approvals and connected systems */}
           <GovernanceSection />
-          {/* Section 8 — Pricing (Currency toggle kept, free vs paid & credits explained) */}
+          {/* Section 6 — Pricing: the platform, then Mail and Suite */}
           <LandingPricing compact />
-          {/* Section 9 — Closing CTA + FAQ */}
+          {/* Section 7 — Closing CTA + FAQ */}
           <ClosingCTA />
         </div>
 
-        {/* Section 9 — Footer signature & hidden scraper honeypot */}
+        {/* Section 8 — Footer signature & hidden scraper honeypot */}
         <Footer landingAmbient />
       </section>
     </main>

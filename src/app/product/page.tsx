@@ -4,6 +4,8 @@ import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { ProductHubGrid } from '@/components/product/ProductHubGrid';
+import PromoVideoSection from '@/components/home/landing/PromoVideoSection';
+import landing from '@/components/home/landing/landing.module.css';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
@@ -45,6 +47,11 @@ export default function ProductPage() {
         <ProductCategoryNav />
 
         <ProductHubGrid />
+
+        {/* The landing page links to #product-film. */}
+        <div className={landing.landing}>
+          <PromoVideoSection />
+        </div>
 
         <ProductClosingCTA />
       </main>

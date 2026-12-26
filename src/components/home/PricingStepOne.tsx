@@ -142,7 +142,7 @@ export default function PricingStepOne({ currency, variant = 'default' }: { curr
         {/* Header */}
         <div className="mb-14 text-center">
           <p className="mb-3 text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.16em] text-[#6e6e73]">
-            <span className="text-[#111214]">01</span> &middot; One-Time Diagnostic &amp; Blueprint
+            <span className="text-[#111214]">02</span> &middot; One-Time Diagnostic &amp; Blueprint
           </p>
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-3`}>Pay once, get a ranked plan</h2>
           <p className="max-w-3xl text-[15px] md:text-[16px] leading-[1.6] text-[#494949]/90 !mx-auto text-center" style={{ marginLeft: 'auto', marginRight: 'auto' }}>

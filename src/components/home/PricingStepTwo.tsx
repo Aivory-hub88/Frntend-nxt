@@ -206,7 +206,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
         {/* Header */}
         <div className="mb-16 text-center">
           <p className="mb-3 text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.16em] text-[#6e6e73]">
-            <span className="text-[#111214]">02</span> &middot; Operating Plan
+            <span className="text-[#111214]">01</span> &middot; Operating Plan
           </p>
           <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
         </div>
