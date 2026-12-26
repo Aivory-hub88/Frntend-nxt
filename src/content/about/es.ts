@@ -25,7 +25,7 @@ export const aboutContentEs: AboutContent = {
   founderBody1:
     "Irfan Reichmann fundó Aivory para que la transformación empresarial fuera estructurada, medible y gobernada desde el principio.",
   founderBody2:
-    "Aivory es una plataforma de operaciones de IA que lleva a una empresa desde el primer análisis hasta agentes de IA con gobernanza.",
+    "Aivory es la plataforma empresarial con IA agéntica integrada.",
   eyebrow04: "Qué hacemos / 04",
   heading04: "De la realidad operativa a la ejecución con gobernanza.",
   body04: "Un camino estructurado convierte las restricciones del negocio en una arquitectura de transformación lista para implementarse.",
@@ -75,7 +75,7 @@ export const aboutContentEs: AboutContent = {
     {
       question: "¿Qué es Aivory?",
       answer:
-        "Aivory (Aivory AI) es una plataforma de operaciones de IA: un único lugar sin código para ver dónde se atasca el trabajo, arreglar el flujo y dejar que los agentes de IA lo hagan con su aprobación.",
+        "Aivory (Aivory AI) es la plataforma empresarial con IA agéntica integrada. El correo, los documentos, el CRM y los flujos de trabajo están en un solo lugar, y los agentes de IA hacen el trabajo con su aprobación.",
     },
     {
       question: "¿Qué incluye la plataforma?",

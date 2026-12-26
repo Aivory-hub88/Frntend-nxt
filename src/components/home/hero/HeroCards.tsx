@@ -237,7 +237,7 @@ export const HERO_CARDS: CardDef[] = [
   },
   {
     id: 'automate',
-    href: '#aether-builder',
+    href: '/product/workflow#builder',
     title: 'Describe a workflow. Deploy it to n8n.',
     support: 'Review it, test it, approve it. Edit it in n8n anytime.',
     classes: ['ui', 'uiLight'],
@@ -309,7 +309,7 @@ export const HERO_CARDS: CardDef[] = [
   },
   {
     id: 'ui-timeline',
-    href: '#workspace-stage',
+    href: '/product/workspace',
     title: 'People and agents, one thread',
     support: 'Assign work to people or agents in one place.',
     classes: ['ui', 'uiLight'],

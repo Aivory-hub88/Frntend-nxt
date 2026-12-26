@@ -14,9 +14,9 @@ export async function GET() {
   const lines: string[] = [
     "# Aivory",
     "",
-    "> Aivory is an AI operations platform — from diagnostic to deployment, everything you need to run your business with AI.",
+    "> Aivory is the business platform with agentic AI built in. Email, documents, CRM and workflows run in one place, and AI agents do the work with your approval.",
     "",
-    "Aivory helps businesses assess AI readiness, design blueprints and roadmaps, and deploy AI workflows and automations.",
+    "For businesses unsure where to start with AI, Aivory also offers a diagnostic, a blueprint and a roadmap.",
     "",
     "## Key pages",
     `- [Home](${SITE_URL}/): Overview of the Aivory platform`,

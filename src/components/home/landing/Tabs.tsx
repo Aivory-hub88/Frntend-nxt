@@ -79,7 +79,7 @@ export default function Tabs({ label, items }: { label: string; items: Item[] })
                 aria-selected={isSelected}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => selectTab(i.id)}
-                className={`relative z-10 inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-4 text-[14px] font-semibold whitespace-nowrap select-none transition-transform duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3] ${
+                className={`relative z-10 inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-2 text-[13px] font-semibold sm:px-4 sm:text-[14px] whitespace-nowrap select-none transition-transform duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3] ${
                   isSelected ? 'text-[#111214]' : 'text-[#52525b] hover:text-[#111214]'
                 }`}
               >

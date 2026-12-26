@@ -37,9 +37,9 @@ const literata = Literata({
 });
 
 const SITE_NAME = 'Aivory';
-const SITE_TITLE = 'Aivory — AI Operations Platform';
+const SITE_TITLE = 'Aivory | Business Platform with Agentic AI Built In';
 const SITE_DESCRIPTION =
-  'Aivory (Aivory AI) is the AI operations platform taking your business from first analysis to governed AI agents—no handoffs, no patchwork.';
+  'Aivory is the business platform with agentic AI built in. Email, documents, CRM and workflows run in one place, and AI agents do the work with your approval.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(AIVORY_UK_URL),

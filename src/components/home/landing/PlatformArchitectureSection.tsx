@@ -1,22 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import s from './landing.module.css';
-import WorkflowBuilderDemo from './WorkflowBuilderDemo';
-import GrainBanner, { PALETTES } from './GrainBanner';
 import AeGlyph from './AeGlyph';
 import ProductHub from './ProductHub';
 import Tabs from './Tabs';
 import LandingCta from './LandingCta';
-
-const SYSTEM_ICONS = [
-  { name: 'Slack', src: '/integrations/icons/slack.svg' },
-  { name: 'Gmail', src: '/integrations/icons/gmail.svg' },
-  { name: 'HubSpot', src: '/landing/hero/app-hubspot.svg' },
-  { name: 'Odoo', src: '/integrations/icons/odoo-wordmark.svg' },
-  { name: 'Salesforce', src: '/integrations/icons/salesforce.svg' },
-  { name: 'Outlook', src: '/integrations/icons/outlook.svg' },
-  { name: 'Jira', src: '/integrations/icons/jira.svg' },
-  { name: 'Notion', src: '/integrations/icons/notion.svg' },
-] as const;
+import { SheetMockup } from '@/components/product/SuiteMockups';
 
 // Checked against the live Aivory Mail MCP server: one mailbox per token, instant revoke,
 // and agent sends that wait for the mailbox owner.
@@ -45,19 +33,15 @@ const MAIL_ACCESS = [
   ['Send email', 'Asks Rachel first'],
 ];
 
-type Member = { name: string; avatar?: string; agent?: string };
-const MEMBERS: Member[] = [
-  { name: 'Ben', avatar: 'ben' },
-  { name: 'Rachel', avatar: 'rachel' },
-  { name: 'Lex', agent: 'leads_qualifier' },
-  { name: 'Leah', avatar: 'leah' },
-  { name: 'Aira', agent: 'chief_of_staff' },
-  { name: 'Finn', agent: 'finance_invoice_ops' },
+// Suite is not on sale yet, so this names no price. Agents cannot open Suite files yet either.
+const SUITE_POINTS = [
+  { title: 'Sheet', body: 'Formulas, charts and pivot tables, with Excel files in and out' },
+  { title: 'Paper', body: 'Proposals and procedures on your letterhead, exported to Word or PDF' },
+  { title: 'Calendar and PDF', body: 'Plan the week, and edit or sign a PDF without another app' },
 ];
-const avatar = (slug: string) => `/landing/avatars/${slug}.webp`;
 
-// Section 4 — Platform: every Aivory product on 1 governance layer,
-// rendered with Aivory's frosted-glass iOS bento cards + AeGlyph icons.
+// Section 3 — Platform: every Aivory product, then a closer look at Suite and Mail.
+// The workflow builder and Workspace demos live on their own product pages.
 export default function PlatformArchitectureSection() {
   return (
     <section id="features" className={`${s.band} ${s.light} ${s.paleCards}`}>
@@ -65,114 +49,47 @@ export default function PlatformArchitectureSection() {
         <div className={s.head}>
           <span className={s.eyebrow}>The platform</span>
           <h2 className={s.h2}>
-            Run your business on one platform
+            Everything for your daily operations
             <br />
-            <span className={s.dim}>with privacy and control</span>
+            <span className={s.dim}>and help when you need direction</span>
           </h2>
         </div>
 
         <ProductHub />
 
-        {/* Governance Layer + Connected Systems (frosted light bento, matching the rest of the platform) */}
-        <article className={`${s.hwCard} ${s.hwCardTight} mt-6`} data-ae="indigo" aria-label="Governance layer and connected systems">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex items-start sm:items-center gap-4">
-              <AeGlyph name="shield" className={s.aeIcon} />
-              <div>
-                <span className={s.eyebrow}>One governance layer</span>
-                <h3 className="text-[19px] font-medium tracking-[-0.02em] text-[#1c1c1e] mt-0.5">
-                  You decide what needs approval before agents touch external systems
-                </h3>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2 text-[13px] font-medium text-[#3d474c] border-t lg:border-t-0 lg:border-l border-black/10 pt-4 lg:pt-0 lg:pl-6 shrink-0">
-              <span>Approval gates</span>
-              <span>Role permissions</span>
-              <span>Scoped credentials</span>
-              <span>Action audit trail</span>
-            </div>
-          </div>
-
-          <div className={`${s.hwMock} mt-5`} style={{ padding: '16px 20px', borderRadius: '18px' }}>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <span className={s.eyebrow}>Connected systems &amp; open protocols</span>
-              <div className="flex flex-wrap items-center gap-5">
-                {SYSTEM_ICONS.map((icon) => (
-                  <img
-                    key={icon.name}
-                    src={icon.src}
-                    alt={icon.name}
-                    title={icon.name}
-                    loading="lazy"
-                    className="h-5 w-auto object-contain"
-                  />
-                ))}
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1c1c1e]">
-                  <img src="/integrations/icons/n8n.svg" alt="n8n" className="h-4 w-4 object-contain" loading="lazy" />
-                  n8n
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1c1c1e]">
-                  <AeGlyph name="mcp" className="w-5 h-5" />
-                  MCP
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1c1c1e]">
-                  <AeGlyph name="a2a" className="w-5 h-5" />
-                  A2A
-                </span>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <Tabs
           label="Product highlights"
           items={[
           {
-            id: 'aether-builder',
-            tab: 'Workflow builder',
+            id: 'suite-stage',
+            tab: 'Aivory Suite',
             panel: (
               <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="mint">
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <AeGlyph name="flow" className={s.aeIcon} />
-              <span className={s.eyebrow}>No-code</span>
-            </div>
-            <h3 className={s.highlightH3}>
-              Describe the workflow. Aether builds it and deploys it to n8n.
-            </h3>
-            <p className={s.highlightSub}>
-              Write it in plain language. Review it, test it, and approve it before it goes live.
-            </p>
-          </div>
-
-          <WorkflowBuilderDemo />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className={s.hwMockInset}>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-sm ring-1 ring-black/5 shrink-0">
-                  <img src="/integrations/icons/n8n.svg" alt="n8n" className="h-5 w-5 object-contain" />
-                </span>
-                <b className="text-[15px] font-semibold text-[#1c1c1e]">
-                  Deploy directly to your n8n instance
-                </b>
+          <div className={s.inboxSplit}>
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <img src="/app-icons/suite.webp" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
+                <span className={s.eyebrow}>Aivory Suite</span>
               </div>
-              <p className="text-[13.5px] leading-[1.55] text-[#3d474c]">
-                Aether ships the finished workflow to your n8n environment by instance URL or through the n8n MCP, and
-                can include Cervo as a conversational agent step inside the flow.
+              <h3 className={s.highlightH3}>Spreadsheets, documents and a calendar in one place</h3>
+              <p className={s.highlightSub}>
+                Open the Excel, Word and PDF files you already have, finish the work in your browser, and export them
+                again
               </p>
-            </div>
-            <div className={s.hwMockInset}>
-              <div className="flex items-center gap-3 mb-2">
-                <AeGlyph name="done" className="w-8 h-8" />
-                <b className="text-[15px] font-semibold text-[#1c1c1e]">
-                  Review first, zero lock-in after
-                </b>
+              <dl className={s.mailPoints}>
+                {SUITE_POINTS.map((point) => (
+                  <div key={point.title}>
+                    <dt>{point.title}</dt>
+                    <dd>{point.body}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className={s.row}>
+                <LandingCta href="/product/suite">Explore Aivory Suite</LandingCta>
               </div>
-              <p className="text-[13.5px] leading-[1.55] text-[#3d474c]">
-                Nothing goes live until your team reviews, tests, and approves it. Once deployed, it runs as a standard
-                n8n workflow and stays 100% editable in n8n.
-              </p>
+            </div>
+            <div className="min-w-0 self-center">
+              <SheetMockup />
             </div>
           </div>
         </article>
@@ -270,79 +187,6 @@ export default function PlatformArchitectureSection() {
                 </div>
               ))}
             </dl>
-          </div>
-        </article>
-            ),
-          },
-          {
-            id: 'workspace-stage',
-            tab: 'Workspace',
-            panel: (
-              <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="peach">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <AeGlyph name="review" className={s.aeIcon} />
-              <span className={s.eyebrow}>Workspace &middot; Shared record</span>
-            </div>
-            <h3 className={s.highlightH3}>
-              One thread where people and agents work side by side.
-            </h3>
-            <p className={s.highlightSub}>
-              Mention teammates or agents in the same room. Approvals, files, and handoffs stay in one auditable record.
-            </p>
-          </div>
-
-          <div className="mt-6">
-            <div className={s.wsh} style={{ marginTop: 0 }} role="img" aria-label="Workspace: where teams and AI agents work side by side">
-              <div className={s.wshIn} style={{ overflow: 'hidden' }}>
-                <i className={`${s.wshGlow} ${s.wg1}`} />
-                <i className={`${s.wshGlow} ${s.wg2}`} />
-                <GrainBanner
-                  palette={PALETTES.iris}
-                  lockup="/landing/brand/workspace-lockup.webp"
-                  lockupWidth={42.4}
-                  lockupRatio={1018 / 123}
-                  copy={<>Where teams and AI<br />agents work side by side</>}
-                />
-                <img className={s.wshIll} style={{ bottom: '-1.4cqw' }} src="/landing/workspace-illustrated.webp?v=3" alt="" width={1200} height={762} />
-                <img className={s.wshReal} style={{ bottom: '-1.4cqw' }} src="/landing/workspace-people.webp?v=3" alt="" width={1200} height={683} />
-              </div>
-            </div>
-
-            <div className={s.stage} style={{ marginTop: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 }}>
-              <div className={s.roster} aria-label="Workspace members">
-                {MEMBERS.map((m) => (
-                  <span key={m.name} className={`${s.person} ${m.agent ? s.agent : ''}`}>
-                    {m.name}
-                    {m.agent ? (
-                      <img className={s.agentPic} src={`/landing/agents/${m.agent}.webp`} alt="" />
-                    ) : (
-                      <img src={avatar(m.avatar as string)} alt="" />
-                    )}
-                  </span>
-                ))}
-              </div>
-              <div className={s.chat}>
-                <div className={s.msg}>
-                  <span className={s.who}>
-                    Rachel
-                    <img src={avatar('rachel')} alt="" />
-                  </span>
-                  <p>
-                    According to the cutover plan PDF, when do we freeze the old CRM, who owns the cutover, and how long
-                    is the rollback window? <span className={s.mention}>@Lex</span>
-                  </p>
-                </div>
-                <div className={s.popup} role="group" aria-label="Agent assignment preview">
-                  <small>Assigned in thread &middot; Logged to audit trail</small>
-                  <div className={`${s.opt} ${s.optOn}`}>
-                    <img className={s.agentPic} src="/landing/agents/leads_qualifier.webp" alt="" />
-                    <span>Lex <span className="text-[11.5px] font-medium text-[#5f6f77]">&middot; Agent</span></span>
-                    <em>Reading cutover-plan.pdf</em>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </article>
             ),
