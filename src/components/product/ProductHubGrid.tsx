@@ -19,7 +19,7 @@ const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
 // Products with their own app icon use it instead of a glyph.
 const APP_ICONS: Partial<Record<ProductCategory['id'], string>> = {
   mail: '/integrations/icons/aivory-mail.svg',
-  suite: '/app-icons/suite.webp',
+  suite: '/app-icons/suite.webp?v=2',
 };
 
 export function ProductHubGrid() {

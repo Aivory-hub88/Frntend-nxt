@@ -68,7 +68,7 @@ export default function PlatformArchitectureSection() {
           <div className={s.inboxSplit}>
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
-                <img src="/app-icons/suite.webp" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
+                <img src="/app-icons/suite.webp?v=2" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
                 <span className={s.eyebrow}>Aivory Suite</span>
               </div>
               <h3 className={s.highlightH3}>Spreadsheets, documents and a calendar in one place</h3>

@@ -9,7 +9,7 @@ const GROUPS: { title: string; products: Product[] }[] = [
   {
     title: 'Everyday work',
     products: [
-      { name: 'Suite', icon: '/app-icons/suite.webp', href: '/product/suite' },
+      { name: 'Suite', icon: '/app-icons/suite.webp?v=2', href: '/product/suite' },
       { name: 'Mail', icon: '/app-icons/mail.webp', href: '/product/mail' },
       { name: 'Calendar', icon: '/app-icons/calendar.svg', href: '/product/suite#calendar' },
       { name: 'Sheet', icon: '/app-icons/sheet.svg', href: '/product/suite#sheet' },
