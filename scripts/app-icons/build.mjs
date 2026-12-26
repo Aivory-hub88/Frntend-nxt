@@ -237,15 +237,8 @@ const mail = patch(readFileSync(join(here, '../../public/integrations/icons/aivo
   ['</svg>', '</g></svg>'],
 ]);
 
-const suite = patch(readFileSync(join(here, 'suite-original.svg'), 'utf8'), [
-  ['viewBox="0 0 512 512" width="512" height="512"', 'viewBox="12 14 488 488" width="1024" height="1024"'],
-  ['</defs>', `${shadow('cover', 7, 5, 9, '#000000', 0.6)}
-    <linearGradient id="gutter"><stop stop-color="#000" stop-opacity=".45"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-    <linearGradient id="edgeLight" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs>`],
-  ['<!-- Narrower White Paper Sheet', '<rect x="406" y="62" width="48" height="388" fill="url(#gutter)"/><!-- Narrower White Paper Sheet'],
-  ['rx="88" fill="url(#folderFrontGrad)" />', 'rx="88" fill="url(#folderFrontGrad)" filter="url(#cover)"/>'],
-  ['rx="88" fill="url(#frontSoftGlow)" />', 'rx="88" fill="url(#frontSoftGlow)" /><rect x="38" y="38" width="350" height="436" rx="86" fill="none" stroke="url(#edgeLight)" stroke-width="4"/>'],
-]);
+// Drawn by apps/web/scripts/suite-icon.mjs in aivory-suite; copied here as it is.
+const suite = readFileSync(join(here, 'suite-original.svg'), 'utf8');
 
 const bodies = Object.entries(ICONS).map(([name, icon]) => [name, colour(icon), icon.free]);
 
