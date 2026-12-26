@@ -17,15 +17,15 @@ export const SITE_NAME = 'Aivory';
 export const DEFAULT_OG_IMAGE = '/hero-video-poster.jpg';
 
 const ORGANIZATION_DESCRIPTION =
-  'Aivory (also known as Aivory AI) is an AI operations platform that takes a business from first analysis to governed AI agents and workflow automation.';
+  'Aivory (also known as Aivory AI) is the business platform with agentic AI built in: email, documents, CRM, workflows and governed AI agents.';
 const ORGANIZATION_DISAMBIGUATION =
-  'AI operations platform serving the United Kingdom, Europe, the Middle East (UAE), Asia-Pacific (Singapore, Indonesia, Malaysia, Japan, South Korea), Australia & New Zealand, and North America, founded by Irfan Reichmann and canonically published at aivory.uk.';
+  'Business platform with agentic AI built in, serving the United Kingdom, Europe, the Middle East (UAE), Asia-Pacific (Singapore, Indonesia, Malaysia, Japan, South Korea), Australia & New Zealand, and North America, founded by Irfan Reichmann and canonically published at aivory.uk.';
 const WEBSITE_DESCRIPTION =
-  'AI operations platform — from operational analysis to governed AI agents.';
+  'The business platform with agentic AI built in.';
 const HOMEPAGE_DESCRIPTION =
-  'Aivory is an AI operations platform: see where work gets stuck, fix the workflow, and let governed AI agents do it with your approval.';
+  'Aivory is the business platform with agentic AI built in. Email, documents, CRM and workflows run in one place, and AI agents do the work with your approval.';
 const PLATFORM_DESCRIPTION =
-  'Aivory is the agentic AI operations platform that guides organisations from business operations analysis to autonomous AI agent orchestration, no-code workflow automation, and operational intelligence.';
+  'Aivory is the business platform with agentic AI built in: email, documents, CRM, no-code workflow automation and AI agent orchestration, with business operations analysis for organisations deciding where to start.';
 const BASTION_DESCRIPTION =
   'AI-powered autonomous infrastructure defence platform combining continuous monitoring, adaptive threat response, zero-trust posture, and operational resilience.';
 const FOUNDER_DESCRIPTION =
@@ -135,8 +135,9 @@ export function createOrganization(siteUrl: PublicSiteUrl) {
     ],
     knowsAbout: [
       'AI Business Transformation',
-      'AI Operations Platform',
+      'Business Platform',
       'Agentic AI Platform',
+      'AI Operations Platform',
       'Operational Intelligence',
       'Autonomous AI Agents',
       'AI Agent Orchestration',
@@ -254,9 +255,9 @@ function createPlatformApplication(siteUrl: PublicSiteUrl) {
     '@type': 'SoftwareApplication',
     '@id': `${siteUrl}/#software`,
     name: 'Aivory',
-    alternateName: ['Aivory Platform', 'Aivory AI', 'Aivory AI Operations Platform', 'Aivory Agentic AI Platform'],
+    alternateName: ['Aivory Platform', 'Aivory AI', 'Aivory Business Platform', 'Aivory Agentic AI Platform'],
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory: 'AI Operations Platform',
+    applicationSubCategory: 'Business Platform with Agentic AI',
     operatingSystem: 'Web',
     url: `${siteUrl}/`,
     description: PLATFORM_DESCRIPTION,
@@ -342,7 +343,7 @@ function createTransformationService(siteUrl: PublicSiteUrl) {
 export const FAQ_ENTITIES = [
   {
     question: 'What is Aivory?',
-    answer: 'Aivory (Aivory AI) is an AI operations platform: one no-code place to see where work gets stuck, fix the workflow, and let AI agents do it with your approval.',
+    answer: 'Aivory (Aivory AI) is the business platform with agentic AI built in. Email, documents, CRM and workflows run in one place, and AI agents do the work with your approval.',
   },
   {
     question: 'What is in the platform?',
@@ -400,7 +401,7 @@ export function createFaqPage(siteUrl: PublicSiteUrl) {
 export const FAQ_ENTITIES_AR = [
   {
     question: 'ما هي Aivory؟',
-    answer: 'Aivory (Aivory AI) منصة لعمليات الذكاء الاصطناعي: مكان واحد بدون برمجة لمعرفة أين يتعثر العمل، وإصلاح سير العمل، وترك وكلاء الذكاء الاصطناعي ينفذونه بموافقتك.',
+    answer: 'Aivory (Aivory AI) منصة أعمال مزودة بالذكاء الاصطناعي الوكيل. يجتمع البريد والمستندات وإدارة علاقات العملاء وسير العمل في مكان واحد، وينفذ وكلاء الذكاء الاصطناعي العمل بموافقتك.',
   },
   {
     question: 'ماذا تتضمن المنصة؟',
@@ -435,7 +436,7 @@ export const FAQ_ENTITIES_AR = [
 export const FAQ_ENTITIES_JA = [
   {
     question: 'Aivoryとは何ですか?',
-    answer: 'Aivory(Aivory AI)はAIオペレーション・プラットフォームです。仕事がどこで滞っているかを把握し、ワークフローを直し、承認のうえでAIエージェントに任せる。そのすべてをノーコードで一か所で行えます。',
+    answer: 'Aivory(Aivory AI)は、エージェント型AIを組み込んだビジネスプラットフォームです。メール、文書、CRM、ワークフローを一か所にまとめ、お客様の承認のもとでAIエージェントが作業を進めます。',
   },
   {
     question: 'プラットフォームには何が含まれますか?',
@@ -585,7 +586,7 @@ export function buildHomePageGraph(siteUrl: PublicSiteUrl): Record<string, unkno
         '@type': 'WebPage',
         '@id': `${siteUrl}/#webpage`,
         url: `${siteUrl}/`,
-        name: 'Aivory — AI Operations Platform | Make AI Make Sense®',
+        name: 'Aivory | Business Platform with Agentic AI Built In',
         description: HOMEPAGE_DESCRIPTION,
         isPartOf: { '@id': `${siteUrl}/#website` },
         about: { '@id': `${siteUrl}/#organisation` },

@@ -10,10 +10,10 @@ export default function ClosingCTA() {
         <div className={s.cta}>
           <div>
             <h2 className={s.h2} style={{ maxWidth: '22ch' }}>
-              See what is slowing your operations down
+              Bring your daily operations onto one platform
             </h2>
             <p className={s.lede} style={{ marginTop: '12px' }}>
-              Start with a diagnostic, or talk to us about a deployment.
+              Not sure what to fix first? Check your business, or talk to us about a deployment.
             </p>
           </div>
           <div className={s.row}>

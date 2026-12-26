@@ -4,10 +4,12 @@ import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { ProductHubGrid } from '@/components/product/ProductHubGrid';
+import PromoVideoSection from '@/components/home/landing/PromoVideoSection';
+import landing from '@/components/home/landing/landing.module.css';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 
 export const metadata: Metadata = {
-  title: 'AI Operations Platform | Product Categories',
+  title: 'Business Platform with Agentic AI | Products',
   description:
     'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
   alternates: {
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    title: 'AI Operations Platform | Product Categories | Aivory',
+    title: 'Business Platform with Agentic AI | Products | Aivory',
     description:
       'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
     url: '/product',
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Operations Platform | Product Categories | Aivory',
+    title: 'Business Platform with Agentic AI | Products | Aivory',
     description:
       'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
     images: ['/hero-video-poster.jpg'],
@@ -38,13 +40,18 @@ export default function ProductPage() {
         <HeroSection
           eyebrow="Aivory Platform"
           suiteLabel="Product Categories"
-          title="AI Operations & Automation Platform"
-          subtitle="From diagnostic to deployment, explore each part of the Aivory platform by category."
+          title="The business platform with agentic AI built in"
+          subtitle="Email, documents, CRM, workflows and AI agents. Explore each part of Aivory by category."
         />
 
         <ProductCategoryNav />
 
         <ProductHubGrid />
+
+        {/* The landing page links to #product-film. */}
+        <div className={landing.landing}>
+          <PromoVideoSection />
+        </div>
 
         <ProductClosingCTA />
       </main>

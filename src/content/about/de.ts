@@ -25,7 +25,7 @@ export const aboutContentDe: AboutContent = {
   founderBody1:
     "Irfan Reichmann gründete Aivory, um Unternehmenstransformation von Anfang an strukturiert, messbar und governt zu gestalten.",
   founderBody2:
-    "Aivory ist eine Plattform für KI-Betrieb, die ein Unternehmen von der ersten Analyse bis zu governten KI-Agenten begleitet.",
+    "Aivory ist die Business-Plattform mit integrierter agentischer KI.",
   eyebrow04: "Was wir tun / 04",
   heading04: "Von der operativen Realität zur governten Umsetzung.",
   body04: "Ein strukturierter Weg verwandelt geschäftliche Rahmenbedingungen in eine umsetzungsreife Transformationsarchitektur.",
@@ -75,7 +75,7 @@ export const aboutContentDe: AboutContent = {
     {
       question: "Was ist Aivory?",
       answer:
-        "Aivory (Aivory AI) ist eine Plattform für KI-Betrieb: ein zentraler No-Code-Ort, um zu sehen, wo Arbeit stockt, den Workflow zu reparieren und KI-Agenten ihn mit Ihrer Freigabe ausführen zu lassen.",
+        "Aivory (Aivory AI) ist die Business-Plattform mit integrierter agentischer KI. E-Mail, Dokumente, CRM und Workflows laufen an einem Ort, und KI-Agenten erledigen die Arbeit mit Ihrer Freigabe.",
     },
     {
       question: "Was gehört zur Plattform?",

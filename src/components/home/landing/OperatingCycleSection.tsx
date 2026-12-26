@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import s from './landing.module.css';
 import c from './operatingCycle.module.css';
 import LandingCta from './LandingCta';
+import Tabs from './Tabs';
 import AeGlyph, { type GlyphName } from './AeGlyph';
 import ApprovalDemo from './ApprovalDemo';
 
@@ -143,7 +144,7 @@ const STEPS: Array<{
     get: 'A working no-code workflow that you control',
     icon: 'flow',
     tone: 'mint',
-    link: { label: 'See workflow demo', href: '#aether-builder' },
+    link: { label: 'See workflow demo', href: '/product/workflow#builder' },
     demo: <ApprovalDemo />,
   },
   {
@@ -154,12 +155,12 @@ const STEPS: Array<{
     get: 'A clear record of every action',
     icon: 'review',
     tone: 'indigo',
-    link: { label: 'See workspace demo', href: '#workspace-stage' },
+    link: { label: 'See workspace demo', href: '/product/workspace' },
     demo: <OperateDemo />,
   },
 ];
 
-// Section 3 — Operating cycle: one overdue invoice followed through four stacked steps.
+// Section 4 — How it works: one overdue invoice followed through four steps, one tab each.
 export default function OperatingCycleSection() {
   return (
     <section id="operating-cycle" className={`${s.band} ${s.light}`}>
@@ -175,48 +176,41 @@ export default function OperatingCycleSection() {
             Aivory shows you what&apos;s slowing your business down and what to fix first, then helps you build the AI
             workflows that fix it
           </p>
-          <div className={s.row} style={{ justifyContent: 'center', marginTop: 24 }}>
-            <LandingCta href="/free-diagnostic" signupLocation="how_it_works_top">
-              Find my starting point
-            </LandingCta>
-          </div>
         </div>
 
         <div className={c.steps}>
-          <nav aria-label="The four steps" className={c.nav}>
-            {STEPS.map((step) => (
-              <a key={step.id} href={`#${step.id}`}>
-                {step.name}
-              </a>
-            ))}
-          </nav>
-          {STEPS.map((step, i) => (
-            <article
-              key={step.id}
-              id={step.id}
-              className={`${s.hwCard} ${s.hwCardTight} ${c.card}`}
-              data-ae={step.tone}
-            >
-              <div className={c.copy}>
-                <div className={c.step}>
-                  <AeGlyph name={step.icon} className={s.aeIcon} />
-                  <span className={s.eyebrow}>
-                    Step {i + 1}: {step.name}
-                  </span>
-                </div>
-                <h3 className={s.highlightH3}>{step.question}</h3>
-                <p className={s.highlightSub}>{step.body}</p>
-                <div className={c.get}>
-                  <span>You get</span>
-                  <b>{step.get}</b>
-                </div>
-                <a href={step.link.href} className={`${s.hwMockLink} ${c.link}`}>
-                  {step.link.label} <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-              <div className={`${s.hwMockInset} ${c.demo}`}>{step.demo}</div>
-            </article>
-          ))}
+          <Tabs
+            label="The four steps"
+            items={STEPS.map((step, i) => ({
+              id: step.id,
+              tab: step.name,
+              panel: (
+                <article
+                  className={`${s.hwCard} ${s.hwCardTight} ${c.card}`}
+                  data-ae={step.tone}
+                >
+                  <div className={c.copy}>
+                    <div className={c.step}>
+                      <AeGlyph name={step.icon} className={s.aeIcon} />
+                      <span className={s.eyebrow}>
+                        Step {i + 1}: {step.name}
+                      </span>
+                    </div>
+                    <h3 className={s.highlightH3}>{step.question}</h3>
+                    <p className={s.highlightSub}>{step.body}</p>
+                    <div className={c.get}>
+                      <span>You get</span>
+                      <b>{step.get}</b>
+                    </div>
+                    <a href={step.link.href} className={`${s.hwMockLink} ${c.link}`}>
+                      {step.link.label} <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                  <div className={`${s.hwMockInset} ${c.demo}`}>{step.demo}</div>
+                </article>
+              ),
+            }))}
+          />
         </div>
 
         <div className={`${s.row} ${s.aeCta}`}>
@@ -226,7 +220,7 @@ export default function OperatingCycleSection() {
           <LandingCta ghost external href="/samples">
             See sample reports
           </LandingCta>
-          <LandingCta ghost href="#product-film">
+          <LandingCta ghost href="/product#product-film">
             Watch 90s walkthrough
           </LandingCta>
         </div>

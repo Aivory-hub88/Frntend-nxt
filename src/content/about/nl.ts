@@ -25,7 +25,7 @@ export const aboutContentNl: AboutContent = {
   founderBody1:
     "Irfan Reichmann richtte Aivory op om bedrijfstransformatie vanaf het begin gestructureerd, meetbaar en governance-gestuurd te maken.",
   founderBody2:
-    "Aivory is een platform voor AI-operaties dat een bedrijf van de eerste analyse naar governance-gestuurde AI-agents brengt.",
+    "Aivory is het bedrijfsplatform met ingebouwde agentic AI.",
   eyebrow04: "Wat we doen / 04",
   heading04: "Van operationele realiteit naar governance-gestuurde uitvoering.",
   body04: "Een gestructureerd traject zet zakelijke beperkingen om in een implementatieklare transformatiearchitectuur.",
@@ -75,7 +75,7 @@ export const aboutContentNl: AboutContent = {
     {
       question: "Wat is Aivory?",
       answer:
-        "Aivory (Aivory AI) is een platform voor AI-operaties: één no-codeplek om te zien waar werk vastloopt, de workflow te verbeteren en AI-agents het met uw goedkeuring te laten uitvoeren.",
+        "Aivory (Aivory AI) is het bedrijfsplatform met ingebouwde agentic AI. E-mail, documenten, CRM en workflows staan op één plek, en AI-agents doen het werk met uw goedkeuring.",
     },
     {
       question: "Wat zit er in het platform?",
