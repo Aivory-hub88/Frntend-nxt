@@ -170,7 +170,7 @@ export default function AboutPageJapanese() {
                   Irfan ReichmannはAivoryを、ビジネストランスフォーメーションを最初から構造化・測定可能・ガバナンスの効いたものにするために設立しました。
                 </p>
                 <p>
-                  Aivoryは、最初の分析からガバナンスの効いたAIエージェントまで、ビジネスを導くAIオペレーション・プラットフォームです。
+                  Aivoryは、エージェント型AIを組み込んだビジネスプラットフォームです。
                 </p>
               </div>
             </div>

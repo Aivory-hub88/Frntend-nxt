@@ -25,7 +25,7 @@ export const aboutContentId: AboutContent = {
   founderBody1:
     "Irfan Reichmann mendirikan Aivory agar transformasi bisnis dengan AI berjalan terstruktur, terukur, dan terkelola sejak hari pertama.",
   founderBody2:
-    "Aivory adalah platform operasi AI yang membawa bisnis dari analisis pertama sampai agent AI yang terkelola.",
+    "Aivory adalah platform bisnis yang sudah dilengkapi agentic AI.",
   eyebrow04: "Cara kerja kami / 04",
   heading04: "Dari realitas operasional ke eksekusi yang terkelola.",
   body04: "Alur terstruktur mengubah kendala bisnis menjadi arsitektur transformasi yang siap dijalankan.",
@@ -75,7 +75,7 @@ export const aboutContentId: AboutContent = {
     {
       question: "Apa itu Aivory?",
       answer:
-        "Aivory (Aivory AI) adalah platform operasi AI: satu tempat tanpa koding untuk melihat di mana pekerjaan tersendat, membereskan alurnya, dan membiarkan agent AI mengerjakannya dengan persetujuan Anda.",
+        "Aivory (Aivory AI) adalah platform bisnis yang sudah dilengkapi agentic AI. Email, dokumen, CRM, dan workflow berjalan di satu tempat, dan agent AI mengerjakan tugasnya dengan persetujuan Anda.",
     },
     {
       question: "Apa saja isi platformnya?",

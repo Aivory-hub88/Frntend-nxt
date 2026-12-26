@@ -25,7 +25,7 @@ export const aboutContentZh: AboutContent = {
   founderBody1:
     "Irfan Reichmann 创立 Aivory，旨在让企业转型从一开始就实现结构化、可衡量并具备治理能力。",
   founderBody2:
-    "Aivory 是一个 AI 运营平台，带领企业从首次分析走向受治理的 AI 智能体。",
+    "Aivory 是内置智能体 AI 的企业平台。",
   eyebrow04: "我们的工作 / 04",
   heading04: "从运营现实到受治理的落地执行。",
   body04: "一套结构化的路径，将业务约束转化为可实施的转型架构。",
@@ -75,7 +75,7 @@ export const aboutContentZh: AboutContent = {
     {
       question: "什么是 Aivory？",
       answer:
-        "Aivory（Aivory AI）是一个 AI 运营平台：在一个无代码平台上看清工作卡在哪里、修复流程，并在您批准后让 AI 智能体执行。",
+        "Aivory（Aivory AI）是内置智能体 AI 的企业平台。邮件、文档、CRM 和工作流集中在一处，AI 智能体在您批准后完成工作。",
     },
     {
       question: "平台包含什么？",

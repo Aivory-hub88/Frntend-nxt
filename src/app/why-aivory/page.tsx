@@ -7,7 +7,7 @@ import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import { JsonLd, createBreadcrumbList, absoluteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Why Aivory — AI Operations Platform for Real Businesses',
+  title: 'Why Aivory: Business Platform with Agentic AI Built In',
   description:
     'Why businesses choose Aivory: start from an operations assessment, build workflows in plain language, keep humans in control, and deploy to n8n with zero lock-in.',
   alternates: { canonical: '/why-aivory' },

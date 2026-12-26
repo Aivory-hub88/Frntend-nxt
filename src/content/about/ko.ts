@@ -25,7 +25,7 @@ export const aboutContentKo: AboutContent = {
   founderBody1:
     "Irfan Reichmann은 비즈니스 전환을 처음부터 체계적이고 측정 가능하며 거버넌스가 적용된 형태로 만들기 위해 Aivory를 설립했습니다.",
   founderBody2:
-    "Aivory는 첫 분석부터 거버넌스가 적용된 AI 에이전트까지 비즈니스를 이끄는 AI 운영 플랫폼입니다.",
+    "Aivory는 에이전틱 AI가 내장된 비즈니스 플랫폼입니다.",
   eyebrow04: "우리가 하는 일 / 04",
   heading04: "운영 현실에서 거버넌스가 적용된 실행까지.",
   body04: "체계적인 프로세스를 통해 비즈니스 제약을 실행 가능한 전환 아키텍처로 전환합니다.",
@@ -75,7 +75,7 @@ export const aboutContentKo: AboutContent = {
     {
       question: "Aivory란 무엇인가요?",
       answer:
-        "Aivory(Aivory AI)는 AI 운영 플랫폼입니다. 업무가 어디에서 막히는지 확인하고, 워크플로를 고치고, 승인을 거쳐 AI 에이전트에게 맡기는 일을 코딩 없이 한곳에서 할 수 있습니다.",
+        "Aivory(Aivory AI)는 에이전틱 AI가 내장된 비즈니스 플랫폼입니다. 이메일, 문서, CRM, 워크플로를 한곳에서 운영하고, AI 에이전트가 승인을 받아 업무를 처리합니다.",
     },
     {
       question: "플랫폼에는 무엇이 포함되나요?",

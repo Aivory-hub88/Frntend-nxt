@@ -6,7 +6,7 @@ import { JsonLd, createBreadcrumbList, absoluteUrl, SITE_URL } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy and data protection guidelines for the Aivory AI operations platform, detailing collection, processing, security, and user rights.",
+    "Privacy Policy and data protection guidelines for the Aivory business platform, detailing collection, processing, security, and user rights.",
   alternates: {
     canonical: "/privacy",
   },
