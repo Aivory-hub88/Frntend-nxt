@@ -42,7 +42,6 @@ const TOOL_PATHS = {
   left: 'M3 4.5h12M3 9h7M3 13.5h10',
   center: 'M3 4.5h12M5.5 9h7M4 13.5h10',
   list: 'M7 4.5h8M7 9h8M7 13.5h8M3.2 4.5h.1M3.2 9h.1M3.2 13.5h.1',
-  check: 'M4.5 3h9A1.5 1.5 0 0 1 15 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3ZM6 9.2l2.2 2.2L12.2 7',
 };
 
 function Tool({ name }: { name: keyof typeof TOOL_PATHS }) {
@@ -166,67 +165,123 @@ export function SheetMockup() {
   );
 }
 
-const ONBOARDING = [
-  { text: 'Signed proposal saved in the client folder', done: true },
-  { text: 'Kick-off call booked', done: true },
-  { text: 'Access to shared files confirmed', done: false },
+const INCLUDED = [
+  'Online booking for all three practitioners',
+  'Existing appointments moved across, with nothing lost',
+  'Email reminders to patients the day before',
 ];
+const COSTS = [
+  { item: 'Booking setup', hours: 10 },
+  { item: 'Moving appointments', hours: 6 },
+  { item: 'Staff training', hours: 4 },
+];
+const COST_RATE = 65;
+const COST_HOURS = COSTS.reduce((sum, c) => sum + c.hours, 0);
+
+/** Centimetre marks above the page, with the margins shaded, as in the app. */
+function Ruler() {
+  return (
+    <svg viewBox="0 0 480 16" className="mb-2 block w-full" aria-hidden="true">
+      <rect width="480" height="16" fill="#fff" />
+      <path d="M0 0h48v16H0zM432 0h48v16h-48z" fill="#dfe6f0" />
+      {Array.from({ length: 15 }, (_, n) => (
+        <g key={n}>
+          <path d={`M${60 + n * 24} 6v4`} stroke="#a9b4c4" strokeWidth="0.8" />
+          {n > 0 && (
+            <text x={48 + n * 24} y="10.8" textAnchor="middle" fontSize="7.5" fill="#526079">
+              {n}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 export function PaperMockup() {
+  const cell = 'border border-[#aab4c2] px-2 py-1.5 sm:px-2.5';
+  const num = `${cell} text-right tabular-nums`;
   return (
     <AppWindow
       icon="/app-icons/paper.svg"
-      file="Client onboarding"
-      label="Aivory Paper with a procedure on company letterhead, a checklist and a comment from a colleague"
+      file="Booking proposal"
+      label="Aivory Paper with a proposal on company letterhead, a bulleted list and a table of costs"
     >
       <Toolbar>
-        <span className="font-medium text-[#0f172a]">Manrope</span>
+        <span className="text-[#0f172a]">Normal</span>
+        <span className="text-[#0f172a]">Manrope</span>
         <span>11 pt</span>
         <Divider />
         <TextStyles />
         <Divider />
         <Tool name="left" />
+        <Tool name="center" />
         <Tool name="list" />
-        <Tool name="check" />
         <Divider />
-        <span>Comments</span>
-        <span>History</span>
+        <span>Table</span>
+        <span>Letterhead</span>
         <span>Export</span>
       </Toolbar>
-      <div className="relative bg-[#eef3fa] px-4 pt-5 sm:px-8 md:pt-7">
-        <div className="rounded-t-[12px] bg-white px-6 pb-10 pt-7 sm:mr-28 sm:pr-11 md:pl-9 md:pt-8">
-          <div className="flex items-center gap-2.5">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
-              <path d="M3 15c3 0 3-2.5 6-2.5S12 15 15 15s3-2.5 6-2.5M3 20c3 0 3-2.5 6-2.5S12 20 15 20s3-2.5 6-2.5M12 3v7M12 3l5 6h-5" fill="none" stroke="#0f172a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className="text-[13.5px] font-semibold">Harbour Studio</span>
+      <div className="bg-[#e9eef5] px-3 pt-3 sm:px-10">
+        <Ruler />
+        <div className="bg-white px-5 pb-8 pt-6 text-[12.5px] leading-[1.6] text-[#1f2937] shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_6px_18px_-8px_rgba(15,23,42,0.3)] sm:px-[10%] sm:pt-8">
+          <div className="flex items-center justify-between gap-4 border-b-2 border-[#1f3a5f] pb-3">
+            <div className="flex items-center gap-2.5 text-[#1f3a5f]">
+              <svg viewBox="0 0 24 24" className="h-8 w-8 shrink-0" aria-hidden="true">
+                <path d="M3 15c3 0 3-2.5 6-2.5S12 15 15 15s3-2.5 6-2.5M3 20c3 0 3-2.5 6-2.5S12 20 15 20s3-2.5 6-2.5M12 3v7M12 3l5 6h-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="text-[16px] font-semibold leading-tight">Harbour Studio</span>
+            </div>
+            <span className="text-right text-[10.5px] leading-[1.5] text-[#4b5563]">
+              14 Quay Street, Bristol
+              <br />
+              hello@harbour.example
+            </span>
           </div>
-          <p className="mt-8 text-[26px] font-medium leading-tight tracking-[-0.025em]">Client onboarding</p>
-          <p className="mt-3 text-[14px] leading-[1.7] text-[#334155]">
-            Follow these steps for every new client. The account lead owns the list and closes it{' '}
-            <span className="bg-[#fdf0b8]">within five working days</span>.
+
+          <div className="mt-4 flex justify-between gap-4">
+            <span>To: Fern Clinic</span>
+            <span>11 January 2027</span>
+          </div>
+          <p className="mt-4 text-[19px] font-semibold leading-tight text-[#1f3a5f]">Proposal: online booking</p>
+          <p className="mt-2">
+            Thank you for meeting us last week. This proposal covers the setup of online booking for your clinic, what
+            is included, and what it costs.
           </p>
-          <p className="mt-6 text-[16px] font-medium tracking-[-0.01em]">Before the first call</p>
-          <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0 text-[14px]">
-            {ONBOARDING.map((item) => (
-              <li key={item.text} className="flex items-start gap-3">
-                <svg viewBox="0 0 16 16" className="mt-[3px] h-4 w-4 shrink-0" aria-hidden="true">
-                  <rect x="0.75" y="0.75" width="14.5" height="14.5" rx="4" fill={item.done ? '#0f172a' : '#fff'} stroke={item.done ? '#0f172a' : '#94a3b8'} strokeWidth="1.2" />
-                  {item.done && (
-                    <path d="M4.6 8.3 7 10.6l4.4-5" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  )}
-                </svg>
-                <span>{item.text}</span>
+
+          <p className="mt-4 text-[14px] font-semibold text-[#1f3a5f]">1. What is included</p>
+          <ul className="m-0 mt-1.5 list-disc pl-6">
+            {INCLUDED.map((item) => (
+              <li key={item} className="pl-1">
+                {item}
               </li>
             ))}
           </ul>
-        </div>
-        <div className="absolute right-3 top-[150px] hidden w-[168px] rounded-[14px] bg-white p-3.5 text-[12.5px] leading-[1.5] shadow-[0_0_0_1px_rgba(15,23,42,0.06),0_14px_30px_-16px_rgba(15,23,42,0.4)] sm:block">
-          <div className="flex items-center gap-2">
-            <img src="/landing/avatars/rachel.webp" alt="" width={22} height={22} className="h-[22px] w-[22px] rounded-full object-cover" />
-            <span className="font-semibold">Rachel</span>
-          </div>
-          <span className="mt-1.5 block text-[#334155]">Can we make this three days for returning clients?</span>
+
+          <p className="mt-4 text-[14px] font-semibold text-[#1f3a5f]">2. Cost</p>
+          <table className="mt-2 w-full border-collapse text-[12px]">
+            <thead>
+              <tr className="bg-[#1f3a5f] text-left text-white">
+                <th className={`${cell} font-semibold`}>Work</th>
+                <th className={`${num} font-semibold`}>Hours</th>
+                <th className={`${num} font-semibold`}>Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COSTS.map((c) => (
+                <tr key={c.item}>
+                  <td className={cell}>{c.item}</td>
+                  <td className={num}>{c.hours}</td>
+                  <td className={num}>{usd(c.hours * COST_RATE)}</td>
+                </tr>
+              ))}
+              <tr className="bg-[#eef2f7] font-semibold">
+                <td className={cell}>Total</td>
+                <td className={num}>{COST_HOURS}</td>
+                <td className={num}>{usd(COST_HOURS * COST_RATE)}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </AppWindow>
