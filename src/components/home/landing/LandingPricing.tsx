@@ -11,7 +11,7 @@ import s from './landing.module.css';
 // Sold separately from the plans above. Suite has no price here until it goes on sale.
 const SOLD_SEPARATELY = [
   { name: 'Aivory Mail', icon: '/app-icons/mail.webp', body: 'Private business email, priced per year', href: '/product/mail', cta: 'See Mail plans' },
-  { name: 'Aivory Suite', icon: '/app-icons/suite.webp', body: 'Sheet, Paper, Calendar and PDF', href: '/product/suite', cta: 'Explore Suite' },
+  { name: 'Aivory Suite', icon: '/app-icons/suite.webp?v=2', body: 'Sheet, Paper, Calendar and PDF', href: '/product/suite', cta: 'Explore Suite' },
 ];
 
 // Section 6 — Pricing: keeps currency toggle (IDR / USD), resolves free vs paid diagnostic,
