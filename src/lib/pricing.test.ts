@@ -32,10 +32,14 @@ import {
   ANNUAL_BILLING_MONTHS,
   ANNUAL_PRODUCT_FOR,
   PRODUCT_IDS,
+  SUBSCRIPTION_PRODUCTS,
+  SUITE_PRODUCTS,
+  isSuiteProduct,
   getProductById,
   getProductPrice,
   intervalSuffix,
 } from "./pricing";
+import { getServiceInfo } from "./checkout-catalog";
 
 // ---------------------------------------------------------------------------
 // Display-derivation model (mirrors the credit-marketplace section, task 9.1)
@@ -165,5 +169,27 @@ describe('annual Operating Plan billing', () => {
       expect(intervalSuffix(product, 'id')).toBe('/tahun');
     }
     expect(intervalSuffix(getProductById(PRODUCT_IDS.OPERATIONAL)!)).toBe('/month');
+  });
+});
+
+describe("Aivory Suite plans", () => {
+  // The same figures as avry-payments charges (tests/test_suite_products.py).
+  it("have the agreed price per team size", () => {
+    expect(SUITE_PRODUCTS.map((p) => [p.id, p.price, p.people, p.storageGb, p.interval])).toEqual([
+      ["suite_5", 10, 5, 35, "month"],
+      ["suite_10", 19, 10, 70, "month"],
+      ["suite_15", 29, 15, 105, "month"],
+    ]);
+  });
+
+  it("can be checked out, but are not on the platform's own price list", () => {
+    for (const { id } of SUITE_PRODUCTS) {
+      expect(getProductById(id)?.id).toBe(id);
+      expect(getServiceInfo(id)?.features.length).toBeGreaterThan(0);
+      expect(ANNUAL_PRODUCT_FOR[id]).toBeUndefined();
+      expect(SUBSCRIPTION_PRODUCTS.some((p) => p.id === id)).toBe(false);
+      expect(isSuiteProduct(id)).toBe(true);
+    }
+    expect(isSuiteProduct("business")).toBe(false);
   });
 });

@@ -9,6 +9,7 @@ import {
   ALL_PRODUCTS,
   CREDIT_PACKS,
   PRODUCT_IDS,
+  SUITE_PRODUCTS,
   getProductById,
   getProductPrice,
 } from './pricing';
@@ -214,6 +215,7 @@ function getPaymentCatalogDefinitions(): CatalogProductDefinition[] {
     { id: PAYMENT_CONFIG.products.BUSINESS, price: PAYMENT_CONFIG.businessPrice },
     { id: PAYMENT_CONFIG.products.OPERATIONAL_ANNUAL, price: PAYMENT_CONFIG.operationalAnnualPrice },
     { id: PAYMENT_CONFIG.products.BUSINESS_ANNUAL, price: PAYMENT_CONFIG.businessAnnualPrice },
+    ...SUITE_PRODUCTS.map(({ id, price }) => ({ id, price })),
   ];
   for (const [credits, price] of Object.entries(PAYMENT_CONFIG.creditPrices)) {
     definitions.push({ id: `credits_${credits}`, price });
@@ -814,6 +816,8 @@ export interface OrderConfirmation {
   /** paid | pending | failed | paid_grant_failed | amount_mismatch | … */
   status: string | null;
   productName: string | null;
+  /** Product id, absent from older payment servers. */
+  product?: string | null;
   amountIdr: number | null;
   promoCode: string | null;
 }
@@ -841,6 +845,7 @@ export async function confirmOrder(orderId: string): Promise<OrderConfirmation> 
       granted: Boolean(data.granted),
       status: typeof data.status === 'string' ? data.status : null,
       productName: typeof data.product_name === 'string' ? data.product_name : null,
+      product: typeof data.product === 'string' ? data.product : null,
       amountIdr: typeof data.amount_idr === 'number' ? data.amount_idr : null,
       promoCode: typeof data.promo_code === 'string' ? data.promo_code : null,
     };

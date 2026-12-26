@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { formatCheckoutPrice, type CheckoutCurrency } from '@/lib/checkout-format';
 import { getServiceInfo } from '@/lib/checkout-catalog';
-import { ANNUAL_DISCOUNT_PERCENT } from '@/lib/pricing';
+import { ANNUAL_DISCOUNT_PERCENT, isSuiteProduct } from '@/lib/pricing';
 import { validatePromoCode, type PromoQuote } from '@/lib/payment';
 
 export interface OrderSummaryProps {
@@ -243,7 +243,9 @@ export function OrderSummary({
         <p className="mt-3 text-xs text-white/60 leading-relaxed">
           {annual
             ? 'Billed annually — 12 months of access in one payment.'
-            : 'Billed monthly. You can cancel anytime from your dashboard.'}
+            : isSuiteProduct(productId)
+              ? 'One payment for one month. It does not renew by itself.'
+              : 'Billed monthly. You can cancel anytime from your dashboard.'}
         </p>
       )}
         </div>

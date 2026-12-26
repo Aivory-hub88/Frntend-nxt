@@ -5,7 +5,7 @@
  * what the customer saw before clicking through.
  */
 
-import { PRODUCT_IDS, TIER_IDS } from '@/lib/pricing';
+import { PRODUCT_IDS, SUITE_PRODUCTS, TIER_IDS } from '@/lib/pricing';
 
 export interface CheckoutServiceInfo {
   /** One-line explanation of what the service is / who it's for. */
@@ -107,6 +107,19 @@ const CHECKOUT_SERVICE_INFO: Record<string, CheckoutServiceInfo> = {
 // An annual plan includes exactly what its monthly plan does.
 CHECKOUT_SERVICE_INFO[PRODUCT_IDS.OPERATIONAL_ANNUAL] = CHECKOUT_SERVICE_INFO[PRODUCT_IDS.OPERATIONAL];
 CHECKOUT_SERVICE_INFO[PRODUCT_IDS.BUSINESS_ANNUAL] = CHECKOUT_SERVICE_INFO[PRODUCT_IDS.BUSINESS];
+
+for (const { id, people, storageGb } of SUITE_PRODUCTS) {
+  CHECKOUT_SERVICE_INFO[id] = {
+    description: 'Paper, Sheet, Calendar, and a PDF editor for your whole team, at one price.',
+    features: [
+      `Up to ${people} people, you included`,
+      `${storageGb} GB of storage, shared by the team`,
+      'Work on the same file at the same time',
+      'Import and export Excel, Word, and PDF files',
+      'You add your team in Suite after paying',
+    ],
+  };
+}
 
 /** Resolve service copy for a product id (handles `credits_<n>` packs too). */
 export function getServiceInfo(id: string): CheckoutServiceInfo | undefined {

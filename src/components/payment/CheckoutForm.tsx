@@ -46,6 +46,7 @@ import {
   BIN_LENGTH,
   type BinInfo,
 } from '@/lib/card-brand';
+import { SUITE_APP_URL, isSuiteProduct } from '@/lib/pricing';
 import { formatCheckoutPrice, type CheckoutCurrency } from '@/lib/checkout-format';
 import { RollButton } from '@/components/ui/RollButton';
 import TurnstileWidget from '@/components/payment/TurnstileWidget';
@@ -1660,17 +1661,22 @@ export function CheckoutForm({
               {isFree ? `${productName} · free with your promo code` : `${productName} · ${priceLabel} via ${channelLabel}`}
             </p>
             {currentUser?.email && (
-              <p className="mt-1 text-xs text-white/35">Signed in as {currentUser.email}</p>
+              <p className="mt-1 text-xs text-white/35">
+                {isSuiteProduct(productId)
+                  ? `Sign in to Suite as ${currentUser.email}, then add your team under Team & plan.`
+                  : `Signed in as ${currentUser.email}`}
+              </p>
             )}
             <button
               type="button"
               onClick={() => {
                 onComplete();
-                router.push('/dashboard');
+                if (isSuiteProduct(productId)) window.location.assign(SUITE_APP_URL);
+                else router.push('/dashboard');
               }}
               className={`${primaryBtn} mt-8 max-w-xs`}
             >
-              Go to Dashboard
+              {isSuiteProduct(productId) ? 'Open Aivory Suite' : 'Go to Dashboard'}
             </button>
           </div>
         )}

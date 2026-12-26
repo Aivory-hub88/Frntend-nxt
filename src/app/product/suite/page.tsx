@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { CategoryFeatureBlock } from '@/components/product/CategoryFeatureBlock';
+import { SuitePlans } from '@/components/product/SuitePlans';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import {
   CalendarMockup,
@@ -108,11 +109,13 @@ export default function ProductSuitePage() {
           visual={<PdfMockup />}
         />
 
+        <SuitePlans />
+
         <ProductClosingCTA
           title="Bring your next file to Aivory Suite"
-          subtitle="Sign in with your Aivory account and start with a spreadsheet, a document, or a template."
-          primaryCta={{ label: 'Open Aivory Suite', href: 'https://suite.aivory.uk/' }}
-          secondaryCta={{ label: 'Explore Aivory Mail', href: '/product/mail' }}
+          subtitle="Set up your team today, and start with a spreadsheet, a document, or a template."
+          primaryCta={{ label: 'Choose a plan', href: '#plans' }}
+          secondaryCta={{ label: 'Open Aivory Suite', href: 'https://suite.aivory.uk/' }}
         />
       </main>
       <Footer />
