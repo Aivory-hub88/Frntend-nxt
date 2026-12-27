@@ -11,6 +11,7 @@ const GROUPS: { title: string; products: Product[] }[] = [
     products: [
       { name: 'Suite', icon: '/app-icons/suite.webp?v=2', href: '/product/suite' },
       { name: 'Mail', icon: '/app-icons/mail.webp', href: '/product/mail' },
+      { name: 'Compass', icon: '/app-icons/compass.svg' },
       { name: 'Drive', icon: '/app-icons/drive.svg', href: '/product/suite#drive' },
       { name: 'Calendar', icon: '/app-icons/calendar.svg', href: '/product/suite#calendar' },
       { name: 'Sheet', icon: '/app-icons/sheet.svg', href: '/product/suite#sheet' },
@@ -36,7 +37,6 @@ const GROUPS: { title: string; products: Product[] }[] = [
       { name: 'Diagnostic', icon: '/app-icons/diagnostic.svg', href: '/product/strategy#analysis' },
       { name: 'Blueprint', icon: '/app-icons/blueprint.svg', href: '/product/strategy#blueprint' },
       { name: 'Roadmap', icon: '/app-icons/roadmap.svg', href: '/product/strategy#roadmap' },
-      { name: 'Compass', icon: '/app-icons/compass.svg' },
     ],
   },
 ];
