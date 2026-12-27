@@ -288,6 +288,57 @@ export function PaperMockup() {
   );
 }
 
+const DRIVE_ROWS = [
+  { name: 'Clients', icon: 'folder', when: '11 Jan' },
+  { name: 'Website photos', icon: 'folder', when: '8 Jan' },
+  { name: 'Quayside shoot.mp4', icon: 'video', size: '482 MB', when: '09:40' },
+  { name: 'Studio front.jpg', icon: 'image', size: '6.2 MB', when: '09:12' },
+  { name: 'Fern Clinic contract.pdf', icon: 'pdf', size: '340 KB', when: '12 Jan' },
+  { name: 'Booking proposal.docx', icon: 'word', size: '86 KB', when: '11 Jan' },
+  { name: 'Price list 2027.xlsx', icon: 'spreadsheet', size: '48 KB', when: '6 Jan' },
+];
+
+/** The file list of Drive: folders first, then files with their size and the time they changed. */
+export function DriveMockup() {
+  return (
+    <AppWindow
+      icon="/app-icons/drive.svg"
+      file="Drive"
+      label="Aivory Drive with two folders, a video, a photo, a contract, a document and a spreadsheet"
+      aside={
+        <span className="flex shrink-0 items-center gap-4 text-[13px]">
+          <span className={`hidden sm:inline ${MUTED}`}>New folder</span>
+          <span className="rounded-[9px] bg-[#0f172a] px-3.5 py-1.5 font-medium text-white">Upload</span>
+        </span>
+      }
+    >
+      <div className={`flex h-10 items-center gap-6 overflow-hidden whitespace-nowrap border-b px-5 text-[13px] md:px-6 ${LINE} ${MUTED}`}>
+        <span className="flex h-full items-center font-medium text-[#0f172a] shadow-[inset_0_-2px_0_#0f172a]">My Drive</span>
+        <span>Shared with me</span>
+        <span>Starred</span>
+        <span>Bin</span>
+      </div>
+      <ul className="m-0 list-none px-5 py-2 md:px-6">
+        {DRIVE_ROWS.map((r) => (
+          <li key={r.name} className="flex h-12 items-center gap-3 text-[13.5px]">
+            <img
+              src={r.icon === 'pdf' ? '/app-icons/pdf.svg' : `/app-icons/files/${r.icon}.svg`}
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0"
+            />
+            <span className="min-w-0 flex-1 truncate font-medium">{r.name}</span>
+            <span className={`w-16 shrink-0 text-right tabular-nums ${MUTED}`}>{r.size}</span>
+            <span className={`hidden w-14 shrink-0 text-right tabular-nums sm:block ${MUTED}`}>{r.when}</span>
+          </li>
+        ))}
+      </ul>
+      <p className={`border-t px-5 py-3.5 text-[13px] md:px-6 ${LINE} ${MUTED}`}>8.4 GB of 35 GB used by your team</p>
+    </AppWindow>
+  );
+}
+
 const DAYS = [
   { day: 'Mon', num: 11 },
   { day: 'Tue', num: 12 },

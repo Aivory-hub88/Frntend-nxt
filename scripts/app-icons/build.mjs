@@ -254,6 +254,10 @@ for (const [name, body, free] of bodies) {
   writeFileSync(join(outDir, `${name}.svg`), wrap(masked));
 }
 
+// Drawn by apps/web/scripts/drive-icon.mjs in aivory-suite; copied here as it is.
+const drive = readFileSync(join(here, 'drive-original.svg'), 'utf8');
+writeFileSync(join(outDir, 'drive.svg'), drive);
+
 for (const [name, svg] of Object.entries({ mail, suite })) {
   await sharp(Buffer.from(svg), { density: 144 }).resize(256, 256).webp({ quality: 94 }).toFile(join(outDir, `${name}.webp`));
 }

@@ -110,7 +110,7 @@ CHECKOUT_SERVICE_INFO[PRODUCT_IDS.BUSINESS_ANNUAL] = CHECKOUT_SERVICE_INFO[PRODU
 
 for (const { id, people, storageGb } of SUITE_PRODUCTS) {
   CHECKOUT_SERVICE_INFO[id] = {
-    description: 'Paper, Sheet, Calendar, and a PDF editor for your whole team, at one price.',
+    description: 'Sheet, Paper, Drive, Calendar, and a PDF editor for your whole team, at one price.',
     features: [
       `Up to ${people} people, you included`,
       `${storageGb} GB of storage, shared by the team`,

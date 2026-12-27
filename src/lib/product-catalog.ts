@@ -92,10 +92,11 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     eyebrow: '06 · Documents & Calendar',
     href: '/product/suite',
     summary:
-      'Spreadsheets, documents, a calendar, and a PDF editor in one browser app that opens the Excel, Word, and PDF files you already have.',
+      'Spreadsheets, documents, file storage, a calendar, and a PDF editor in one browser app that opens the Excel, Word, and PDF files you already have.',
     items: [
       { label: 'Aivory Sheet', href: '/product/suite#sheet' },
       { label: 'Aivory Paper', href: '/product/suite#paper' },
+      { label: 'Aivory Drive', href: '/product/suite#drive' },
       { label: 'Aivory Calendar', href: '/product/suite#calendar' },
       { label: 'PDF Editor', href: '/product/suite#pdf' },
     ],

@@ -107,6 +107,14 @@ a.tile:focus-visible {
   }
 }
 
+/* Small tablets: seven tiles still fit on one line. */
+@media (max-width: 880px) {
+  .hub {
+    --size: 90px;
+    --gap: 8px;
+  }
+}
+
 /* Phones: four tiles a line, centred, no fading edges. */
 @media (max-width: 760px) {
   .hub {

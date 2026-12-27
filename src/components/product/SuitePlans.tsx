@@ -14,7 +14,7 @@ export function SuitePlans() {
           One Price for the Whole Team
         </h2>
         <p className="mt-4 max-w-[58ch] text-[16px] font-light leading-[1.7] text-[#0f1f26]/70">
-          Every plan has Sheet, Paper, Calendar, and the PDF editor. Choose the size of your team, pay, and add people by
+          Every plan has Sheet, Paper, Drive, Calendar, and the PDF editor. Choose the size of your team, pay, and add people by
           their email address.
         </p>
 
