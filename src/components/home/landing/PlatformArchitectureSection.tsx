@@ -37,6 +37,7 @@ const MAIL_ACCESS = [
 const SUITE_POINTS = [
   { title: 'Sheet', body: 'Formulas, charts and pivot tables, with Excel files in and out' },
   { title: 'Paper', body: 'Proposals and procedures on your letterhead, exported to Word or PDF' },
+  { title: 'Drive', body: 'Photos, videos and client files in folders, with a preview and sharing' },
   { title: 'Calendar and PDF', body: 'Plan the week, and edit or sign a PDF without another app' },
 ];
 
@@ -71,7 +72,7 @@ export default function PlatformArchitectureSection() {
                 <img src="/app-icons/suite.webp?v=2" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
                 <span className={s.eyebrow}>Aivory Suite</span>
               </div>
-              <h3 className={s.highlightH3}>Spreadsheets, documents and a calendar in one place</h3>
+              <h3 className={s.highlightH3}>Spreadsheets, documents, files and a calendar in one place</h3>
               <p className={s.highlightSub}>
                 Open the Excel, Word and PDF files you already have, finish the work in your browser, and export them
                 again

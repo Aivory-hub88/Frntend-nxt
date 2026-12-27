@@ -11,6 +11,7 @@ const GROUPS: { title: string; products: Product[] }[] = [
     products: [
       { name: 'Suite', icon: '/app-icons/suite.webp?v=2', href: '/product/suite' },
       { name: 'Mail', icon: '/app-icons/mail.webp', href: '/product/mail' },
+      { name: 'Drive', icon: '/app-icons/drive.svg', href: '/product/suite#drive' },
       { name: 'Calendar', icon: '/app-icons/calendar.svg', href: '/product/suite#calendar' },
       { name: 'Sheet', icon: '/app-icons/sheet.svg', href: '/product/suite#sheet' },
       { name: 'Paper', icon: '/app-icons/paper.svg', href: '/product/suite#paper' },

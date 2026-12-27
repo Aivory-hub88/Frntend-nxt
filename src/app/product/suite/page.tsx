@@ -9,14 +9,15 @@ import { SuitePlans } from '@/components/product/SuitePlans';
 import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 import {
   CalendarMockup,
+  DriveMockup,
   PaperMockup,
   PdfMockup,
   SheetMockup,
 } from '@/components/product/SuiteMockups';
 
-const TITLE = 'Aivory Suite | Sheet, Paper, Calendar, and PDF';
+const TITLE = 'Aivory Suite | Sheet, Paper, Drive, Calendar, and PDF';
 const DESCRIPTION =
-  'Spreadsheets, documents, a calendar, and a PDF editor in one browser app. Open your Excel and Word files, keep working, and export them again.';
+  'Spreadsheets, documents, file storage, a calendar, and a PDF editor in one browser app. Open your Excel and Word files, keep working, and export them again.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,9 +39,9 @@ export default function ProductSuitePage() {
       <main className="flex-1 flex flex-col w-full">
         <HeroSection
           eyebrow="06 · Aivory Suite"
-          suiteLabel="Sheet, Paper, Calendar, PDF"
+          suiteLabel="Sheet, Paper, Drive, Calendar, PDF"
           compactTitle
-          title="Spreadsheets, Documents, and Calendar in One Place"
+          title="Spreadsheets, Documents, and Files in One Place"
           subtitle="Aivory Suite runs in your browser. Open the Excel, Word, and PDF files you already have, finish the work, and export them again."
           rightVisual={
             <img
@@ -83,6 +84,19 @@ export default function ProductSuitePage() {
         />
 
         <CategoryFeatureBlock
+          id="drive"
+          eyebrow="Aivory Drive"
+          title="One Place for Every File Your Team Uses"
+          description="Keep photos, videos, contracts, and client files next to the documents you write. Sort them into folders, look at them in your browser, and share them by email address."
+          bullets={[
+            'Any kind of file, up to 2 GB each',
+            'Look at images, videos, and PDFs without downloading them',
+            'Each file is encrypted with its own key, and the Bin keeps deleted files for 30 days',
+          ]}
+          visual={<DriveMockup />}
+        />
+
+        <CategoryFeatureBlock
           id="calendar"
           eyebrow="Aivory Calendar"
           title="Your Meetings and Bookings in One Week View"
@@ -92,6 +106,7 @@ export default function ProductSuitePage() {
             'Bookings from cal.aivory.uk in the same view',
             'Start meeting notes in Paper straight from an event',
           ]}
+          reverse
           visual={<CalendarMockup />}
         />
 
@@ -105,7 +120,6 @@ export default function ProductSuitePage() {
             'Merge, split, and rotate pages',
             'Protect a file with a password',
           ]}
-          reverse
           visual={<PdfMockup />}
         />
 
