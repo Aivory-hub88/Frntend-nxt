@@ -258,6 +258,10 @@ for (const [name, body, free] of bodies) {
 const drive = readFileSync(join(here, 'drive-original.svg'), 'utf8');
 writeFileSync(join(outDir, 'drive.svg'), drive);
 
+// Drawn by web/icons.mjs in AVRY-compass; copied here as it is.
+const compass = readFileSync(join(here, 'compass-original.svg'), 'utf8');
+writeFileSync(join(outDir, 'compass.svg'), compass);
+
 for (const [name, svg] of Object.entries({ mail, suite })) {
   await sharp(Buffer.from(svg), { density: 144 }).resize(256, 256).webp({ quality: 94 }).toFile(join(outDir, `${name}.webp`));
 }
