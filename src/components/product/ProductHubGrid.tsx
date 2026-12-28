@@ -41,8 +41,8 @@ const MORE = [
     eyebrow: 'Reports · By invitation',
     icon: '/app-icons/compass.svg?v=2',
     summary:
-      'Reports for a business without a data team, made from the shop database, sheets and files you already have.',
-    items: ['Never changes your shop database', 'Targets and what needs attention', 'One definition for each number', 'You decide who sees what'],
+      'Reports for any business without a data team, made from the databases, sheets and files you already have.',
+    items: ['Only reads your data, never changes it', 'Targets and what needs attention', 'One definition for each number', 'You decide who sees what'],
     href: '/contact',
     cta: 'Ask for access',
   },

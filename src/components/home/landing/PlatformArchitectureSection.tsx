@@ -54,7 +54,7 @@ const DRIVE_POINTS = [
 
 // Compass is opened for each company by invitation. Questions in plain language are not built.
 const COMPASS_POINTS = [
-  { title: 'Your own data', body: 'Reads your shop database without changing it, together with a sheet or a CSV file' },
+  { title: 'Your own data', body: 'Connect your sales database, an Aivory Sheet or a CSV file. Compass only reads them' },
   { title: 'One meaning per number', body: 'Revenue and the other measures are defined once, so no report counts twice' },
   { title: 'What needs attention', body: 'A missed target, unpaid orders, or a city where sales dropped' },
   { title: 'You decide who sees what', body: 'Hide figures such as expenses from the people who should not see them' },
@@ -255,7 +255,7 @@ export default function PlatformArchitectureSection() {
                       <span className={s.eyebrow}>Aivory Compass</span>
                     </div>
                     <h3 className={s.highlightH3}>See how your business is doing, without a data team</h3>
-                    <p className={s.highlightSub}>Compass turns the orders, payments and targets you already have into reports you can read in a minute</p>
+                    <p className={s.highlightSub}>Compass turns the sales, payments, expenses and targets you already have into reports you can read in a minute</p>
                     <dl className={s.mailPoints}>
                       {COMPASS_POINTS.map((point) => (
                         <div key={point.title}>
