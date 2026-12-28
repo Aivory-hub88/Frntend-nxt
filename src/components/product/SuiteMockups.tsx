@@ -302,7 +302,7 @@ const DRIVE_ROWS = [
 export function DriveMockup() {
   return (
     <AppWindow
-      icon="/app-icons/drive.svg"
+      icon="/app-icons/drive.svg?v=2"
       file="Drive"
       label="Aivory Drive with two folders, a video, a photo, a contract, a document and a spreadsheet"
       aside={
