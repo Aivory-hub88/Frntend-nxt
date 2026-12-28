@@ -1497,6 +1497,8 @@ body,
   background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='30' r='1.5' fill='black' opacity='0.4'/%3E%3Ccircle cx='80' cy='15' r='1' fill='black' opacity='0.25'/%3E%3Ccircle cx='150' cy='40' r='2' fill='black' opacity='0.5'/%3E%3Ccircle cx='45' cy='90' r='1.5' fill='black' opacity='0.3'/%3E%3Ccircle cx='110' cy='80' r='1' fill='black' opacity='0.2'/%3E%3Ccircle cx='180' cy='110' r='2' fill='black' opacity='0.4'/%3E%3Ccircle cx='30' cy='160' r='1.5' fill='black' opacity='0.3'/%3E%3Ccircle cx='90' cy='140' r='1' fill='black' opacity='0.25'/%3E%3Ccircle cx='160' cy='180' r='2' fill='black' opacity='0.5'/%3E%3Ccircle cx='130' cy='20' r='1' fill='black' opacity='0.2'/%3E%3Ccircle cx='70' cy='180' r='1.5' fill='black' opacity='0.4'/%3E%3Ccircle cx='190' cy='40' r='1' fill='black' opacity='0.25'/%3E%3C/svg%3E");
   background-size: 200px 200px;
   animation: particle-wavy 20s linear infinite;
+  /* Invisible until hover: running it then only repaints the page. */
+  animation-play-state: paused;
   mask-image: radial-gradient(600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), black, transparent 50%);
   -webkit-mask-image: radial-gradient(600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), black, transparent 50%);
   z-index: 0;
@@ -1508,6 +1510,7 @@ body,
 
 .spotlight-section:hover::after {
   opacity: 1;
+  animation-play-state: running;
 }
 
 @keyframes loader-wave {

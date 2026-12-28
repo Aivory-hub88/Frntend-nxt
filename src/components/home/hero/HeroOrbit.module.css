@@ -33,7 +33,7 @@
     radial-gradient(ellipse 78% 42% at 50% 52%, rgba(92, 134, 214, 0.22), transparent 72%),
     radial-gradient(ellipse 54% 30% at 24% 56%, rgba(132, 118, 212, 0.16), transparent 70%),
     radial-gradient(ellipse 50% 28% at 78% 44%, rgba(86, 168, 208, 0.16), transparent 70%),
-    url('/landing/hero-nordic-horizon.jpg') center center / cover no-repeat,
+    url('/landing/hero-nordic-horizon.webp') center center / cover no-repeat,
     #fff;
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65);
 }

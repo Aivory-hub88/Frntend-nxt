@@ -214,12 +214,12 @@ export function GrainPlanCard({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-10 -z-20 scale-110 bg-cover bg-center blur-[80px] saturate-[0.45] brightness-[1.18]"
-          style={{ backgroundImage: "url('/images/hero-new/hero-surreal-bg-v2.webp')" }}
+          className="pointer-events-none absolute -inset-10 -z-20 scale-110 bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/hero-new/hero-surreal-soft.webp')" }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-[56px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.78)]"
+          className="pointer-events-none absolute inset-0 -z-10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.78)]"
           style={{ background: CARD_MIST }}
         />
         <div className="relative z-10 h-[270px]">
