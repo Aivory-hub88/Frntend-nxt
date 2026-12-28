@@ -4,13 +4,14 @@ import h from './productHub.module.css';
 // Icons are built by scripts/app-icons/build.mjs.
 type Product = { name: string; icon: string; href?: string };
 
-// Only products people can use today. CRM has no public page yet, so it has no link.
+// Only products people can use today. CRM and Compass have no public page yet, so they have no link.
 const GROUPS: { title: string; products: Product[] }[] = [
   {
     title: 'Everyday work',
     products: [
       { name: 'Suite', icon: '/app-icons/suite.webp?v=2', href: '/product/suite' },
       { name: 'Mail', icon: '/app-icons/mail.webp', href: '/product/mail' },
+      { name: 'Compass', icon: '/app-icons/compass.svg' },
       { name: 'Drive', icon: '/app-icons/drive.svg', href: '/product/suite#drive' },
       { name: 'Calendar', icon: '/app-icons/calendar.svg', href: '/product/suite#calendar' },
       { name: 'Sheet', icon: '/app-icons/sheet.svg', href: '/product/suite#sheet' },

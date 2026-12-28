@@ -5,8 +5,9 @@
 }
 
 .hub {
-  --size: 142px;
-  --gap: 20px;
+  /* Eight tiles have to fit in the 1120px of the page. */
+  --size: 124px;
+  --gap: 18px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -107,7 +108,7 @@ a.tile:focus-visible {
   }
 }
 
-/* Small tablets: seven tiles still fit on one line. */
+/* Small tablets: eight tiles still fit on one line. */
 @media (max-width: 880px) {
   .hub {
     --size: 90px;
