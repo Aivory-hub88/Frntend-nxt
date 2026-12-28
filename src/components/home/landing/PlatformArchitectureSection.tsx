@@ -39,7 +39,8 @@ const SUITE_POINTS = [
   { title: 'Sheet', body: 'Formulas, charts and pivot tables, with Excel files in and out' },
   { title: 'Paper', body: 'Proposals and procedures on your letterhead, exported to Word or PDF' },
   { title: 'Drive', body: 'Photos, videos and client files in folders, with a preview and sharing' },
-  { title: 'Calendar and PDF', body: 'Plan the week, and edit or sign a PDF without another app' },
+  { title: 'Calendar', body: 'Your week with guests, location and meeting link, bookings from cal.aivory.uk beside your own events, and meeting notes started from an event' },
+  { title: 'PDF', body: 'Edit or sign a PDF without another app' },
 ];
 
 // Drive files are encrypted with a key each, which the server holds. Only File Transfer keeps the key
