@@ -45,7 +45,7 @@ export default function ProductSuitePage() {
           subtitle="Aivory Suite runs in your browser. Open the Excel, Word, and PDF files you already have, finish the work, and export them again."
           rightVisual={
             <img
-              src="/app-icons/suite.webp?v=2"
+              src="/app-icons/suite.webp?v=3"
               alt="Aivory Suite"
               width={180}
               height={180}
