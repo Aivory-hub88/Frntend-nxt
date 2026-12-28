@@ -24,8 +24,7 @@ export default function ProductInstitutePage() {
       <Navbar />
       <main className="flex-1 flex flex-col w-full">
         <HeroSection
-          eyebrow="08 · Aivory Institute"
-          suiteLabel="Corporate Training"
+          wordmark={{ src: '/wordmarks/institute.svg', alt: 'Aivory Institute', width: 249, height: 18 }}
           title="Make AI Make Sense"
           subtitle="Hands-on AI training built around what each team actually does. One class, one team, one use case"
         />
