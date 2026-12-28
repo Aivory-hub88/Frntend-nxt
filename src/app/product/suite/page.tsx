@@ -92,6 +92,7 @@ export default function ProductSuitePage() {
             'Any kind of file, up to 2 GB each',
             'Look at images, videos, and PDFs without downloading them',
             'Each file is encrypted with its own key, and the Bin keeps deleted files for 30 days',
+            'Send large files by link with File Transfer, encrypted before they leave your browser',
           ]}
           visual={<DriveMockup />}
         />

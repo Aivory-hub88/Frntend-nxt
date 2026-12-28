@@ -22,6 +22,35 @@ const APP_ICONS: Partial<Record<ProductCategory['id'], string>> = {
   suite: '/app-icons/suite.webp?v=3',
 };
 
+// Shown here only: they have no page of their own, so they stay out of the menus.
+const MORE = [
+  {
+    id: 'drive',
+    title: 'Aivory Drive',
+    eyebrow: 'Files · Part of Suite',
+    icon: '/app-icons/drive.svg?v=2',
+    summary:
+      'Keep every file your team uses in one place, with each file encrypted by its own key, and send large files by a link that Aivory cannot open.',
+    items: ['Files up to 2 GB each', 'Preview in your browser', 'Share by email address', 'File Transfer by link'],
+    href: '/product/suite#drive',
+    cta: 'Explore Aivory Drive',
+  },
+  {
+    id: 'compass',
+    title: 'Aivory Compass',
+    eyebrow: 'Reports · By invitation',
+    icon: '/app-icons/compass.svg?v=2',
+    summary:
+      'Reports for a business without a data team, made from the shop database, sheets and files you already have.',
+    items: ['Never changes your shop database', 'Targets and what needs attention', 'One definition for each number', 'You decide who sees what'],
+    href: '/contact',
+    cta: 'Ask for access',
+  },
+];
+
+const CARD =
+  'group relative flex flex-col justify-between rounded-[26px] p-8 ring-1 ring-white/85 transition-transform duration-300 hover:-translate-y-0.5';
+
 export function ProductHubGrid() {
   return (
     <section
@@ -39,7 +68,7 @@ export function ProductHubGrid() {
               key={category.id}
               tint={0.76}
               blur={12}
-              className="group relative flex flex-col justify-between last:lg:col-span-2 rounded-[26px] p-8 ring-1 ring-white/85 transition-transform duration-300 hover:-translate-y-0.5"
+              className={CARD}
             >
               <div>
                 <div className="flex items-center gap-3.5">
@@ -99,6 +128,29 @@ export function ProductHubGrid() {
                 <LandingCta href={category.href}>
                   {`Explore ${category.title}`}
                 </LandingCta>
+              </div>
+            </GlassCard>
+          ))}
+          {MORE.map((product) => (
+            <GlassCard key={product.id} id={product.id} tint={0.76} blur={12} className={`${CARD} last:lg:col-span-3`}>
+              <div>
+                <div className="flex items-center gap-3.5">
+                  <img src={product.icon} alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
+                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0f1f26]/60">{product.eyebrow}</p>
+                </div>
+                <h2 className="mt-5 text-[26px] font-light tracking-[-0.025em] text-[#0f1f26]">{product.title}</h2>
+                <p className="mt-3 text-[15px] font-light leading-[1.65] text-[#0f1f26]/70">{product.summary}</p>
+                <ul className="mt-6 flex flex-col gap-2 border-t border-black/[0.07] pt-5 list-none p-0">
+                  {product.items.map((item) => (
+                    <li key={item} className="inline-flex items-center gap-2.5 text-[14px] text-[#0f1f26]/80">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#3a63ff]/60" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-8 pt-2">
+                <LandingCta href={product.href}>{product.cta}</LandingCta>
               </div>
             </GlassCard>
           ))}
