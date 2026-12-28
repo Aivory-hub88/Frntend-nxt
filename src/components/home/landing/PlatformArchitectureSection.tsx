@@ -89,7 +89,7 @@ export default function PlatformArchitectureSection() {
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <img src="/app-icons/suite.webp?v=3" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
-                <span className={s.eyebrow}>Aivory Suite</span>
+                <img src="/wordmarks/suite.svg" alt="Aivory Suite" width={206} height={18} className="h-auto max-w-[60%]" />
               </div>
               <h3 className={s.highlightH3}>Spreadsheets, documents, files and a calendar in one place</h3>
               <p className={s.highlightSub}>
@@ -130,7 +130,7 @@ export default function PlatformArchitectureSection() {
                   height={44}
                   className="w-11 h-11 rounded-[14px] shadow-sm object-contain shrink-0"
                 />
-                <span className={s.eyebrow}>Aivory Mail</span>
+                <img src="/wordmarks/mail.svg" alt="Aivory Mail" width={207} height={18} className="h-auto max-w-[60%]" />
               </div>
               <h3 className={s.highlightH3}>Private business email, ready for the agentic era</h3>
               <p className={s.highlightSub}>
@@ -220,7 +220,7 @@ export default function PlatformArchitectureSection() {
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-3">
                       <img src="/app-icons/drive.svg?v=2" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
-                      <span className={s.eyebrow}>Aivory Drive</span>
+                      <img src="/wordmarks/drive.svg" alt="Aivory Drive" width={207} height={18} className="h-auto max-w-[60%]" />
                     </div>
                     <h3 className={s.highlightH3}>Your team’s files, and a safe way to send them</h3>
                     <p className={s.highlightSub}>Keep photos, videos, contracts and client files next to the documents you write. Drive comes with every Suite plan</p>
@@ -252,7 +252,7 @@ export default function PlatformArchitectureSection() {
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-3">
                       <img src="/app-icons/compass.svg?v=2" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
-                      <span className={s.eyebrow}>Aivory Compass</span>
+                      <img src="/wordmarks/compass.svg" alt="Aivory Compass" width={265} height={22} className="h-auto max-w-[60%]" />
                     </div>
                     <h3 className={s.highlightH3}>See how your business is doing, without a data team</h3>
                     <p className={s.highlightSub}>Compass turns the sales, payments, expenses and targets you already have into reports you can read in a minute</p>
