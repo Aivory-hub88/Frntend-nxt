@@ -340,8 +340,7 @@
   inset: -96px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 48% / cover no-repeat;
-  filter: blur(80px) saturate(0.45) brightness(1.18);
+  background: url('/images/hero-new/hero-surreal-soft.webp') 50% 48% / cover no-repeat;
   transform: scale(1.12);
 }
 
@@ -1501,8 +1500,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 45% / cover no-repeat;
-  filter: blur(80px) saturate(0.45) brightness(1.18);
+  background: url('/images/hero-new/hero-surreal-soft.webp') 50% 45% / cover no-repeat;
   transform: scale(1.06);
 }
 
@@ -1751,8 +1749,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
-  filter: blur(80px) saturate(0.45) brightness(1.18);
+  background: url('/images/hero-new/hero-surreal-soft.webp') 50% 50% / cover no-repeat;
   transform: scale(1.06);
 }
 
@@ -2267,8 +2264,7 @@
   inset: -72px;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/hero-new/hero-surreal-bg-v2.webp') 50% 50% / cover no-repeat;
-  filter: blur(80px) saturate(0.45) brightness(1.18);
+  background: url('/images/hero-new/hero-surreal-soft.webp') 50% 50% / cover no-repeat;
   transform: scale(1.06);
 }
 
@@ -2947,10 +2943,9 @@
   content: '';
   position: absolute;
   inset: -72px;
-  background-image: url('/images/hero-new/hero-surreal-bg-v2.webp');
+  background-image: url('/images/hero-new/hero-surreal-soft.webp');
   background-size: cover;
   background-position: 50% 42%;
-  filter: blur(52px) saturate(0.45) brightness(1.18);
   transform: scale(1.08);
   z-index: 0;
 }
