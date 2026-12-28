@@ -19,8 +19,7 @@ export default function ProductTechLabPage() {
       <Navbar />
       <main className="flex-1 flex flex-col w-full">
         <HeroSection
-          eyebrow="07 · Aivory Tech Lab"
-          suiteLabel="Services & Advisory"
+          wordmark={{ src: '/wordmarks/tech-lab.svg', alt: 'Aivory Tech Lab', width: 257, height: 18 }}
           title="Built With You. Not Just For You."
           subtitle="For work that requires more than a platform — strategy, custom AI engineering, corporate training, and enterprise advisory in close collaboration with your team."
         />

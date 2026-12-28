@@ -62,6 +62,7 @@ const WORDMARKS: Record<string, [file: string, width: number, height: number]> =
   drive: ['drive', 344.4, 29.72],
   compass: ['compass', 441.6, 37.4],
   institute: ['institute', 415.4, 29.72],
+  'tech-lab': ['tech-lab', 423.8, 29.72],
 };
 
 function Title({ id, title }: { id: string; title: string }) {
