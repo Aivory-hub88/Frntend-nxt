@@ -57,9 +57,9 @@ export default function ProductWorkspacePage() {
                 <GrainBanner
                   staticOnly
                   palette={PALETTES.iris}
-                  lockup="/landing/brand/workspace-lockup.webp"
-                  lockupWidth={42.4}
-                  lockupRatio={1018 / 123}
+                  lockup="/landing/brand/workspace-lockup.svg"
+                  lockupWidth={46}
+                  lockupRatio={483 / 45.4}
                   copy={
                     <>
                       Where teams and AI

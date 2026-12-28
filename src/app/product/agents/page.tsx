@@ -89,9 +89,9 @@ export default function ProductAgentsPage() {
               <GrainBanner
                 staticOnly
                 palette={PALETTES.ember}
-                lockup="/landing/brand/cervo-lockup.svg"
-                lockupWidth={38.5}
-                lockupRatio={664 / 78}
+                lockup="/landing/brand/cervo-lockup.svg?v=2"
+                lockupWidth={41.4}
+                lockupRatio={360.2 / 40.4}
                 copy={
                   <>
                     A team of AI agents,
