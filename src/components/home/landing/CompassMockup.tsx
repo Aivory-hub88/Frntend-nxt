@@ -9,7 +9,7 @@ export default function CompassMockup() {
       className="rounded-[22px] bg-white p-5 text-[#0f172a] shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)] ring-1 ring-black/5"
     >
       <p className="text-[12px] text-[#64748b]">Revenue, last 7 days (sample)</p>
-      <p className="mt-1 text-[28px] font-semibold tracking-[-0.02em]">Rp84,2 jt</p>
+      <p className="mt-1 text-[28px] font-semibold tracking-[-0.02em]">$5,240</p>
       <p className="text-[13px] text-[#475569]">12% more than the 7 days before</p>
       <div className="mt-4 flex h-[86px] items-end gap-2">
         {DAYS.map((h, i) => (

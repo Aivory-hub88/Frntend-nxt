@@ -51,6 +51,39 @@ const MORE = [
 const CARD =
   'group relative flex flex-col justify-between rounded-[26px] p-8 ring-1 ring-white/85 transition-transform duration-300 hover:-translate-y-0.5';
 
+// Products with a drawn name show it as their title; the rest are set in type. The pictures are in
+// public/wordmarks, each the Aivory wordmark followed by the product's name. Sizes are in the
+// drawing's own units, and every mark is shrunk by the same factor so the letters stay one height.
+const WORDMARKS: Record<string, [file: string, width: number, height: number]> = {
+  agents: ['cervo', 360.2, 40.4],
+  workspace: ['workspace', 483, 45.4],
+  mail: ['mail', 345.2, 29.72],
+  suite: ['suite', 343.6, 29.72],
+  drive: ['drive', 344.4, 29.72],
+  compass: ['compass', 441.6, 37.4],
+};
+
+function Title({ id, title }: { id: string; title: string }) {
+  const mark = WORDMARKS[id];
+  return (
+    <h2 className="mt-5 text-[26px] font-light tracking-[-0.025em] text-[#0f1f26]">
+      {mark ? (
+        <img
+          src={`/wordmarks/${mark[0]}.svg`}
+          alt={title}
+          width={mark[1]}
+          height={mark[2]}
+          className="my-1.5 h-auto"
+          // 483 units is the longest name, Workspace; it fills a narrow card exactly.
+          style={{ width: `min(${mark[1] * 0.56}px, ${(mark[1] / 483) * 100}%)` }}
+        />
+      ) : (
+        title
+      )}
+    </h2>
+  );
+}
+
 export function ProductHubGrid() {
   return (
     <section
@@ -91,9 +124,7 @@ export function ProductHubGrid() {
                   </p>
                 </div>
 
-                <h2 className="mt-5 text-[26px] font-light tracking-[-0.025em] text-[#0f1f26]">
-                  {category.title}
-                </h2>
+                <Title id={category.id} title={category.title} />
                 <p className="mt-3 text-[15px] font-light leading-[1.65] text-[#0f1f26]/70">
                   {category.summary}
                 </p>
@@ -138,7 +169,7 @@ export function ProductHubGrid() {
                   <img src={product.icon} alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0f1f26]/60">{product.eyebrow}</p>
                 </div>
-                <h2 className="mt-5 text-[26px] font-light tracking-[-0.025em] text-[#0f1f26]">{product.title}</h2>
+                <Title id={product.id} title={product.title} />
                 <p className="mt-3 text-[15px] font-light leading-[1.65] text-[#0f1f26]/70">{product.summary}</p>
                 <ul className="mt-6 flex flex-col gap-2 border-t border-black/[0.07] pt-5 list-none p-0">
                   {product.items.map((item) => (
