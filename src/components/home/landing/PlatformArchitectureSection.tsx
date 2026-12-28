@@ -4,7 +4,8 @@ import AeGlyph from './AeGlyph';
 import ProductHub from './ProductHub';
 import Tabs from './Tabs';
 import LandingCta from './LandingCta';
-import { SheetMockup } from '@/components/product/SuiteMockups';
+import { DriveMockup, SheetMockup } from '@/components/product/SuiteMockups';
+import CompassMockup from './CompassMockup';
 
 // Checked against the live Aivory Mail MCP server: one mailbox per token, instant revoke,
 // and agent sends that wait for the mailbox owner.
@@ -38,10 +39,28 @@ const SUITE_POINTS = [
   { title: 'Sheet', body: 'Formulas, charts and pivot tables, with Excel files in and out' },
   { title: 'Paper', body: 'Proposals and procedures on your letterhead, exported to Word or PDF' },
   { title: 'Drive', body: 'Photos, videos and client files in folders, with a preview and sharing' },
-  { title: 'Calendar and PDF', body: 'Plan the week, and edit or sign a PDF without another app' },
+  { title: 'Calendar', body: 'Your week with guests, location and meeting link, bookings from cal.aivory.uk beside your own events, and meeting notes started from an event' },
+  { title: 'PDF', body: 'Edit or sign a PDF without another app' },
 ];
 
-// Section 3 — Platform: every Aivory product, then a closer look at Suite and Mail.
+// Drive files are encrypted with a key each, which the server holds. Only File Transfer keeps the key
+// out of Aivory's reach, so never say Aivory cannot open ordinary Drive files.
+const DRIVE_POINTS = [
+  { title: 'Every kind of file', body: 'Up to 2 GB each, in folders, with images, videos and PDFs opening in your browser' },
+  { title: 'A key for each file', body: 'Files are encrypted one by one, and the Bin keeps what you delete for 30 days' },
+  { title: 'Share with your team', body: 'Give a file to the people you name by their email address' },
+  { title: 'File Transfer', body: 'Send large files by link. They are encrypted before they leave your browser, so Aivory cannot open them' },
+];
+
+// Compass is opened for each company by invitation. Questions in plain language are not built.
+const COMPASS_POINTS = [
+  { title: 'Your own data', body: 'Reads your shop database without changing it, together with a sheet or a CSV file' },
+  { title: 'One meaning per number', body: 'Revenue and the other measures are defined once, so no report counts twice' },
+  { title: 'What needs attention', body: 'A missed target, unpaid orders, or a city where sales dropped' },
+  { title: 'You decide who sees what', body: 'Hide figures such as expenses from the people who should not see them' },
+];
+
+// Section 3 — Platform: every Aivory product, then a closer look at Suite, Mail, Drive and Compass.
 // The workflow builder and Workspace demos live on their own product pages.
 export default function PlatformArchitectureSection() {
   return (
@@ -190,6 +209,70 @@ export default function PlatformArchitectureSection() {
             </dl>
           </div>
         </article>
+            ),
+          },
+          {
+            id: 'drive-stage',
+            tab: 'Aivory Drive',
+            panel: (
+              <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
+                <div className={s.inboxSplit}>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center gap-3">
+                      <img src="/app-icons/drive.svg?v=2" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
+                      <span className={s.eyebrow}>Aivory Drive</span>
+                    </div>
+                    <h3 className={s.highlightH3}>Your team’s files, and a safe way to send them</h3>
+                    <p className={s.highlightSub}>Keep photos, videos, contracts and client files next to the documents you write. Drive comes with every Suite plan</p>
+                    <dl className={s.mailPoints}>
+                      {DRIVE_POINTS.map((point) => (
+                        <div key={point.title}>
+                          <dt>{point.title}</dt>
+                          <dd>{point.body}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className={s.row}>
+                      <LandingCta href="/product/suite#drive">Explore Aivory Drive</LandingCta>
+                    </div>
+                  </div>
+                  <div className="min-w-0 self-center">
+                    <DriveMockup />
+                  </div>
+                </div>
+              </article>
+            ),
+          },
+          {
+            id: 'compass-stage',
+            tab: 'Aivory Compass',
+            panel: (
+              <article className={`${s.hwCard} ${s.hwCardTight}`} data-ae="teal">
+                <div className={s.inboxSplit}>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center gap-3">
+                      <img src="/app-icons/compass.svg?v=2" alt="" width={44} height={44} className="w-11 h-11 object-contain shrink-0" />
+                      <span className={s.eyebrow}>Aivory Compass</span>
+                    </div>
+                    <h3 className={s.highlightH3}>See how your business is doing, without a data team</h3>
+                    <p className={s.highlightSub}>Compass turns the orders, payments and targets you already have into reports you can read in a minute</p>
+                    <dl className={s.mailPoints}>
+                      {COMPASS_POINTS.map((point) => (
+                        <div key={point.title}>
+                          <dt>{point.title}</dt>
+                          <dd>{point.body}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className={s.row}>
+                      <LandingCta href="/contact">Ask for access</LandingCta>
+                    </div>
+                  </div>
+                  <div className="min-w-0 self-center">
+                    <CompassMockup />
+                  </div>
+                </div>
+              </article>
             ),
           },
           ]}
