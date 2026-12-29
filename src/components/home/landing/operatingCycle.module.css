@@ -78,8 +78,9 @@
   flex: none;
   font-size: 44px;
   line-height: 1;
-  font-weight: 300;
-  letter-spacing: -0.04em;
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .score em {

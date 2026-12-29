@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Manrope, Doto, Literata } from 'next/font/google';
+import { Doto, Literata } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import {
   AIVORY_UK_URL,
@@ -14,10 +15,34 @@ import ConsentedAnalytics from '@/components/consent/ConsentedAnalytics';
 import CookieConsentBar from '@/components/consent/CookieConsentBar';
 import CanaryLink from '@/components/security/CanaryLink';
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
+// Aivory Sans (OFL, see fonts/aivory-sans/OFL.txt). No preload: with 20 files the
+// browser should fetch only the weights a page actually uses.
+const aivorySans = localFont({
+  src: [
+    { path: './fonts/aivory-sans/AivorySans-Thin.woff2', weight: '100', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-ThinItalic.woff2', weight: '100', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-UltraLight.woff2', weight: '200', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-UltraLightItalic.woff2', weight: '200', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-Light.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-LightItalic.woff2', weight: '300', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-Regular.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-Italic.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-Medium.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-MediumItalic.woff2', weight: '500', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-Semibold.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-SemiboldItalic.woff2', weight: '600', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-Bold.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-BoldItalic.woff2', weight: '700', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-ExtraBold.woff2', weight: '800', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-ExtraBoldItalic.woff2', weight: '800', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-Black.woff2', weight: '900', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-BlackItalic.woff2', weight: '900', style: 'italic' },
+    { path: './fonts/aivory-sans/AivorySans-ExtraBlack.woff2', weight: '950', style: 'normal' },
+    { path: './fonts/aivory-sans/AivorySans-ExtraBlackItalic.woff2', weight: '950', style: 'italic' },
+  ],
+  variable: '--font-aivory',
   display: 'swap',
+  preload: false,
 });
 
 const doto = Doto({
@@ -109,7 +134,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${doto.variable} ${literata.variable} antialiased scroll-smooth`}>
+    <html lang="en" className={`${aivorySans.variable} ${doto.variable} ${literata.variable} antialiased scroll-smooth`}>
       <head>
         <link rel="preload" as="image" href="/aivory-wordmark.svg" fetchPriority="high" />
       </head>

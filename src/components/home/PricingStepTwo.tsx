@@ -208,7 +208,7 @@ export default function PricingStepTwo({ currency, variant = 'default', compact 
           <p className="mb-3 text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.16em] text-[#6e6e73]">
             <span className="text-[#111214]">01</span> &middot; Operating Plan
           </p>
-          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] ${landing ? 'font-light tracking-[-0.03em]' : 'font-normal tracking-tight'} mb-6`}>Pick how big you run it</h2>
+          <h2 className={`text-[35px] sm:text-[37px] md:text-[37px] lg:text-[43px] text-[#111214] font-semibold tracking-[-0.02em] mb-6`}>Pick how big you run it</h2>
         </div>
 
         {/* Billing period: the same control as the currency choice above. */}
