@@ -6,20 +6,22 @@ import styles from './HeroOrbit.module.css';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { trackEvent } from '@/lib/analytics';
 
-/** Examples that follow the headline: find the bottleneck in any team, then fix it with approval.
+/** Examples that follow the headline: one each for CRM, email, documents, workflows and diagnosis.
  *  They type themselves into the empty field. No full stops, no "now" or "today". */
 const EXAMPLES = {
   en: [
-    'Find where our sales pipeline is slowing down',
-    'Show what is delaying approvals across finance and operations',
-    'Identify the bottleneck in our customer onboarding',
-    'Turn the fix into a workflow and ask me to approve it',
+    'Find the deals that went quiet and draft follow-ups',
+    'Sort my inbox and draft replies for me to approve',
+    'Turn this week\'s sales numbers into a report',
+    'When a new lead comes in, add it to CRM and notify sales',
+    'Find what is slowing down our customer onboarding',
   ],
   id: [
-    'Find where our sales pipeline is slowing down',
-    'Show what is delaying approvals across finance and operations',
-    'Identify the bottleneck in our customer onboarding',
-    'Turn the fix into a workflow and ask me to approve it',
+    'Find the deals that went quiet and draft follow-ups',
+    'Sort my inbox and draft replies for me to approve',
+    'Turn this week\'s sales numbers into a report',
+    'When a new lead comes in, add it to CRM and notify sales',
+    'Find what is slowing down our customer onboarding',
   ],
 };
 
