@@ -3,6 +3,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ─── Global Font ─── */
+/* Components across the site read --font-manrope; it now points at Aivory Sans. */
+html {
+  --font-manrope: var(--font-aivory);
+}
+
 html,
 body,
 * {
