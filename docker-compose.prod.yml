@@ -8,7 +8,7 @@ services:
       - aivory-network
     environment:
       - POSTGRES_USER=aivory
-      - POSTGRES_PASSWORD=AivoryApp2026!@#123
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       - POSTGRES_DB=aivory
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -19,7 +19,9 @@ services:
       retries: 5
       start_period: 30s
     ports:
-      - "5432:5432"
+      # Loopback only: containers reach Postgres over the compose network;
+      # this mapping is for processes on the host itself.
+      - "127.0.0.1:5432:5432"
 
   # ── Traefik ────────────────────────────────────────────────────────────────
   traefik:
@@ -210,7 +212,7 @@ services:
       - VPS_PANEL_API_TOKEN=${VPS_PANEL_API_TOKEN}
       - BLOG_SERVICE_URL=http://avry-blog:8089
       - CAREERS_SERVICE_URL=http://avry-careers:8090
-      - SETUP_SECRET=${INTERNAL_TOKEN:-aivory-internal-2026}
+      - SETUP_SECRET=${INTERNAL_TOKEN:?set INTERNAL_TOKEN in .env}
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=aivory-network"
