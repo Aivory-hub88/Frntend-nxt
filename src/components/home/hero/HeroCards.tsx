@@ -238,13 +238,13 @@ export const HERO_CARDS: CardDef[] = [
   {
     id: 'automate',
     href: '/product/workflow#builder',
-    title: 'Describe a workflow. Deploy it to n8n.',
+    title: 'Plain language to automation',
     support: 'Review it, test it, approve it. Edit it in n8n anytime.',
     classes: ['ui', 'uiLight'],
     body: () => (
       <>
         <UiWorkflow />
-        {uiCap('Describe a workflow. Deploy it to n8n.')}
+        {uiCap('Plain language to automation')}
       </>
     ),
   },

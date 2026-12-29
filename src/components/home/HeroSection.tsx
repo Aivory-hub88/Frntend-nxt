@@ -21,19 +21,13 @@ const HERO_NOTE_ICONS = [
 
 const COPY = {
   en: {
-    eyebrow: 'Make AI make sense',
-    title: 'Run your business on one platform with privacy and control',
-    subhead:
-      'Email, documents, CRM and AI agents in one place. Agents do the work, and you decide what needs your approval',
+    title: ['One platform to run your business', 'with privacy and control'],
     primary: 'Book a demo',
     secondary: 'Check my business',
     note: 'Connects to 100+ apps',
   },
   id: {
-    eyebrow: 'Make AI make sense',
-    title: 'Run your business on one platform with privacy and control',
-    subhead:
-      'Email, documents, CRM and AI agents in one place. Agents do the work, and you decide what needs your approval',
+    title: ['One platform to run your business', 'with privacy and control'],
     primary: 'Book a demo',
     secondary: 'Check my business',
     note: 'Connects to 100+ apps',
@@ -79,14 +73,11 @@ export default function HeroSection() {
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>{copy.eyebrow}</p>
             <h1 className={styles.h}>
               <span className="sr-only">Aivory: </span>
-              {copy.title}
+              <span className={styles.hLine}>{copy.title[0]}</span>{' '}
+              <span className={styles.hLine}>{copy.title[1]}</span>
             </h1>
-            <p className={styles.sub}>
-              {copy.subhead}
-            </p>
             {/* The colour lives only inside the prompt card and the buttons. */}
             <div className={styles.stage}>
               <HeroBlob />
