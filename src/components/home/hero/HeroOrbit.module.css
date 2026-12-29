@@ -28,8 +28,8 @@
       rgba(56, 82, 134, 0.24) 62%,
       rgba(255, 255, 255, 0.20) 84%,
       rgba(255, 255, 255, 0.88) 100%),
-    radial-gradient(ellipse 50% 20% at 50% 42%, rgba(255, 170, 74, 0.68), rgba(248, 142, 70, 0.43) 48%, transparent 83%),
-    radial-gradient(ellipse 72% 28% at 50% 44%, rgba(255, 196, 118, 0.42), transparent 77%),
+    radial-gradient(ellipse 50% 20% at 50% 51%, rgba(255, 170, 74, 0.68), rgba(248, 142, 70, 0.43) 48%, transparent 83%),
+    radial-gradient(ellipse 72% 28% at 50% 53%, rgba(255, 196, 118, 0.42), transparent 77%),
     radial-gradient(ellipse 78% 42% at 50% 52%, rgba(92, 134, 214, 0.22), transparent 72%),
     radial-gradient(ellipse 54% 30% at 24% 56%, rgba(132, 118, 212, 0.16), transparent 70%),
     radial-gradient(ellipse 50% 28% at 78% 44%, rgba(86, 168, 208, 0.16), transparent 70%),
@@ -1902,4 +1902,13 @@
     width: 15px;
     height: 15px;
   }
+}
+
+/* No card rail: the hero keeps its full height and the headline, prompt and
+   buttons sit in the middle of it (the top padding clears the navbar). */
+.copy {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-top: 88px;
+  padding-bottom: 24px;
 }

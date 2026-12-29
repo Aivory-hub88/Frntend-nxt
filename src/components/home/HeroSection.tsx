@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import styles from './hero/HeroOrbit.module.css';
-import { HERO_CARDS, HeroCard } from './hero/HeroCards';
 import HeroPrompt from './hero/HeroPrompt';
 import HeroBlob from './hero/HeroBlob';
 import { CtaCursor } from '@/components/ui/CtaCursor';
@@ -47,20 +46,9 @@ function RollLabel({ children }: { children: string }) {
   );
 }
 
-/** How many times each rail repeats its cards. One repeat is one loop of the
- *  animation, so four keep the row filled on screens up to about 5000px wide. */
-const COPIES = [0, 1];
-
-/** Two rails: every card once. Surfaces take turns (gradient, photo, dark UI, white)
- *  so no two of a kind or two near hues sit side by side, also across the seams. */
-const ROWS = [['ui-report', 'automate', 'team', 'audit', 'mail', 'ui-timeline']];
-const byId = (ids: string[]) => ids.map((id) => HERO_CARDS.find((c) => c.id === id)!);
-
 /**
- * The hero is one light field: the headline, the console-style prompt
- * and buttons on top, and one rail of cards running along the foot. The layout
- * and motion are the same at every width; only the card size changes. The rail
- * is a CSS animation (transform only), so there is no script loop here.
+ * The hero is one light field with the headline, the console-style prompt and
+ * buttons centred in it.
  *
  * `hero` opts the whole block out of ScrollRevealProvider's global `h2, p`
  * GSAP pass.
@@ -103,23 +91,6 @@ export default function HeroSection() {
                 </Link>
               </div>
             </div>
-          </div>
-
-          <div className={styles.rails} style={{ paddingBottom: '64px' }} aria-label="Capabilities across Aivory">
-            {ROWS.map((ids, r) => (
-              <div key={r} className={styles.row} data-dir={r ? 'back' : 'fwd'}>
-                <div className={styles.track}>
-                  {COPIES.map((copyIdx) =>
-                    byId(ids).map((def) => (
-                      // The upper rail's first run is the readable one; the second copy is purely seamless loop geometry.
-                      <div key={`${copyIdx}-${def.id}`} className={`${styles.slot} ${copyIdx > 0 ? styles.slotDup : ''}`} aria-hidden={r > 0 || copyIdx > 0 || undefined}>
-                        <HeroCard def={def} decorative={r > 0 || copyIdx > 0} />
-                      </div>
-                    )),
-                  )}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
