@@ -31,21 +31,27 @@ export const metadata: Metadata = {
 const SOURCES = [
   {
     name: 'Your sales database',
+    icon: '/app-icons/database.svg',
     what: 'Any business that records its sales in PostgreSQL, MySQL or MariaDB: a point of sale, an ordering or invoicing system, or an online shop such as WooCommerce.',
     reads: 'Orders or transactions, their lines, customers and payments',
   },
   {
     name: 'Aivory Sheet',
+    icon: '/app-icons/sheet.svg',
+    wordmark: { src: '/wordmarks/sheet.svg', width: 382.41 },
     what: 'You make a key in the sheet that opens that one sheet for reading.',
     reads: 'Contacts, expenses and targets',
   },
   {
     name: 'CSV file',
+    icon: '/app-icons/files/spreadsheet.svg',
     what: 'Upload it in Compass. Keeping your numbers in Excel? Save the sheet as CSV.',
     reads: 'Contacts, expenses or targets',
   },
   {
     name: 'Aivory CRM',
+    icon: '/app-icons/crm.svg',
+    wordmark: { src: '/wordmarks/crm.svg', width: 354.47 },
     what: 'Linked for you by our team when your company is set up.',
     reads: 'Customer contacts',
   },
@@ -147,7 +153,15 @@ export default function ProductCompassPage() {
             <ul className="mt-10 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
               {SOURCES.map((source) => (
                 <li key={source.name} className="flex flex-col rounded-[24px] bg-white p-7">
-                  <h3 className="text-[19px] font-semibold tracking-[-0.012em]">{source.name}</h3>
+                  <img src={source.icon} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
+                  <h3 className="mt-5 flex min-h-[28px] items-center text-[19px] font-semibold tracking-[-0.012em]">
+                    {source.wordmark ? (
+                      // Drawn at the letter height the other product names use.
+                      <img src={source.wordmark.src} alt={source.name} style={{ width: source.wordmark.width * 0.56 }} />
+                    ) : (
+                      source.name
+                    )}
+                  </h3>
                   <p className="mt-3 text-[15px] font-light leading-[1.65] text-[#0f1f26]/70">{source.what}</p>
                   <div className="mt-auto pt-6">
                     <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0f1f26]/50">Compass reads</p>
