@@ -5,7 +5,7 @@
  * what the customer saw before clicking through.
  */
 
-import { COMPASS_PRODUCTS, PRODUCT_IDS, SUITE_PRODUCTS, TIER_IDS } from '@/lib/pricing';
+import { COMPASS_PRODUCTS, DRIVE_STORAGE_PRODUCTS, PRODUCT_IDS, SUITE_PRODUCTS, TIER_IDS } from '@/lib/pricing';
 
 export interface CheckoutServiceInfo {
   /** One-line explanation of what the service is / who it's for. */
@@ -136,6 +136,18 @@ for (const { id, companies, sourcesLabel } of COMPASS_PRODUCTS) {
         : isGrowth
           ? ['Aivory CRM & Vault security', 'Automatic Explain & Explore']
           : ['Weekly digest & KPI overview']),
+    ],
+  };
+}
+
+for (const { id, label } of DRIVE_STORAGE_PRODUCTS) {
+  CHECKOUT_SERVICE_INFO[id] = {
+    description: 'Extra private cloud storage for your Aivory Drive team workspace.',
+    features: [
+      `${label} extra private storage`,
+      'Encrypted at rest in EU Central (GDPR-ready)',
+      'Shared across your Aivory Suite team',
+      'Works with Paper, Sheet, Calendar, Drive & e-Sign',
     ],
   };
 }

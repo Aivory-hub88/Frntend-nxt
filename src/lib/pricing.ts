@@ -303,6 +303,32 @@ export function isCompassProduct(id: string): boolean {
 }
 
 // ============================================================================
+// AIVORY DRIVE EXTRA STORAGE ADD-ONS (monthly)
+// ============================================================================
+
+export interface DriveStorageProduct extends SubscriptionProduct {
+  storageGb: number;
+  label: string;
+}
+
+export const DRIVE_STORAGE_PRODUCTS: DriveStorageProduct[] = [
+  { id: 'drive_storage_200', name: 'Aivory Drive +200 GB', label: '+200 GB', storageGb: 200, price: 3 },
+  { id: 'drive_storage_500', name: 'Aivory Drive +500 GB', label: '+500 GB', storageGb: 500, price: 6 },
+  { id: 'drive_storage_1000', name: 'Aivory Drive +1 TB', label: '+1 TB', storageGb: 1000, price: 10 },
+  { id: 'drive_storage_2000', name: 'Aivory Drive +2 TB', label: '+2 TB', storageGb: 2000, price: 18 },
+].map((plan) => ({
+  ...plan,
+  currency: PRICING_CURRENCY,
+  kind: 'subscription',
+  interval: 'month',
+}));
+
+/** Is this product id an Aivory Drive storage add-on? */
+export function isDriveStorageProduct(id: string): boolean {
+  return DRIVE_STORAGE_PRODUCTS.some((product) => product.id === id);
+}
+
+// ============================================================================
 // INTELLIGENCE CREDIT PACKS (one-time)
 // ============================================================================
 
@@ -355,6 +381,7 @@ export const ALL_PRODUCTS: Product[] = [
   ...SUBSCRIPTION_PRODUCTS,
   ...SUITE_PRODUCTS,
   ...COMPASS_PRODUCTS,
+  ...DRIVE_STORAGE_PRODUCTS,
   ...CREDIT_PACKS,
 ];
 

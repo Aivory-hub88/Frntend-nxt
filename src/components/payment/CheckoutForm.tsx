@@ -46,7 +46,7 @@ import {
   BIN_LENGTH,
   type BinInfo,
 } from '@/lib/card-brand';
-import { COMPASS_APP_URL, SUITE_APP_URL, isCompassProduct, isSuiteProduct } from '@/lib/pricing';
+import { COMPASS_APP_URL, SUITE_APP_URL, isCompassProduct, isDriveStorageProduct, isSuiteProduct } from '@/lib/pricing';
 import { formatCheckoutPrice, type CheckoutCurrency } from '@/lib/checkout-format';
 import { RollButton } from '@/components/ui/RollButton';
 import TurnstileWidget from '@/components/payment/TurnstileWidget';
@@ -1664,22 +1664,24 @@ export function CheckoutForm({
               <p className="mt-1 text-xs text-slate-400">
                 {isSuiteProduct(productId)
                   ? `Sign in to Suite as ${currentUser.email}, then add your team under Team & plan.`
-                  : isCompassProduct(productId)
-                    ? `Sign in to Compass as ${currentUser.email} to connect your data sources.`
-                    : `Signed in as ${currentUser.email}`}
+                  : isDriveStorageProduct(productId)
+                    ? `Your extra Drive storage is linked to ${currentUser.email}.`
+                    : isCompassProduct(productId)
+                      ? `Sign in to Compass as ${currentUser.email} to connect your data sources.`
+                      : `Signed in as ${currentUser.email}`}
               </p>
             )}
             <button
               type="button"
               onClick={() => {
                 onComplete();
-                if (isSuiteProduct(productId)) window.location.assign(SUITE_APP_URL);
+                if (isSuiteProduct(productId) || isDriveStorageProduct(productId)) window.location.assign(SUITE_APP_URL);
                 else if (isCompassProduct(productId)) window.location.assign(COMPASS_APP_URL);
                 else router.push('/dashboard');
               }}
               className={`${primaryBtn} mt-8 max-w-xs`}
             >
-              {isSuiteProduct(productId)
+              {isSuiteProduct(productId) || isDriveStorageProduct(productId)
                 ? 'Open Aivory Suite'
                 : isCompassProduct(productId)
                   ? 'Open Aivory Compass'
