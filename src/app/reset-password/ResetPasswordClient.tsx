@@ -3,18 +3,16 @@
 import { useCallback, useEffect, useState, FormEvent, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { checkResetToken, resetPassword } from "@/lib/auth";
-import { RollButton } from "@/components/ui/RollButton";
 
+const WORDMARK_MASK = "url(/aivory-wordmark.svg) center / contain no-repeat";
 const INPUT_CLASS =
-  "w-full px-4 py-3 bg-white/[0.03] border border-white/10 rounded-lg text-white placeholder-white/20 focus:outline-none focus:border-[#8b7cf6] focus:ring-1 focus:ring-[#8b7cf6] transition-all text-sm";
+  "w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-all text-sm";
 
 function ResetPasswordInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
 
-  // `null` while the link is still being checked, so the form isn't offered
-  // before we know whether submitting it can possibly work.
   const [linkValid, setLinkValid] = useState<boolean | null>(null);
   const [accountEmail, setAccountEmail] = useState<string | undefined>();
   const [password, setPassword] = useState("");
@@ -66,8 +64,6 @@ function ResetPasswordInner() {
       setError(
         err instanceof Error ? err.message : "Could not reset the password."
       );
-      // The link may have been redeemed or expired between the check and this
-      // submit; re-check rather than leave a form that can never succeed.
       check();
     } finally {
       setIsLoading(false);
@@ -75,39 +71,38 @@ function ResetPasswordInner() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#050505] px-4 py-12">
-      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
-
-      <div className="relative w-full max-w-[420px] bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl p-8 sm:p-10">
+    <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] px-4 py-12 text-slate-900 font-sans">
+      <div className="relative w-full max-w-[420px] bg-white border border-slate-200/80 rounded-2xl shadow-[0_20px_50px_-24px_rgba(15,23,42,0.14)] p-8 sm:p-10">
         <div className="text-center mb-8">
-          <div className="flex justify-center mb-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/aivory-wordmark.svg" alt="Aivory" className="h-[24px] w-auto opacity-90" />
-          </div>
-          <h2
-            className="text-2xl font-semibold text-white mb-2 tracking-tight"
-            style={{ fontFamily: "var(--font-manrope), 'Manrope', sans-serif" }}
-          >
+          <a href="/" aria-label="Aivory home" className="inline-flex justify-center mb-6">
+            <div
+              role="img"
+              aria-label="Aivory"
+              className="aspect-[205/30] h-[22px] bg-[#0f172a]"
+              style={{ WebkitMask: WORDMARK_MASK, mask: WORDMARK_MASK }}
+            />
+          </a>
+          <h1 className="text-2xl font-semibold text-slate-900 mb-2 tracking-tight">
             Choose a new password
-          </h2>
+          </h1>
           {accountEmail && (
-            <p className="text-white/55 text-sm font-light">For {accountEmail}</p>
+            <p className="text-slate-500 text-sm">For {accountEmail}</p>
           )}
         </div>
 
         {linkValid === null && (
-          <p className="text-center text-sm text-white/60">Checking your link…</p>
+          <p className="text-center text-sm text-slate-500">Checking your link…</p>
         )}
 
         {linkValid === false && (
           <div className="space-y-6">
-            <p className="text-[13px] leading-relaxed text-white/75 bg-white/[0.04] border border-white/10 rounded-lg px-4 py-4">
+            <p className="text-[13.5px] leading-relaxed text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-4">
               This reset link is invalid, already used, or has expired. Reset
               links are valid for 60 minutes.
             </p>
             <a
               href="/forgot-password"
-              className="block text-center text-[13px] text-[#b9b0ff] hover:text-white transition-colors"
+              className="block w-full py-3 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white text-center text-sm font-semibold transition"
             >
               Request a new link
             </a>
@@ -116,8 +111,8 @@ function ResetPasswordInner() {
 
         {linkValid === true && done && (
           <div className="space-y-6">
-            <p className="text-[13px] leading-relaxed text-[#cfc9ff] bg-[#8b7cf6]/10 border border-[#8b7cf6]/25 rounded-lg px-4 py-4">
-              Password updated. You&apos;ve been signed out everywhere — taking
+            <p className="text-[13.5px] leading-relaxed text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-4">
+              Password updated. You&apos;ve been signed out everywhere. Taking
               you to the sign-in page…
             </p>
           </div>
@@ -126,17 +121,17 @@ function ResetPasswordInner() {
         {linkValid === true && !done && (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="reset-password"
-                  className="block text-[13px] font-medium text-white/85"
+                  className="block text-xs font-medium uppercase tracking-[0.08em] text-slate-500"
                 >
                   New password
                 </label>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[12px] text-[#b9b0ff] hover:text-white transition-colors"
+                  className="text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -155,7 +150,7 @@ function ResetPasswordInner() {
             <div>
               <label
                 htmlFor="reset-confirm-password"
-                className="block text-[13px] font-medium text-white/85 mb-2"
+                className="block text-xs font-medium uppercase tracking-[0.08em] text-slate-500 mb-1.5"
               >
                 Confirm new password
               </label>
@@ -171,16 +166,18 @@ function ResetPasswordInner() {
             </div>
 
             {error && (
-              <p className="text-red-400 text-sm text-center" role="alert">
+              <p className="text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 text-sm text-center" role="alert">
                 {error}
               </p>
             )}
 
-            <div className="mt-2">
-              <RollButton type="submit" disabled={isLoading} tone="light" className="py-3 text-sm">
-                {isLoading ? "Saving..." : "Set new password"}
-              </RollButton>
-            </div>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full py-3.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {isLoading ? "Saving..." : "Set new password"}
+            </button>
           </form>
         )}
       </div>
@@ -189,12 +186,11 @@ function ResetPasswordInner() {
 }
 
 export default function ResetPasswordClient() {
-  // useSearchParams needs a Suspense boundary during static rendering.
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#050505]">
-          <div className="text-white/50 text-xl animate-pulse">Loading...</div>
+        <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
+          <div className="text-slate-400 text-sm">Loading…</div>
         </div>
       }
     >
