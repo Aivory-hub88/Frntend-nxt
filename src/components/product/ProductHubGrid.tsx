@@ -12,6 +12,7 @@ const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
   workspace: 'mention',
   mail: 'mail',
   suite: 'plan',
+  compass: 'plan',
   'tech-lab': 'spark',
   institute: 'people',
 };
@@ -20,6 +21,7 @@ const CATEGORY_GLYPHS: Record<ProductCategory['id'], GlyphName> = {
 const APP_ICONS: Partial<Record<ProductCategory['id'], string>> = {
   mail: '/integrations/icons/aivory-mail.svg',
   suite: '/app-icons/suite.webp?v=3',
+  compass: '/app-icons/compass.svg?v=2',
 };
 
 // Shown here only: they have no page of their own, so they stay out of the menus.
@@ -34,17 +36,6 @@ const MORE = [
     items: ['Files up to 2 GB each', 'Preview in your browser', 'Share by email address', 'File Transfer by link'],
     href: '/product/suite#drive',
     cta: 'Explore Aivory Drive',
-  },
-  {
-    id: 'compass',
-    title: 'Aivory Compass',
-    eyebrow: 'Reports · By invitation',
-    icon: '/app-icons/compass.svg?v=2',
-    summary:
-      'Reports for any business without a data team, made from the databases, sheets and files you already have.',
-    items: ['Only reads your data, never changes it', 'Targets and what needs attention', 'One definition for each number', 'You decide who sees what'],
-    href: '/contact',
-    cta: 'Ask for access',
   },
 ];
 

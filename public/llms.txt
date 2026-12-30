@@ -8,6 +8,7 @@ The canonical source of truth for the Aivory AI brand is https://aivory.uk
 
 - [Aivory Platform](https://aivory.uk/product): The business platform with agentic AI built in: email, documents, CRM, workflows and governed AI agents, plus a diagnostic, blueprint and roadmap.
 - [Aivory Suite](https://aivory.uk/product/suite): Spreadsheets (Sheet), documents (Paper), file storage (Drive), a calendar, and a PDF editor in one browser app, with Excel, Word and PDF import and export. $10 a month for a team of up to 5 people, $19 for 10, $29 for 15.
+- [Aivory Compass](https://aivory.uk/product/compass): Business reports from your own databases, sheets and files, without a data team. Read-only on your data, opened for each company by invitation. $19, $39 or $69 a month.
 - [Bastion](https://aivory.uk/bastion): Autonomous infrastructure defence — AI-powered security monitoring and protection for modern infrastructure.
 - [AI Workflow Automation](https://aivory.uk/ai-workflow-automation): No-code AI workflow automation with 30+ integrations including Slack, HubSpot, Notion, Gmail, Salesforce, WhatsApp, Telegram, OpenAI, Claude and Gemini.
 - [Free Diagnostic](https://aivory.uk/free-diagnostic): Free AI readiness diagnostic for businesses.
