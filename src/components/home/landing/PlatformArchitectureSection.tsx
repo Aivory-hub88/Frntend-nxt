@@ -147,7 +147,7 @@ export default function PlatformArchitectureSection() {
               </dl>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <LandingCta href="/product/mail">Explore Aivory Mail</LandingCta>
-                <span className="text-[14px] text-[#3d474c]">15 mailboxes for $15 a year in Early Access</span>
+                <span className="text-[14px] text-[#3d474c]">15 mailboxes for $35 a year in Early Access</span>
               </div>
             </div>
 
