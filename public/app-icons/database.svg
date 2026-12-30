@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12a37a"/><stop offset="1" stop-color="#05533f"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9d6d2"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".72" stop-color="#eef3f1"/><stop offset="1" stop-color="#b6c6c1"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3ece9"/></linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#022c22" flood-opacity=".35"/>
+      <feDropShadow dx="0" dy="44" stdDeviation="40" flood-color="#022c22" flood-opacity=".38"/>
+    </filter>
+    <clipPath id="clip"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1024" height="1024" fill="url(#tile)"/>
+    <g filter="url(#drop)"><path d="M212 778c0-60 134-108 300-108s300 48 300 108v300H212z" fill="url(#side)"/><ellipse cx="512" cy="778" rx="300" ry="108" fill="url(#top)"/></g>
+    <g filter="url(#drop)"><path d="M212 508c0-60 134-108 300-108s300 48 300 108v128c0 60-134 108-300 108S212 696 212 636z" fill="url(#side)"/><ellipse cx="512" cy="508" rx="300" ry="108" fill="url(#top)"/></g>
+    <g filter="url(#drop)"><path d="M212 244c0-60 134-108 300-108s300 48 300 108v128c0 60-134 108-300 108S212 432 212 372z" fill="url(#side)"/><ellipse cx="512" cy="244" rx="300" ry="108" fill="url(#top)"/></g>
+  </g>
+  <rect x="3" y="3" width="1018" height="1018" rx="225" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="6"/>
+</svg>
