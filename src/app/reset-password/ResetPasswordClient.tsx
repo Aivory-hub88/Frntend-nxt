@@ -3,10 +3,14 @@
 import { useCallback, useEffect, useState, FormEvent, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { checkResetToken, resetPassword } from "@/lib/auth";
+import { AUTH_BUTTON, AUTH_ERROR, AUTH_INPUT, AUTH_LABEL, AUTH_LINK, AuthShell } from "@/components/auth/AuthShell";
 
-const WORDMARK_MASK = "url(/aivory-wordmark.svg) center / contain no-repeat";
-const INPUT_CLASS =
-  "w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-all text-sm";
+const RULES: { label: string; test: (value: string) => boolean }[] = [
+  { label: "At least 8 characters", test: (v) => v.length >= 8 },
+  { label: "An uppercase letter", test: (v) => /[A-Z]/.test(v) },
+  { label: "A lowercase letter", test: (v) => /[a-z]/.test(v) },
+  { label: "A number", test: (v) => /[0-9]/.test(v) },
+];
 
 function ResetPasswordInner() {
   const router = useRouter();
@@ -71,117 +75,107 @@ function ResetPasswordInner() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] px-4 py-12 text-slate-900 font-sans">
-      <div className="relative w-full max-w-[420px] bg-white border border-slate-200/80 rounded-2xl shadow-[0_20px_50px_-24px_rgba(15,23,42,0.14)] p-8 sm:p-10">
-        <div className="text-center mb-8">
-          <a href="/" aria-label="Aivory home" className="inline-flex justify-center mb-6">
-            <div
-              role="img"
-              aria-label="Aivory"
-              className="aspect-[205/30] h-[22px] bg-[#0f172a]"
-              style={{ WebkitMask: WORDMARK_MASK, mask: WORDMARK_MASK }}
-            />
+    <AuthShell
+      step={linkValid === false ? 2 : 3}
+      title={done ? "Done" : linkValid === false ? "Expired" : "Renew"}
+      intro={
+        done
+          ? "Your password is updated."
+          : linkValid === true
+            ? accountEmail
+              ? `Choose a new password for ${accountEmail}.`
+              : "Choose a new password."
+            : undefined
+      }
+    >
+      {linkValid === null && <p className="text-[15px] text-slate-500">Checking your link…</p>}
+
+      {linkValid === false && (
+        <div className="space-y-6">
+          <p className="text-[15px] leading-[1.65] text-slate-600">
+            This reset link is invalid, already used, or has expired. Reset links are valid for 60 minutes.
+          </p>
+          <a href="/forgot-password" className={AUTH_BUTTON}>
+            Request a new link
           </a>
-          <h1 className="text-2xl font-semibold text-slate-900 mb-2 tracking-tight">
-            Choose a new password
-          </h1>
-          {accountEmail && (
-            <p className="text-slate-500 text-sm">For {accountEmail}</p>
-          )}
+          <a href="/login" className={AUTH_LINK}>
+            &larr; Back to sign in
+          </a>
         </div>
+      )}
 
-        {linkValid === null && (
-          <p className="text-center text-sm text-slate-500">Checking your link…</p>
-        )}
+      {linkValid === true && done && (
+        <p role="status" className="text-[15px] leading-[1.65] text-slate-600">
+          You&apos;ve been signed out everywhere. Taking you to the sign-in page…
+        </p>
+      )}
 
-        {linkValid === false && (
-          <div className="space-y-6">
-            <p className="text-[13.5px] leading-relaxed text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-4">
-              This reset link is invalid, already used, or has expired. Reset
-              links are valid for 60 minutes.
-            </p>
-            <a
-              href="/forgot-password"
-              className="block w-full py-3 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white text-center text-sm font-semibold transition"
-            >
-              Request a new link
-            </a>
-          </div>
-        )}
-
-        {linkValid === true && done && (
-          <div className="space-y-6">
-            <p className="text-[13.5px] leading-relaxed text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-4">
-              Password updated. You&apos;ve been signed out everywhere. Taking
-              you to the sign-in page…
-            </p>
-          </div>
-        )}
-
-        {linkValid === true && !done && (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label
-                  htmlFor="reset-password"
-                  className="block text-xs font-medium uppercase tracking-[0.08em] text-slate-500"
-                >
-                  New password
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors"
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
-              <input
-                id="reset-password"
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 8 characters"
-                autoComplete="new-password"
-                className={INPUT_CLASS}
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="reset-confirm-password"
-                className="block text-xs font-medium uppercase tracking-[0.08em] text-slate-500 mb-1.5"
-              >
-                Confirm new password
+      {linkValid === true && !done && (
+        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <div>
+            <div className="flex items-center justify-between">
+              <label htmlFor="reset-password" className={AUTH_LABEL}>
+                New password
               </label>
-              <input
-                id="reset-confirm-password"
-                type={showPassword ? "text" : "password"}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter your new password"
-                autoComplete="new-password"
-                className={INPUT_CLASS}
-              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="mb-1.5 text-[13.5px] font-medium text-slate-500 transition-colors hover:text-slate-900"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
             </div>
+            <input
+              id="reset-password"
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
+              aria-describedby="reset-password-rules"
+              className={AUTH_INPUT}
+            />
+            <ul id="reset-password-rules" className="mt-3 grid list-none grid-cols-2 gap-x-4 gap-y-1.5 p-0 text-[13px]">
+              {RULES.map((rule) => {
+                const met = rule.test(password);
+                return (
+                  <li key={rule.label} className={`flex items-center gap-2 ${met ? "text-slate-900" : "text-slate-400"}`}>
+                    <span aria-hidden="true" className="w-3 text-center">
+                      {met ? "✓" : "•"}
+                    </span>
+                    {rule.label}
+                    <span className="sr-only">{met ? " (done)" : " (missing)"}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
-            {error && (
-              <p className="text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 text-sm text-center" role="alert">
-                {error}
-              </p>
-            )}
+          <div>
+            <label htmlFor="reset-confirm-password" className={AUTH_LABEL}>
+              Confirm new password
+            </label>
+            <input
+              id="reset-confirm-password"
+              type={showPassword ? "text" : "password"}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              autoComplete="new-password"
+              className={AUTH_INPUT}
+            />
+          </div>
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-3.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              {isLoading ? "Saving..." : "Set new password"}
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+          {error && (
+            <p className={AUTH_ERROR} role="alert">
+              {error}
+            </p>
+          )}
+
+          <button type="submit" disabled={isLoading} className={AUTH_BUTTON}>
+            {isLoading ? "Saving..." : "Set new password"}
+          </button>
+        </form>
+      )}
+    </AuthShell>
   );
 }
 
@@ -189,7 +183,7 @@ export default function ResetPasswordClient() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
+        <div className="min-h-screen flex items-center justify-center bg-white">
           <div className="text-slate-400 text-sm">Loading…</div>
         </div>
       }

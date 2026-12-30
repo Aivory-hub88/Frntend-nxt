@@ -1,8 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
+import { COMPASS_PLANS } from '@/lib/compass-plans';
+import { formatUsd } from '@/lib/pricing';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -21,6 +24,20 @@ const FIELDS = [
   { name: 'email', label: 'Email', type: 'email', placeholder: 'e.g. john@company.com', autoComplete: 'email' },
 ] as const;
 
+/**
+ * A "Get started" button on a plan arrives as /contact?plan=<id>. Hands back the
+ * sentence that names the plan. Kept apart so only this needs the query string
+ * and the rest of the page stays prerendered.
+ */
+function PlanFromLink({ onPlan }: { onPlan: (sentence: string) => void }) {
+  const id = useSearchParams().get('plan');
+  useEffect(() => {
+    const plan = COMPASS_PLANS.find((p) => p.id === id);
+    if (plan) onPlan(`I'm interested in Aivory Compass ${plan.name} (${formatUsd(plan.price)}/month).`);
+  }, [id, onPlan]);
+  return null;
+}
+
 export default function ContactClient() {
   const [formData, setFormData] = useState({
     name: '',
@@ -29,6 +46,11 @@ export default function ContactClient() {
     message: '',
   });
   const [status, setStatus] = useState<SubmitState>('idle');
+
+  // Put it in the message, where the sender can see and change it, unless they have typed already.
+  const startMessage = useCallback((sentence: string) => {
+    setFormData((prev) => (prev.message ? prev : { ...prev, message: sentence }));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,6 +77,9 @@ export default function ContactClient() {
   return (
     <div className="flex min-h-screen flex-col bg-[#050505] font-manrope">
       <Navbar />
+      <Suspense fallback={null}>
+        <PlanFromLink onPlan={startMessage} />
+      </Suspense>
 
       <main
         className="flex-1 text-[#11110f]"
