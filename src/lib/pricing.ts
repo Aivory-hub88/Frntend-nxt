@@ -275,6 +275,34 @@ export function isSuiteProduct(id: string): boolean {
 }
 
 // ============================================================================
+// AIVORY COMPASS (monthly)
+// ============================================================================
+
+export interface CompassProduct extends SubscriptionProduct {
+  companies: number;
+  sourcesLabel: string;
+}
+
+export const COMPASS_PRODUCTS: CompassProduct[] = [
+  { id: 'compass_starter', name: 'Aivory Compass Starter', price: 19, companies: 1, sourcesLabel: '2 data sources' },
+  { id: 'compass_growth', name: 'Aivory Compass Growth', price: 39, companies: 3, sourcesLabel: '6 data sources + shop DB' },
+  { id: 'compass_team', name: 'Aivory Compass Team', price: 69, companies: 10, sourcesLabel: 'Unlimited data sources' },
+].map((plan) => ({
+  ...plan,
+  currency: PRICING_CURRENCY,
+  kind: 'subscription',
+  interval: 'month',
+}));
+
+/** Where a customer goes to use an Aivory Compass plan. */
+export const COMPASS_APP_URL = 'https://compass.aivory.uk/';
+
+/** Is this product id an Aivory Compass plan? */
+export function isCompassProduct(id: string): boolean {
+  return COMPASS_PRODUCTS.some((product) => product.id === id);
+}
+
+// ============================================================================
 // INTELLIGENCE CREDIT PACKS (one-time)
 // ============================================================================
 
@@ -326,6 +354,7 @@ export const ALL_PRODUCTS: Product[] = [
   ...RETIRED_ONE_TIME_PRODUCTS,
   ...SUBSCRIPTION_PRODUCTS,
   ...SUITE_PRODUCTS,
+  ...COMPASS_PRODUCTS,
   ...CREDIT_PACKS,
 ];
 

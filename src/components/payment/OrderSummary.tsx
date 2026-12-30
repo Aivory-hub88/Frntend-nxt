@@ -161,15 +161,15 @@ export function OrderSummary({
                 </span>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Connect sales, sheets, and CRM data for live AI business insights. Available separately after setup.
+                Connect sales, sheets, and CRM data for live AI business insights. Plans start at $19/month.
               </p>
               <a
-                href="https://compass.aivory.uk"
+                href="https://compass.aivory.uk/#pricing"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-slate-900 hover:underline underline-offset-2"
               >
-                Explore Compass <span aria-hidden="true">→</span>
+                View Compass plans <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

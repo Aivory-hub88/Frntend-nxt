@@ -5,7 +5,7 @@
  * what the customer saw before clicking through.
  */
 
-import { PRODUCT_IDS, SUITE_PRODUCTS, TIER_IDS } from '@/lib/pricing';
+import { COMPASS_PRODUCTS, PRODUCT_IDS, SUITE_PRODUCTS, TIER_IDS } from '@/lib/pricing';
 
 export interface CheckoutServiceInfo {
   /** One-line explanation of what the service is / who it's for. */
@@ -118,6 +118,24 @@ for (const { id, people, storageGb } of SUITE_PRODUCTS) {
       'Aivory e-Sign with public /verify & Micro-QR seals',
       'Clean DOCX, XLSX, PDF, Markdown & HTML exports',
       'You add your team in Suite after paying',
+    ],
+  };
+}
+
+for (const { id, companies, sourcesLabel } of COMPASS_PRODUCTS) {
+  const isGrowth = id === 'compass_growth';
+  const isTeam = id === 'compass_team';
+  CHECKOUT_SERVICE_INFO[id] = {
+    description: 'Ask your business anything and get live streaming AI answers backed directly by your data.',
+    features: [
+      companies === 1 ? '1 company workspace' : `Up to ${companies} company workspaces`,
+      sourcesLabel,
+      'Ask Compass live streaming chat',
+      ...(isTeam
+        ? ['Customer identity matching', 'Priority scheduled refresh']
+        : isGrowth
+          ? ['Aivory CRM & Vault security', 'Automatic Explain & Explore']
+          : ['Weekly digest & KPI overview']),
     ],
   };
 }
