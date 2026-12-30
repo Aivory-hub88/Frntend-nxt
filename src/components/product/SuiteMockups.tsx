@@ -334,7 +334,7 @@ export function DriveMockup() {
           </li>
         ))}
       </ul>
-      <p className={`border-t px-5 py-3.5 text-[13px] md:px-6 ${LINE} ${MUTED}`}>8.4 GB of 35 GB used by your team</p>
+      <p className={`border-t px-5 py-3.5 text-[13px] md:px-6 ${LINE} ${MUTED}`}>8.4 GB of 100 GB used by your team</p>
     </AppWindow>
   );
 }

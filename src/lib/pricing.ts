@@ -249,7 +249,7 @@ export interface SuiteProduct extends SubscriptionProduct {
   storageGb: number;
 }
 
-const SUITE_GB_PER_PERSON = 7;
+const SUITE_GB_PER_PERSON = 20;
 
 export const SUITE_PRODUCTS: SuiteProduct[] = [
   { people: 5, price: 10 },
