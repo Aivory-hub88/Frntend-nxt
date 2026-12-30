@@ -28,6 +28,7 @@ const STATIC_ROUTES: Array<{
   { path: "/product/workspace", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product/mail", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product/suite", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/product/compass", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product/tech-lab", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product/institute", changeFrequency: "monthly", priority: 0.8 },
   { path: "/careers", changeFrequency: "daily", priority: 0.8 },

@@ -13,7 +13,7 @@ import { ProductClosingCTA } from '@/components/product/ProductClosingCTA';
 export const metadata: Metadata = {
   title: 'Business Platform with Agentic AI | Products',
   description:
-    'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
+    'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Aivory Compass, Tech Lab, and Institute.',
   alternates: {
     canonical: '/product',
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: 'website',
     title: 'Business Platform with Agentic AI | Products | Aivory',
     description:
-      'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
+      'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Aivory Compass, Tech Lab, and Institute.',
     url: '/product',
     images: ['/hero-video-poster.jpg'],
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Business Platform with Agentic AI | Products | Aivory',
     description:
-      'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Tech Lab, and Institute.',
+      'Explore the Aivory platform: Strategy & Diagnostic, Workflow & Console, Cervo AI Agents, Aivory Workspace, Aivory Mail, Aivory Suite, Aivory Compass, Tech Lab, and Institute.',
     images: ['/hero-video-poster.jpg'],
   },
 };
@@ -52,7 +52,7 @@ export default function ProductPage() {
 
         <SuiteTeamPricing />
 
-        <CompassPricing />
+        <CompassPricing beforeFilm />
 
         {/* The landing page links to #product-film. */}
         <div className={landing.landing}>

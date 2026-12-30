@@ -292,7 +292,7 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                         {/* Right Categorized Grid */}
                         <div className="col-span-9 grid grid-cols-3 gap-x-6 gap-y-5 content-start py-1">
                           {PRODUCT_CATEGORIES.map((cat, i) => (
-                            // Institute and Tech Lab sit in the third column; the rest fill the first two
+                            // Institute, Tech Lab and Compass sit in the third column; the rest fill the first two
                             <div
                               key={cat.id}
                               className={
@@ -300,6 +300,8 @@ export default function Navbar({ inPlace = false }: { inPlace?: boolean } = {}) 
                                   ? 'col-start-3 row-start-1'
                                   : cat.id === 'tech-lab'
                                   ? 'col-start-3 row-start-2'
+                                  : cat.id === 'compass'
+                                  ? 'col-start-3 row-start-3'
                                   : i % 2 === 0 ? 'col-start-1' : 'col-start-2'
                               }
                             >

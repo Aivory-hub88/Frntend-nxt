@@ -5,7 +5,7 @@ export interface ProductSubItem {
 }
 
 export interface ProductCategory {
-  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'suite' | 'tech-lab' | 'institute';
+  id: 'strategy' | 'workflow' | 'agents' | 'workspace' | 'mail' | 'suite' | 'compass' | 'tech-lab' | 'institute';
   title: string;
   eyebrow: string;
   href: string;
@@ -102,9 +102,24 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
+    id: 'compass',
+    title: 'Aivory Compass',
+    eyebrow: '07 · Reports · By Invitation',
+    href: '/product/compass',
+    summary:
+      'Reports for any business without a data team, made from the databases, sheets and files you already have.',
+    items: [
+      { label: 'Your Own Data', href: '/product/compass#data' },
+      { label: 'Targets & Attention', href: '/product/compass#attention' },
+      { label: 'Ask Compass', href: '/product/compass#ask' },
+      { label: 'Access Control', href: '/product/compass#access' },
+      { label: 'Plans from $19/mo', href: '/product/compass#compass-pricing' },
+    ],
+  },
+  {
     id: 'tech-lab',
     title: 'Aivory Tech Lab',
-    eyebrow: '07 · Services & Advisory',
+    eyebrow: '08 · Services & Advisory',
     href: '/product/tech-lab',
     summary:
       'Dedicated engineering, strategy consultation, custom AI development, and corporate training alongside your team.',
@@ -119,7 +134,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'institute',
     title: 'Aivory Institute',
-    eyebrow: '08 · Corporate Training',
+    eyebrow: '09 · Corporate Training',
     href: '/product/institute',
     summary:
       'Role-based AI training for company teams, in three levels, with hands-on work and a certificate of completion.',
@@ -146,6 +161,7 @@ export const NAVBAR_STANDALONE_PRODUCTS = [
   { label: 'Aivory Workspace', href: '/product/workspace' },
   { label: 'Aivory Mail', href: '/product/mail' },
   { label: 'Aivory Suite', href: '/product/suite' },
+  { label: 'Aivory Compass', href: '/product/compass' },
   { label: 'Bastion Governance', href: '/bastion' },
   { label: 'Free Diagnostic', href: '/free-diagnostic' },
 ];
