@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import { HeroSection } from '@/components/product/HeroSection';
 import { ProductCategoryNav } from '@/components/product/ProductCategoryNav';
 import { ProductHubGrid } from '@/components/product/ProductHubGrid';
+import { CompassPricing } from '@/components/product/CompassPricing';
 import { SuiteTeamPricing } from '@/components/product/SuiteTeamPricing';
 import PromoVideoSection from '@/components/home/landing/PromoVideoSection';
 import landing from '@/components/home/landing/landing.module.css';
@@ -50,6 +51,8 @@ export default function ProductPage() {
         <ProductHubGrid />
 
         <SuiteTeamPricing />
+
+        <CompassPricing />
 
         {/* The landing page links to #product-film. */}
         <div className={landing.landing}>
