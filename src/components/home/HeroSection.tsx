@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import styles from './hero/HeroOrbit.module.css';
 import HeroPrompt from './hero/HeroPrompt';
-import HeroBlob from './hero/HeroBlob';
+import HeroHeadline from './hero/HeroHeadline';
 import { CtaCursor } from '@/components/ui/CtaCursor';
 import { useLanguage } from '@/components/context/LanguageContext';
 import { trackEvent } from '@/lib/analytics';
@@ -18,7 +18,7 @@ const HERO_NOTE_ICONS = [
   { name: 'Salesforce', src: '/integrations/icons/salesforce.svg' },
 ] as const;
 
-const COPY = {
+const COPY: Record<'en' | 'id', { title: [string, string]; primary: string; secondary: string; note: string }> = {
   en: {
     title: ['One platform to run your business', 'with privacy and control'],
     primary: 'Book a demo',
@@ -61,14 +61,8 @@ export default function HeroSection() {
       <div className="relative z-10 w-full animate-slide-up-1">
         <div className={styles.root}>
           <div className={styles.copy}>
-            <h1 className={styles.h}>
-              <span className="sr-only">Aivory: </span>
-              <span className={styles.hLine}>{copy.title[0]}</span>{' '}
-              <span className={styles.hLine}>{copy.title[1]}</span>
-            </h1>
-            {/* The colour lives only inside the prompt card and the buttons. */}
+            <HeroHeadline lines={copy.title} />
             <div className={styles.stage}>
-              <HeroBlob />
               <HeroPrompt key={language} />
               <CtaCursor />
               <div className={styles.cta}>

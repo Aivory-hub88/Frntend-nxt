@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Privacy and control</title>
+  <defs>
+    <linearGradient id="mail" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="454" y2="0">
+      <stop offset="0" stop-color="#F9C22E"/><stop offset=".32" stop-color="#F5A81C"/>
+      <stop offset=".32" stop-color="#FF9429"/><stop offset=".68" stop-color="#FF5E00"/>
+      <stop offset=".68" stop-color="#F23B29"/><stop offset="1" stop-color="#C80815"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#fff"/>
+  <g fill="none" stroke="url(#mail)" stroke-width="16" stroke-linecap="round">
+    <path d="M238 406.0V256A18 18 0 0 1 274 256V318.0"/>
+    <path d="M206 439.3V256A50 50 0 0 1 306 256V439.3" stroke-dasharray="327.6 36.0 161.1"/>
+    <path d="M174 427.4V256A82 82 0 0 1 338 256V427.4" stroke-dasharray="102.1 36.0 336.2 36.0 91.1"/>
+    <path d="M142 408.0V256A114 114 0 0 1 370 256V408.0" stroke-dasharray="266.7 36.0 360.4"/>
+    <path d="M110 377.6V256A146 146 0 0 1 402 256V377.6" stroke-dasharray="80.3 36.0 300.9 36.0 249.7"/>
+    <path d="M78 322.5V256A178 178 0 0 1 434 256V322.5" stroke-dasharray="217.3 36.0 227.0 36.0 176.8"/>
+  </g>
+</svg>
