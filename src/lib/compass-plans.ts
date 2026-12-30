@@ -10,7 +10,7 @@ export const COMPASS_PLANS = [
     highlight: false,
     features: [
       '1 company workspace',
-      '2 data sources (Sheet, CSV, XLSX)',
+      '2 data sources (Sheet, CSV)',
       'Ask Compass live streaming chat',
       'Weekly digest & KPI overview',
     ],
