@@ -110,12 +110,13 @@ CHECKOUT_SERVICE_INFO[PRODUCT_IDS.BUSINESS_ANNUAL] = CHECKOUT_SERVICE_INFO[PRODU
 
 for (const { id, people, storageGb } of SUITE_PRODUCTS) {
   CHECKOUT_SERVICE_INFO[id] = {
-    description: 'Sheet, Paper, Drive, Calendar, and a PDF editor for your whole team, at one price.',
+    description: 'Paper, Sheet, Calendar, Drive, and Aivory e-Sign for your whole team at one price.',
     features: [
       `Up to ${people} people, you included`,
-      `${storageGb} GB of storage, shared by the team`,
-      'Work on the same file at the same time',
-      'Import and export Excel, Word, and PDF files',
+      `${storageGb} GB shared team storage`,
+      '14 currencies & multi-region tax system (VAT, GST, PPN & PPh)',
+      'Aivory e-Sign with public /verify & Micro-QR seals',
+      'Clean DOCX, XLSX, PDF, Markdown & HTML exports',
       'You add your team in Suite after paying',
     ],
   };

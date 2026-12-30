@@ -144,7 +144,7 @@ const CHANNELS: { id: Channel; label: string; badge: React.ReactNode }[] = [
     label: 'Credit / Debit Card',
     badge: (
       <div className="flex items-center gap-2.5">
-        <ChannelMark src="/payments/visa.svg" alt="Visa" height={14} mono />
+        <ChannelMark src="/payments/visa.svg" alt="Visa" height={14} />
         <ChannelMark src="/payments/mastercard.svg" alt="Mastercard" height={18} />
       </div>
     ),
@@ -160,12 +160,12 @@ const CHANNELS: { id: Channel; label: string; badge: React.ReactNode }[] = [
   {
     id: 'gopay',
     label: 'GoPay (E-Wallet)',
-    badge: <ChannelMark src="/payments/gopay-dark.svg" alt="GoPay" height={13} />,
+    badge: <ChannelMark src="/payments/gopay.svg" alt="GoPay" height={13} />,
   },
   {
     id: 'qris',
     label: 'QRIS',
-    badge: <ChannelMark src="/payments/qris.svg" alt="QRIS" height={14} mono />,
+    badge: <ChannelMark src="/payments/qris.svg" alt="QRIS" height={14} />,
   },
   {
     // Drawn on this page with the bank the customer picks below (VA_BANKS).
@@ -180,7 +180,7 @@ const CHANNELS: { id: Channel; label: string; badge: React.ReactNode }[] = [
         {VA_BANKS.slice(0, 4).map((b) => (
           <ChannelMark key={b.id} src={b.logo} alt={b.label} height={Math.round(b.height * 0.72)} />
         ))}
-        <span className="text-[11px] font-medium text-white/50">+{VA_BANKS.length - 4}</span>
+        <span className="text-[11px] font-medium text-slate-500">+{VA_BANKS.length - 4}</span>
       </div>
     ),
   },
@@ -197,13 +197,13 @@ const WORDMARK_MASK = 'url(/aivory-wordmark.svg) center / contain no-repeat';
 // ---------------------------------------------------------------------------
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[15px] text-white placeholder:text-white/30 transition focus:border-[#8b7cf6] focus:bg-white/[0.06] focus:outline-none focus:ring-1 focus:ring-[#8b7cf6] aria-[invalid=true]:border-red-400/70';
+  'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 transition focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 aria-[invalid=true]:border-red-400';
 const labelClass =
-  'block text-xs font-medium uppercase tracking-[0.08em] text-white/50 mb-1.5';
+  'block text-xs font-medium uppercase tracking-[0.08em] text-slate-500 mb-1.5';
 const primaryBtn =
-  'w-full py-4 text-[15px] font-semibold bg-[#f4f4f4] text-[#0f1115] hover:bg-white rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed';
+  'w-full py-4 text-[15px] font-semibold bg-[#0f172a] text-white hover:bg-[#1e293b] rounded-full transition disabled:opacity-40 disabled:cursor-not-allowed';
 const backBtn =
-  'text-[13px] text-white/50 hover:text-white transition-colors mb-6 inline-flex items-center gap-1';
+  'text-[13px] text-slate-500 hover:text-slate-900 transition-colors mb-6 inline-flex items-center gap-1';
 
 function formatCardNumber(raw: string): string {
   return raw
@@ -284,7 +284,7 @@ function DigitBoxes({
           value={digits[i] === ' ' ? '' : digits[i]}
           onChange={(e) => handleChange(i, e.target.value)}
           onKeyDown={(e) => handleKeyDown(i, e)}
-          className="w-12 h-14 text-center text-[20px] text-white border border-white/15 rounded-xl bg-white/[0.04] focus:outline-none focus:border-[#8b7cf6] focus:ring-1 focus:ring-[#8b7cf6] transition"
+          className="w-12 h-14 text-center text-[20px] text-slate-900 border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition"
         />
       ))}
     </div>
@@ -954,14 +954,14 @@ export function CheckoutForm({
   // -- Render -------------------------------------------------------------
 
   return (
-    <div className="relative isolate w-full bg-[#07080c] min-h-screen p-8 lg:p-12 text-white flex flex-col overflow-hidden">
+    <div className="relative isolate w-full bg-white min-h-screen p-8 lg:p-12 text-slate-900 flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex justify-between items-center mb-12">
         <a href="/" aria-label="Aivory home" className="block">
           <div
             role="img"
             aria-label="Aivory"
-            className="aspect-[205/30] h-6 bg-white"
+            className="aspect-[205/30] h-6 bg-[#0f172a]"
             style={{ WebkitMask: WORDMARK_MASK, mask: WORDMARK_MASK }}
           />
         </a>
@@ -971,15 +971,15 @@ export function CheckoutForm({
             onClick={() => setLangOpen((v) => !v)}
             aria-haspopup="listbox"
             aria-expanded={langOpen}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-sm font-medium text-white/85 transition hover:bg-white/10"
+            className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
           >
             {language === 'id' ? 'Bahasa Indonesia' : 'English'}
-            <svg className="w-4 h-4 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
           {langOpen && (
-            <div className="absolute right-0 mt-2 w-44 bg-[#101218] border border-white/10 rounded-xl shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] z-10 overflow-hidden">
+            <div className="absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-[0_18px_40px_-12px_rgba(15,23,42,0.16)] z-10 overflow-hidden">
               {(['en', 'id'] as const).map((lng) => (
                 <button
                   key={lng}
@@ -988,8 +988,8 @@ export function CheckoutForm({
                     setLanguage(lng);
                     setLangOpen(false);
                   }}
-                  className={`block w-full text-left px-4 py-2 text-sm hover:bg-white/[0.06] ${
-                    language === lng ? 'font-semibold text-[#b9b0ff]' : 'text-white/80'
+                  className={`block w-full text-left px-4 py-2 text-sm hover:bg-slate-50 ${
+                    language === lng ? 'font-semibold text-slate-900' : 'text-slate-600'
                   }`}
                 >
                   {lng === 'en' ? 'English' : 'Bahasa Indonesia'}
@@ -1001,7 +1001,7 @@ export function CheckoutForm({
       </div>
 
       {error && (
-        <div className="mb-6 max-w-lg mx-auto w-full bg-red-500/10 border border-red-400/30 text-red-200 text-sm px-4 py-3 rounded-lg flex justify-between items-center">
+        <div className="mb-6 max-w-lg mx-auto w-full bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-xl flex justify-between items-center">
           <span>{error}</span>
           <button onClick={() => setError(null)} className="ml-4 font-bold">
             ✕
@@ -1016,11 +1016,11 @@ export function CheckoutForm({
             <h1 className="text-2xl font-semibold mb-1 text-center">
               {authMode === 'signin' ? 'Sign in to continue' : 'Create your account'}
             </h1>
-            <p className="text-sm text-white/50 mb-8 text-center">
-              {productName} · <span className="font-semibold text-white">{priceLabel}</span>
+            <p className="text-sm text-slate-500 mb-8 text-center">
+              {productName} · <span className="font-semibold text-slate-900">{priceLabel}</span>
             </p>
 
-            <div className="flex mb-6 border border-white/10 rounded-full p-1 bg-white/[0.04]">
+            <div className="flex mb-6 border border-slate-200 rounded-full p-1 bg-slate-100/80">
               <button
                 type="button"
                 onClick={() => {
@@ -1028,7 +1028,7 @@ export function CheckoutForm({
                   setAuthError(null);
                 }}
                 className={`flex-1 py-2 text-sm font-medium rounded-full transition-colors ${
-                  authMode === 'signin' ? 'bg-white/[0.12] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]' : 'text-white/50'
+                  authMode === 'signin' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
                 }`}
               >
                 Sign In
@@ -1040,7 +1040,7 @@ export function CheckoutForm({
                   setAuthError(null);
                 }}
                 className={`flex-1 py-2 text-sm font-medium rounded-full transition-colors ${
-                  authMode === 'signup' ? 'bg-white/[0.12] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]' : 'text-white/50'
+                  authMode === 'signup' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
                 }`}
               >
                 Sign Up
@@ -1124,7 +1124,7 @@ export function CheckoutForm({
                 </RollButton>
               </div>
             </form>
-            <p className="mt-4 text-center text-xs text-white/35">
+            <p className="mt-4 text-center text-xs text-slate-400">
               This step is real — it authenticates against your live Aivory account.
             </p>
           </div>
@@ -1138,29 +1138,29 @@ export function CheckoutForm({
                 ← Back
               </button>
             )}
-            <p className="text-sm font-semibold text-white/50 tracking-wider mb-4 text-center">
+            <p className="text-sm font-semibold text-slate-500 tracking-wider mb-4 text-center">
               PAY BEFORE {dateStr} AT {timeStr}
             </p>
-            <h1 className="text-5xl font-light text-white mb-12 text-center">
+            <h1 className="text-5xl font-light text-slate-900 mb-12 text-center">
               {priceLabel}
             </h1>
 
             {isFree ? (
-              <p className="rounded-lg border border-white/10 bg-white/[0.04] p-4 text-center text-sm text-white/70">
+              <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-sm text-slate-600">
                 Your promo code covers the full price &mdash; there is nothing to pay.
               </p>
             ) : (
             <>
-            <p className="text-xs font-bold text-white/50 tracking-wider mb-4">
+            <p className="text-xs font-bold text-slate-500 tracking-wider mb-4">
               PAYMENT METHOD
             </p>
-            <div className="border border-white/10 rounded-lg overflow-hidden bg-white/[0.04]">
+            <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
               {CHANNELS.map((c, i) => (
                 <label
                   key={c.id}
                   className={`flex items-center justify-between p-4 cursor-pointer transition-colors ${
-                    i < CHANNELS.length - 1 ? 'border-b border-white/10' : ''
-                  } ${channel === c.id ? 'bg-[#3a3aa8]/20' : 'hover:bg-white/[0.06]'}`}
+                    i < CHANNELS.length - 1 ? 'border-b border-slate-100' : ''
+                  } ${channel === c.id ? 'bg-slate-50' : 'hover:bg-slate-50/70'}`}
                 >
                   <div className="flex items-center gap-3">
                     <input
@@ -1168,9 +1168,9 @@ export function CheckoutForm({
                       name="payment_method"
                       checked={channel === c.id}
                       onChange={() => setChannel(c.id)}
-                      className="w-4 h-4 text-[#8b7cf6] border-white/15 focus:ring-[#8b7cf6]"
+                      className="w-4 h-4 accent-[#0f172a]"
                     />
-                    <span className="font-medium text-sm">{c.label}</span>
+                    <span className="font-medium text-sm text-slate-900">{c.label}</span>
                   </div>
                   {c.badge}
                 </label>
@@ -1179,7 +1179,7 @@ export function CheckoutForm({
 
             {needsBank && (
               <div className="mt-4">
-                <p className="text-xs font-bold text-white/50 tracking-wider mb-3">BANK</p>
+                <p className="text-xs font-bold text-slate-500 tracking-wider mb-3">BANK</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {VA_BANKS.map((b) => (
                     <button
@@ -1189,10 +1189,10 @@ export function CheckoutForm({
                       aria-pressed={vaBank === b.id}
                       aria-label={b.label}
                       title={b.label}
-                      className={`flex h-14 items-center justify-center rounded-lg border px-3 transition-colors ${
+                      className={`flex h-14 items-center justify-center rounded-xl border px-3 transition-colors bg-white ${
                         vaBank === b.id
-                          ? 'border-[#8b7cf6] bg-[#3a3aa8]/20 ring-1 ring-[#8b7cf6]'
-                          : 'border-white/10 bg-white hover:bg-white/[0.06]'
+                          ? 'border-slate-900 ring-1 ring-slate-900'
+                          : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
                       <ChannelMark src={b.logo} alt="" height={b.height + 4} />
@@ -1249,8 +1249,8 @@ export function CheckoutForm({
               ← Back
             </button>
             <h1 className="text-2xl font-semibold mb-1">{channelLabel}</h1>
-            <p className="text-sm text-white/50 mb-8">
-              {productName} · <span className="font-semibold text-white">{priceLabel}</span>
+            <p className="text-sm text-slate-500 mb-8">
+              {productName} · <span className="font-semibold text-slate-900">{priceLabel}</span>
             </p>
 
             {channel === 'credit_card' && (
@@ -1278,7 +1278,7 @@ export function CheckoutForm({
                     )}
                   </div>
                   {(binInfo?.bank || binInfo?.binType) && (
-                    <p className="mt-1.5 text-xs text-white/50">
+                    <p className="mt-1.5 text-xs text-slate-500">
                       {[
                         binInfo.bank ? formatBankName(binInfo.bank) : null,
                         binInfo.binType ? formatBinType(binInfo.binType) : null,
@@ -1323,8 +1323,8 @@ export function CheckoutForm({
                     className={inputClass}
                   />
                 </div>
-                <div className="mt-2 pt-4 border-t border-white/10">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-white/50 mb-3">
+                <div className="mt-2 pt-4 border-t border-slate-200">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
                     Billing Address
                   </p>
                   <div className="flex flex-col gap-4">
@@ -1382,7 +1382,7 @@ export function CheckoutForm({
                 <div>
                   <label className={labelClass}>{channelLabel} Phone Number</label>
                   <div className="flex">
-                    <span className="flex items-center px-4 border border-r-0 border-white/15 rounded-l-lg bg-white/[0.04] text-[15px] text-white/70">
+                    <span className="flex items-center px-4 border border-r-0 border-slate-200 rounded-l-lg bg-slate-50 text-[15px] text-slate-700">
                       +62
                     </span>
                     <input
@@ -1395,7 +1395,7 @@ export function CheckoutForm({
                     />
                   </div>
                 </div>
-                <p className="text-sm text-white/50 leading-relaxed">
+                <p className="text-sm text-slate-500 leading-relaxed">
                   Next, you&apos;ll confirm with your {channelLabel.replace(' (E-Wallet)', '')} PIN
                   and a one-time code sent to this number.
                 </p>
@@ -1405,7 +1405,7 @@ export function CheckoutForm({
             {channel === 'qris' && (
               <div className="flex flex-col items-center py-2">
                 <QrPlaceholder />
-                <p className="mt-5 text-sm text-white/70 text-center max-w-xs">
+                <p className="mt-5 text-sm text-slate-600 text-center max-w-xs">
                   Open GoPay, DANA, OVO, ShopeePay, or any mobile banking app and scan this QRIS
                   code to pay {priceLabel}.
                 </p>
@@ -1445,7 +1445,7 @@ export function CheckoutForm({
                 The live path therefore shows the Midtrans badge instead of a
                 claim about where the card data goes. */}
             {MOCK_PAYMENT ? (
-              <p className="mt-4 text-center text-xs text-white/35">
+              <p className="mt-4 text-center text-xs text-slate-400">
                 Preview only — no payment data is transmitted or stored.
               </p>
             ) : (
@@ -1465,9 +1465,9 @@ export function CheckoutForm({
             <h1 className="text-2xl font-semibold mb-1 text-center">
               Enter your {channelLabel.replace(' (E-Wallet)', '')} PIN
             </h1>
-            <p className="text-sm text-white/50 mb-8 text-center">
+            <p className="text-sm text-slate-500 mb-8 text-center">
               Confirm the payment of{' '}
-              <span className="font-semibold text-white">{priceLabel}</span> for {productName}.
+              <span className="font-semibold text-slate-900">{priceLabel}</span> for {productName}.
             </p>
             <DigitBoxes length={6} value={pin} onChange={setPin} mask />
             <button
@@ -1478,7 +1478,7 @@ export function CheckoutForm({
             >
               Confirm PIN
             </button>
-            <p className="mt-4 text-center text-xs text-white/35">
+            <p className="mt-4 text-center text-xs text-slate-400">
               Preview only — no data is transmitted or stored.
             </p>
           </div>
@@ -1491,7 +1491,7 @@ export function CheckoutForm({
               ← Back
             </button>
             <h1 className="text-2xl font-semibold mb-1 text-center">Enter the OTP code</h1>
-            <p className="text-sm text-white/50 mb-8 text-center">
+            <p className="text-sm text-slate-500 mb-8 text-center">
               We sent a 6-digit code to +62 {phone || 'xxxxxxxxx'} to verify this payment.
             </p>
             <DigitBoxes length={6} value={otp} onChange={setOtp} />
@@ -1503,7 +1503,7 @@ export function CheckoutForm({
             >
               Verify &amp; Pay {priceLabel}
             </button>
-            <p className="mt-4 text-center text-xs text-white/35">
+            <p className="mt-4 text-center text-xs text-slate-400">
               Preview only — no data is transmitted or stored.
             </p>
           </div>
@@ -1512,8 +1512,8 @@ export function CheckoutForm({
         {/* ---- PROCESSING ---- */}
         {step === 'processing' && (
           <div className="py-16 flex flex-col items-center text-center">
-            <div className="w-12 h-12 rounded-full border-4 border-white/10 border-t-[#8b7cf6] animate-spin" />
-            <p className="mt-6 text-[15px] text-white/70">
+            <div className="w-12 h-12 rounded-full border-4 border-slate-200 border-t-[#0f172a] animate-spin" />
+            <p className="mt-6 text-[15px] text-slate-600">
               {isEwallet ? `Confirming your ${channelLabel.replace(' (E-Wallet)', '')} payment…` : 'Processing your payment…'}
             </p>
           </div>
@@ -1546,7 +1546,7 @@ export function CheckoutForm({
         {/* ---- AWAITING PAYMENT (Aivory-drawn, no Snap popup) ---- */}
         {step === 'awaiting' && charge && (
           <div className="py-8 flex flex-col items-center text-center">
-            <p className="text-[13px] uppercase tracking-[0.14em] text-white/50">
+            <p className="text-[13px] uppercase tracking-[0.14em] text-slate-500">
               {channelLabel}
             </p>
 
@@ -1557,11 +1557,11 @@ export function CheckoutForm({
                 virtual-account transfer the customer must key in the precise
                 amount, and an estimate is worse than useless there. */}
             {typeof charge.amount_idr === 'number' && (
-              <p className="mt-2 text-[26px] font-semibold tracking-tight text-white">
+              <p className="mt-2 text-[26px] font-semibold tracking-tight text-slate-900">
                 Rp{charge.amount_idr.toLocaleString('id-ID')}
               </p>
             )}
-            <p className="mt-2 text-[15px] text-white/70">
+            <p className="mt-2 text-[15px] text-slate-600">
               {charge.va_number
                 ? 'Transfer the exact amount to the account below.'
                 : 'Scan the code with your payment app to complete the purchase.'}
@@ -1573,7 +1573,7 @@ export function CheckoutForm({
               <img
                 src={charge.qr_url}
                 alt={`${channelLabel} payment QR code`}
-                className="mt-6 w-56 h-56 rounded-xl border border-gray-200 bg-white p-3"
+                className="mt-6 w-56 h-56 rounded-xl border border-slate-200 bg-white p-3"
               />
             )}
 
@@ -1582,42 +1582,42 @@ export function CheckoutForm({
             {charge.deeplink_url && (
               <a
                 href={charge.deeplink_url}
-                className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#5b4de0] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#4a3ed0] sm:hidden"
+                className="mt-6 inline-flex items-center justify-center rounded-full bg-[#0f172a] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#1e293b] sm:hidden"
               >
                 Open {channelLabel.replace(' (E-Wallet)', '')}
               </a>
             )}
 
             {charge.va_number && (
-              <div className="mt-6 w-full max-w-sm rounded-xl border border-white/10 bg-white/[0.04] p-4 text-left">
+              <div className="mt-6 w-full max-w-sm rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
                 {charge.biller_code ? (
                   <>
                     {/* Mandiri bill payment: pay via "Multipayment" with the
                         company code, then the bill key. */}
-                    <p className="text-[12px] uppercase tracking-[0.1em] text-white/50">
+                    <p className="text-[12px] uppercase tracking-[0.1em] text-slate-500">
                       Mandiri bill payment &middot; company code
                     </p>
-                    <p className="mt-1 font-mono text-[20px] tracking-wide text-white">
+                    <p className="mt-1 font-mono text-[20px] tracking-wide text-slate-900">
                       {charge.biller_code}
                     </p>
-                    <p className="mt-3 text-[12px] uppercase tracking-[0.1em] text-white/50">
+                    <p className="mt-3 text-[12px] uppercase tracking-[0.1em] text-slate-500">
                       Bill key
                     </p>
                   </>
                 ) : (
-                  <p className="text-[12px] uppercase tracking-[0.1em] text-white/50">
+                  <p className="text-[12px] uppercase tracking-[0.1em] text-slate-500">
                     {(charge.va_bank || 'bank').toUpperCase()} virtual account
                   </p>
                 )}
-                <p className="mt-1 font-mono text-[20px] tracking-wide text-white">
+                <p className="mt-1 font-mono text-[20px] tracking-wide text-slate-900">
                   {charge.va_number}
                 </p>
               </div>
             )}
 
-            <p className="mt-6 text-[13px] text-white/50">
+            <p className="mt-6 text-[13px] text-slate-500">
               This page updates as soon as your payment is confirmed. It is safe
-              to close it &mdash; your purchase is recorded either way.
+              to close it, your purchase is recorded either way.
             </p>
 
             {/* The automatic fallback only catches a charge that FAILS. If one
@@ -1630,7 +1630,7 @@ export function CheckoutForm({
                 setCharge(null);
                 window.location.search = 'pay=snap';
               }}
-              className="mt-3 text-[13px] text-white/50 underline underline-offset-2 hover:text-white/80"
+              className="mt-3 text-[13px] text-slate-500 underline underline-offset-2 hover:text-slate-900"
             >
               Having trouble? Pay another way
             </button>
@@ -1654,14 +1654,14 @@ export function CheckoutForm({
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="mt-6 text-2xl font-semibold">
+            <h1 className="mt-6 text-2xl font-semibold text-slate-900">
               {isFree ? 'Activated' : 'Payment successful'}
             </h1>
-            <p className="mt-2 text-sm text-white/50 max-w-xs">
+            <p className="mt-2 text-sm text-slate-500 max-w-xs">
               {isFree ? `${productName} · free with your promo code` : `${productName} · ${priceLabel} via ${channelLabel}`}
             </p>
             {currentUser?.email && (
-              <p className="mt-1 text-xs text-white/35">
+              <p className="mt-1 text-xs text-slate-400">
                 {isSuiteProduct(productId)
                   ? `Sign in to Suite as ${currentUser.email}, then add your team under Team & plan.`
                   : `Signed in as ${currentUser.email}`}
