@@ -90,8 +90,8 @@ function Tick({ className = 'text-[#17181c]' }: { className?: string }) {
   );
 }
 
-/** Lifts the foot of the header art so the dark plan name reads on any photo. */
-const SHADE = 'linear-gradient(180deg,transparent 50%,rgba(255,255,255,.78) 100%)';
+/** Deepens the foot of the header art so bold white plan names read crisply on any photo. */
+const SHADE = 'linear-gradient(180deg, rgba(12,16,28,0.06) 35%, rgba(12,16,28,0.58) 100%)';
 
 export interface GrainPlanFeature {
   text: string;
@@ -235,7 +235,7 @@ export function GrainPlanCard({
             draggable={false}
             className="absolute inset-0 h-full w-full select-none object-cover"
           />
-          <GlitchAscii name={art.match(/plan-([a-z]+)/)?.[1] ?? ''} className="absolute inset-0 h-full w-full object-cover" />
+          <GlitchAscii name={art.match(/plan-([a-z0-9]+)/)?.[1] ?? ''} className="absolute inset-0 h-full w-full object-cover" />
           <FloraDataLayer src={art} from={0.68} seed={art.length} detail={false} className="absolute inset-0 h-full w-full" />
           <div className="absolute inset-0" style={{ background: SHADE }} />
           {badge && (
@@ -244,7 +244,7 @@ export function GrainPlanCard({
             </span>
           )}
           <h3
-            className={`absolute left-6 right-6 whitespace-pre-line font-light tracking-[-0.03em] text-[#17181c] [text-shadow:0_1px_14px_rgba(255,255,255,0.6)] ${title.length > 14 ? 'bottom-5 text-[28px] leading-[1.08]' : 'bottom-6 text-[34px] leading-none'
+            className={`absolute left-6 right-6 whitespace-pre-line font-semibold tracking-[-0.025em] text-white [text-shadow:0_1px_16px_rgba(12,16,28,0.45)] ${title.length > 14 ? 'bottom-5 text-[28px] leading-[1.08]' : 'bottom-6 text-[34px] leading-none'
               }`}
           >
             {title}
@@ -266,7 +266,7 @@ export function GrainPlanCard({
             <span className={`${priceSmall ? 'text-[34px]' : 'text-[46px]'} font-extralight tabular-nums leading-none tracking-[-0.02em] text-[#17181c]`}>{price}</span>
             <span className={`text-[13px] ${priceSuffixStrong ? 'font-semibold text-[#3a3d48]' : 'font-medium text-[#5c6070]'}`}>{priceSuffix}</span>
           </div>
-          {note && <p className="mt-[6px] text-[12px] font-bold text-[#17181c]">{note}</p>}
+          {note && <p className="mt-2 text-[13.5px] font-semibold leading-[1.35] text-[#17181c]">{note}</p>}
         </div>
 
         <div />

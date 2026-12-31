@@ -21,7 +21,10 @@ export function GlitchAscii({ name, className = '' }: { name: string; className?
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext('2d');
-    const data = GLITCH_CELLS[name];
+    const keys = Object.keys(GLITCH_CELLS);
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+    const data = GLITCH_CELLS[name] ?? (keys.length ? GLITCH_CELLS[keys[hash % keys.length]] : undefined);
     if (!canvas || !ctx || !data) return;
 
     const cells = data.split(';').map((pair) => {
